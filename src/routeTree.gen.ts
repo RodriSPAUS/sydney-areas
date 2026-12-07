@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as SuburbIdRouteImport } from './routes/suburb.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuburbIdRoute = SuburbIdRouteImport.update({
   id: '/suburb/$id',
   path: '/suburb/$id',
@@ -32,30 +38,34 @@ const SuburbIdRoute = SuburbIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/mcp': typeof McpRoute
   '/suburb/$id': typeof SuburbIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/mcp': typeof McpRoute
   '/suburb/$id': typeof SuburbIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/mcp': typeof McpRoute
   '/suburb/$id': typeof SuburbIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/suburb/$id'
+  fullPaths: '/' | '/about' | '/mcp' | '/suburb/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/suburb/$id'
-  id: '__root__' | '/' | '/about' | '/suburb/$id'
+  to: '/' | '/about' | '/mcp' | '/suburb/$id'
+  id: '__root__' | '/' | '/about' | '/mcp' | '/suburb/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  McpRoute: typeof McpRoute
   SuburbIdRoute: typeof SuburbIdRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/suburb/$id': {
       id: '/suburb/$id'
       path: '/suburb/$id'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  McpRoute: McpRoute,
   SuburbIdRoute: SuburbIdRoute,
 }
 export const routeTree = rootRouteImport

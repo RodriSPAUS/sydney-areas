@@ -8,7 +8,13 @@ import dcjHousing from "@/data/dcj-housing.json";
 import polygonFc from "@/data/suburb-polygons.json";
 import type { AncestryShare, BBox, SafetyCounts, Suburb } from "@/lib/suburb-types";
 import { transitFor } from "@/lib/access";
-import { allCount, domesticCount, propertyCount, violenceCount } from "@/lib/safety-counts";
+import {
+  allCount,
+  domesticCount,
+  MIN_POP,
+  propertyCount,
+  violenceCount,
+} from "@/lib/safety-counts";
 
 type PolygonFeature = {
   properties: { id: string; name: string };
@@ -60,12 +66,7 @@ function clampPersonPct(value: number | null | undefined): number | null {
   return value;
 }
 
-/**
- * Below this many Census 2021 usual residents a per-1,000 rate swings on a
- * handful of incidents (Barangaroo, Eastern Creek), so it is shown as counts
- * only and never ranked or coloured.
- */
-export const MIN_POP = 1000;
+export { MIN_POP };
 
 function per1000(count: number, population: number | null | undefined): number | null {
   if (population == null || population < MIN_POP) return null;

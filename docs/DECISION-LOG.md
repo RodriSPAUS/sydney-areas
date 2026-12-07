@@ -5,6 +5,28 @@ Whoever continues (human or agent) reads this; chat is not enough.
 
 ---
 
+## 2026-12-07 — Read-only MCP server at /mcp
+
+**What:** `https://uvicus.com/mcp`, a public MCP server for AI assistants.
+Five read-only tools: `search_suburbs`, `get_suburb`, `compare_suburbs`,
+`rank_suburbs`, `get_sources`. Stateless Streamable HTTP with JSON
+responses, no sessions, no key, CORS open. Hand-written JSON-RPC (no MCP
+SDK) to keep the Cloudflare worker small: about +10 kB gzip. Ranking moved
+to `src/lib/rank-tables.ts` and `MIN_POP` to `safety-counts.ts` so the
+tools can be tested on fixtures; the map's ranks are unchanged.
+
+**Why:** User request: let third parties read the site's data. Every answer
+carries the map's caveats (ranked on this map, not an official BOCSAR or
+live risk score; 2021 denominators; rent is a postcode median of new
+bonds), the period, the attribution and the suburb's URL, so the data does
+not lose its framing outside the site and links bring visits back.
+
+**Not done:** no rate limit (Cloudflare free tier is ~100k requests/day),
+no polygons (too big), no bus. Not in the roadmap phases; it reads the same
+open data and adds no new claim.
+
+---
+
 ## 2026-09-28 — The server stops rewriting share tags
 
 **What:** `server/middleware/grok-pwa.ts` no longer rewrites HTML. It still

@@ -1,6 +1,13 @@
 import type { SafetyMetric } from "@/lib/map-store";
 import type { SafetyCounts } from "@/lib/suburb-types";
 
+/**
+ * Below this many Census 2021 usual residents a per-1,000 rate swings on a
+ * handful of incidents (Barangaroo, Eastern Creek), so it is shown as counts
+ * only and never ranked or coloured.
+ */
+export const MIN_POP = 1000;
+
 /** Homicide, sexual offences, non-DV assault, assault on police, robbery, theft from person. */
 export function violenceCount(c: SafetyCounts): number {
   return (

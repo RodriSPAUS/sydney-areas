@@ -59,6 +59,15 @@ function About() {
         </p>
 
         <h2 className="mt-8 text-[11px] font-semibold tracking-wide text-primary uppercase">
+          AI assistants (MCP)
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          The same figures are open to AI assistants through a read-only MCP server. Add{" "}
+          <code className="text-fg">{`${SITE_URL}/mcp`}</code> as a custom connector. No account
+          or key. Please keep the attribution and the caveats it returns.
+        </p>
+
+        <h2 className="mt-8 text-[11px] font-semibold tracking-wide text-primary uppercase">
           Privacy
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">

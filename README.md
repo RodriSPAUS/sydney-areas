@@ -42,6 +42,22 @@ Zips and xlsx are cached under `data/cache/` (gitignored). `unzip` is required f
 
 - Polygons: `src/data/suburb-polygons.json`
 
+## MCP connector
+
+`/mcp` is a public, read-only MCP server (Streamable HTTP, stateless, JSON
+responses, no key). Add `https://uvicus.com/mcp` as a custom connector in an
+AI client. Tools:
+
+- `search_suburbs` — by name or 4-digit postcode
+- `get_suburb` — full profile: safety counts and rates, rent, Census, transit, each with its rank on this map and its caveats
+- `compare_suburbs` — 2 to 4 suburbs side by side
+- `rank_suburbs` — lowest or highest on one layer
+- `get_sources` — periods, licences, method
+
+It reads the same bundled data as the map (`src/data/suburbs.ts`), so a data
+refresh updates it too. Protocol: `src/lib/mcp/protocol.ts`. Tools:
+`src/lib/mcp/tools.ts`. Route: `src/routes/mcp.ts`. Tests: `npm run test:app`.
+
 ## Update emails (optional)
 
 Set `VITE_SIGNUP_ENDPOINT` in `.env.production` to your Buttondown embed URL,
