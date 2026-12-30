@@ -8,7 +8,7 @@ Map of Greater Sydney suburbs. No account. Safety is BOCSAR recorded incidents. 
 - Real suburb shapes (ABS SAL 2021)
 - Layers: Safety, Housing, Transit, Backgrounds
 - Shareable URL for suburb, layer, and safety metric, plus a Share button
-- A text page per suburb at `/suburb/<id>` for search engines and links
+- A text page per suburb at `/sydney/suburb/<id>` for search engines and links
 - Hover for a snapshot (mouse); tap or click for the profile
 
 ## Run

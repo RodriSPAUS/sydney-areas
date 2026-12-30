@@ -34,7 +34,7 @@ function About() {
     <main className="h-dvh overflow-y-auto bg-bg text-fg">
       <article className="mx-auto max-w-lg px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
         <p className="text-sm">
-          <Link to="/" className="font-medium text-primary underline-offset-2 hover:underline">
+          <Link to="/sydney" className="font-medium text-primary underline-offset-2 hover:underline">
             ← Map
           </Link>
         </p>

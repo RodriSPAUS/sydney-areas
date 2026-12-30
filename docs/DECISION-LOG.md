@@ -5,6 +5,21 @@ Whoever continues (human or agent) reads this; chat is not enough.
 
 ---
 
+## 2026-12-31 — City in the URL
+
+**What:** The map is at `/sydney` and suburb pages at `/sydney/suburb/<id>`.
+Old `/suburb/<id>` links answer 301. `/` answers 302 to `/sydney` and keeps
+`?s=&layer=&metric=`. Camera, bounds, metro stations and CBD hubs moved to
+`src/cities/sydney.ts`.
+
+**Why:** Brisbane is next (brought forward from Phase 3). Paddington, Manly,
+Windsor and Fairfield exist in both cities, so a bare suburb id is ambiguous.
+
+**What we did not add:** a second city, the city chooser on `/`, or per-city
+data loading. Sydney figures and ranks are unchanged.
+
+---
+
 ## 2026-12-07 — Read-only MCP server at /mcp
 
 **What:** `https://uvicus.com/mcp`, a public MCP server for AI assistants.

@@ -486,7 +486,7 @@ export function SuburbSheet() {
             ))}
             <p className="border-t border-border pt-3 text-sm">
               <Link
-                to="/suburb/$id"
+                to="/sydney/suburb/$id"
                 params={{ id: suburb.id }}
                 className="font-medium text-primary underline-offset-2 hover:underline"
               >

@@ -191,7 +191,7 @@ test("get_suburb keeps caveats, drops retail theft, ranks among ranked suburbs",
   const r = await call("get_suburb", { suburb: "Bondi" });
   const p = r.structuredContent;
   assert.equal(p.id, "bondi");
-  assert.equal(p.url, "https://uvicus.com/suburb/bondi");
+  assert.equal(p.url, "https://uvicus.com/sydney/suburb/bondi");
   assert.equal("stealRetail" in p.safety.incidents.byOffence, false);
   assert.equal(p.safety.ranks.all.rank, 1);
   assert.equal(p.safety.ranks.all.of, 3); // "tiny" has no rate

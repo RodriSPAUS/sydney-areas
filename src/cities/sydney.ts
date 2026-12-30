@@ -1,0 +1,48 @@
+import type { CityConfig } from "./types.ts";
+
+export const SYDNEY = {
+  id: "sydney",
+  name: "Sydney",
+  placeLine: "Greater Sydney",
+  center: [151.02, -33.86],
+  maxBounds: [
+    [150.55, -34.22],
+    [151.42, -33.52],
+  ],
+  zoneBounds: [
+    [150.72, -34.06],
+    [151.32, -33.7],
+  ],
+  metroStations: [
+    "Tallawong",
+    "Rouse Hill",
+    "Kellyville",
+    "Bella Vista",
+    "Norwest",
+    "Hills Showground",
+    "Castle Hill",
+    "Cherrybrook",
+    "Epping",
+    "Macquarie University",
+    "Macquarie Park",
+    "North Ryde",
+    "Chatswood",
+    "Crows Nest",
+    "Victoria Cross",
+    "Barangaroo",
+    "Martin Place",
+    "Gadigal",
+    "Pitt Street",
+    "Central",
+    "Waterloo",
+    "Sydenham",
+  ],
+  visitorHubs: [
+    "sydney",
+    "haymarket",
+    "the-rocks-sydney-nsw",
+    "barangaroo",
+    "millers-point",
+    "dawes-point",
+  ],
+} satisfies CityConfig;

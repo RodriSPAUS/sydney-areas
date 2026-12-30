@@ -82,7 +82,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
   const ranks = buildRankTables(suburbs);
   const names = suburbs.map((s) => ({ suburb: s, key: normalise(s.name) }));
 
-  const url = (s: Suburb) => `${siteUrl}/suburb/${s.id}`;
+  const url = (s: Suburb) => `${siteUrl}/sydney/suburb/${s.id}`;
 
   const rankOut = (layer: Choropleth, rank: Rank | undefined): RankOut =>
     rank ? { ...rank, sentence: rankSentence(layer, rank) } : null;

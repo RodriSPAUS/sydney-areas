@@ -1,3 +1,4 @@
+import { SYDNEY } from "@/cities/sydney";
 import accessPlaces from "@/data/access-places.json";
 import polygonFc from "@/data/suburb-polygons.json";
 import type { FeatureCollection, LineString, MultiPolygon, Point, Polygon } from "geojson";
@@ -34,30 +35,7 @@ type IndexedPoly = {
 
 const MODE_ORDER: Record<TransitMode, number> = { metro: 0, rail: 1, lightrail: 2, ferry: 3 };
 
-const METRO_NAMES = new Set([
-  "Tallawong",
-  "Rouse Hill",
-  "Kellyville",
-  "Bella Vista",
-  "Norwest",
-  "Hills Showground",
-  "Castle Hill",
-  "Cherrybrook",
-  "Epping",
-  "Macquarie University",
-  "Macquarie Park",
-  "North Ryde",
-  "Chatswood",
-  "Crows Nest",
-  "Victoria Cross",
-  "Barangaroo",
-  "Martin Place",
-  "Gadigal",
-  "Pitt Street",
-  "Central",
-  "Waterloo",
-  "Sydenham",
-]);
+const METRO_NAMES: ReadonlySet<string> = new Set(SYDNEY.metroStations);
 
 export const TRANSIT_MODE_COLOR: Record<TransitMode, string> = {
   rail: "#1C1917",

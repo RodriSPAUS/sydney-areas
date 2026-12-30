@@ -1,3 +1,4 @@
+import { SYDNEY } from "../cities/sydney.ts";
 import type { SafetyMetric } from "@/lib/map-store";
 import type { SafetyCounts } from "@/lib/suburb-types";
 
@@ -48,15 +49,4 @@ export function metricCount(c: SafetyCounts, metric: SafetyMetric): number {
   return allCount(c);
 }
 
-/**
- * City-centre SALs where daytime population dwarfs usual residents. Kept to the
- * CBD core on purpose: a longer list would be our opinion, not the data's.
- */
-export const VISITOR_HUB_IDS: ReadonlySet<string> = new Set([
-  "sydney",
-  "haymarket",
-  "the-rocks-sydney-nsw",
-  "barangaroo",
-  "millers-point",
-  "dawes-point",
-]);
+export const VISITOR_HUB_IDS: ReadonlySet<string> = new Set(SYDNEY.visitorHubs);

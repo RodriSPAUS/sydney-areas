@@ -5,6 +5,7 @@ import type {
   StyleSpecification,
 } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
+import { SYDNEY } from "@/cities/sydney";
 import { SuburbShapes } from "@/components/suburb-shapes";
 import { SuburbTooltip } from "@/components/suburb-tooltip";
 import { suburbsById } from "@/data/suburbs";
@@ -20,16 +21,7 @@ import {
 } from "@/lib/geo";
 import { useMapStore } from "@/lib/map-store";
 
-const SYDNEY: [number, number] = [151.02, -33.86];
 const DEFAULT_ZOOM = 9.4;
-const MAX_BOUNDS: [[number, number], [number, number]] = [
-  [150.55, -34.22],
-  [151.42, -33.52],
-];
-const ZONE_BOUNDS: [[number, number], [number, number]] = [
-  [150.72, -34.06],
-  [151.32, -33.7],
-];
 
 /**
  * OpenFreeMap Positron: vector OSM basemap, free for commercial use, no key.
@@ -315,11 +307,11 @@ export function SydneyMap() {
         const instance = new maplibregl.Map({
           container: containerRef.current,
           style: basemap,
-          center: SYDNEY,
+          center: SYDNEY.center,
           zoom: DEFAULT_ZOOM,
           minZoom: 8.5,
           maxZoom: 16,
-          maxBounds: MAX_BOUNDS,
+          maxBounds: SYDNEY.maxBounds,
           attributionControl: {
             compact: true,
             customAttribution: "Boundaries ABS · Safety BOCSAR · Rent DCJ",
@@ -354,7 +346,7 @@ export function SydneyMap() {
             fitToSelected(instance);
           } else {
             try {
-              instance.fitBounds(ZONE_BOUNDS, {
+              instance.fitBounds(SYDNEY.zoneBounds, {
                 padding: 28,
                 duration: 0,
                 essential: true,
