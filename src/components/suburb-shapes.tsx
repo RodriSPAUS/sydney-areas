@@ -111,6 +111,8 @@ export function SuburbShapes({ map }: { map: MapLibreMap | null }) {
               d={d}
               fill={suburbFill(bands, suburb.id, choropleth, safetyMetric)}
               fillRule="evenodd"
+              // The viewBox zooms in on a suburb; borders must not zoom with it.
+              vectorEffect="non-scaling-stroke"
               className={cn(
                 "suburb-poly pointer-events-auto",
                 dim && "is-dim",
