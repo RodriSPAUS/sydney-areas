@@ -1,6 +1,6 @@
 name: Refresh data
 
-# BOCSAR and DCJ both publish quarterly, on no fixed day. Checking monthly
+# BOCSAR, DCJ and CSA (Victoria) all publish quarterly, on no fixed day. Checking monthly
 # catches a new cut within a few weeks; a month with nothing new opens no PR.
 on:
   schedule:
@@ -36,7 +36,10 @@ jobs:
       - name: DCJ rent and sales
         run: npm run data:housing -- --fresh
 
-      - name: Sitemap
+      - name: CSA recorded offences (Melbourne)
+        run: npm run data:csa -- --fresh
+
+      - name: Sitemap and suburb index
         run: npm run data:sitemap
 
       # A failed download can leave an empty or partial file. Stop here so it
@@ -52,7 +55,7 @@ jobs:
         run: |
           {
             echo 'body<<EOF'
-            echo 'Automated monthly refresh from BOCSAR and NSW DCJ.'
+            echo 'Automated monthly refresh from BOCSAR, NSW DCJ and CSA Victoria.'
             echo
             echo '```'
             npm run -s data:check 2>&1
@@ -72,10 +75,12 @@ jobs:
           branch: data/refresh
           delete-branch: true
           add-paths: |
-            src/data/bocsar-safety.json
-            src/data/dcj-housing.json
+            src/data/sydney/safety.json
+            src/data/sydney/rent.json
+            src/data/melbourne/safety.json
+            src/data/suburb-index.json
             public/sitemap.xml
-          commit-message: "Refresh BOCSAR and DCJ data"
-          title: "Refresh BOCSAR and DCJ data"
+          commit-message: "Refresh crime and rent data"
+          title: "Refresh crime and rent data"
           body: ${{ steps.summary.outputs.body }}
           labels: data

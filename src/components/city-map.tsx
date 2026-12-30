@@ -5,20 +5,12 @@ import type {
   StyleSpecification,
 } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
-import { SYDNEY } from "@/cities/sydney";
 import { SuburbShapes } from "@/components/suburb-shapes";
 import { SuburbTooltip } from "@/components/suburb-tooltip";
-import { suburbsById } from "@/data/suburbs";
-import { loadTransitLines, TRANSIT_MODE_COLOR, transitPointsGeoJSON } from "@/lib/access";
-import { fillColorExpression } from "@/lib/choropleth";
-import {
-  bboxCorners,
-  expandBBox,
-  featureBBox,
-  fitPadding,
-  suburbPolygonCount,
-  suburbsGeoJSON,
-} from "@/lib/geo";
+import { fillColorExpression, TRANSIT_MODE_COLOR } from "@/lib/choropleth";
+import { useCity } from "@/lib/city-context";
+import type { City } from "@/lib/city-model";
+import { bboxCorners, expandBBox, fitPadding } from "@/lib/geo";
 import { useMapStore } from "@/lib/map-store";
 
 const DEFAULT_ZOOM = 9.4;
@@ -95,12 +87,12 @@ function canHover() {
   );
 }
 
-function fitToSelected(map: MapLibreMap) {
+function fitToSelected(map: MapLibreMap, city: City) {
   const id = useMapStore.getState().selectedId;
   if (!id) return;
-  const suburb = suburbsById[id];
+  const suburb = city.byId[id];
   if (!suburb) return;
-  const box = expandBBox(featureBBox(id) ?? suburb.bbox);
+  const box = expandBBox(suburb.bbox);
   const padding = fitPadding(true);
   const [west, south, east, north] = box;
   const run = () => {
@@ -144,8 +136,8 @@ function transitPaint(): ExpressionSpecification {
 const TRANSIT_LAYER_IDS = ["transit-stops", "transit-lines", "transit-lines-casing"];
 
 /** Adds the GTFS line layers under the stop dots once their chunk has loaded. */
-function ensureTransitLines(map: MapLibreMap) {
-  void loadTransitLines().then((lines) => {
+function ensureTransitLines(map: MapLibreMap, city: City) {
+  void city.loadTransitLines().then((lines) => {
     if (!lines || map.getSource("transit-lines") || !map.getLayer("transit-stops")) return;
     const visibility = useMapStore.getState().choropleth === "transit" ? "visible" : "none";
     map.addSource("transit-lines", { type: "geojson", data: lines });
@@ -182,11 +174,11 @@ function ensureTransitLines(map: MapLibreMap) {
   });
 }
 
-function addLayers(map: MapLibreMap) {
+function addLayers(map: MapLibreMap, city: City) {
   if (map.getSource("suburbs")) return;
   map.addSource("suburbs", {
     type: "geojson",
-    data: suburbsGeoJSON(),
+    data: city.suburbsGeoJSON(),
     promoteId: "id",
   });
 
@@ -254,7 +246,7 @@ function addLayers(map: MapLibreMap) {
   const showTransit = st.choropleth === "transit" ? "visible" : "none";
   map.addSource("transit-stops", {
     type: "geojson",
-    data: transitPointsGeoJSON(),
+    data: city.transitPointsGeoJSON(),
   });
   map.addLayer(
     {
@@ -273,10 +265,13 @@ function addLayers(map: MapLibreMap) {
     },
     "suburb-labels",
   );
-  if (st.choropleth === "transit") ensureTransitLines(map);
+  if (st.choropleth === "transit") ensureTransitLines(map, city);
 }
 
-export function SydneyMap() {
+/** Mount one per city (give it a key): the map keeps its city for life. */
+export function CityMap() {
+  const city = useCity();
+  const { config } = city;
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const fittedFor = useRef<string | null>(null);
@@ -307,14 +302,14 @@ export function SydneyMap() {
         const instance = new maplibregl.Map({
           container: containerRef.current,
           style: basemap,
-          center: SYDNEY.center,
+          center: config.center,
           zoom: DEFAULT_ZOOM,
-          minZoom: 8.5,
+          minZoom: config.minZoom,
           maxZoom: 16,
-          maxBounds: SYDNEY.maxBounds,
+          maxBounds: config.maxBounds,
           attributionControl: {
             compact: true,
-            customAttribution: "Boundaries ABS · Safety BOCSAR · Rent DCJ",
+            customAttribution: config.copy.mapAttribution,
           },
           dragRotate: false,
           pitchWithRotate: false,
@@ -338,15 +333,15 @@ export function SydneyMap() {
           if (styled) return;
           styled = true;
           onResize?.();
-          addLayers(instance);
+          addLayers(instance, city);
           setReady(true);
           const selected = useMapStore.getState().selectedId;
           if (selected) {
             fittedFor.current = `${selected}:${useMapStore.getState().focusSeq}`;
-            fitToSelected(instance);
+            fitToSelected(instance, city);
           } else {
             try {
-              instance.fitBounds(SYDNEY.zoneBounds, {
+              instance.fitBounds(config.zoneBounds, {
                 padding: 28,
                 duration: 0,
                 essential: true,
@@ -365,8 +360,8 @@ export function SydneyMap() {
           let id: string | undefined;
           try {
             if (instance.getLayer("suburbs-fill")) {
-              id = instance.queryRenderedFeatures(e.point, { layers: ["suburbs-fill"] })[0]?.properties
-                ?.id as string | undefined;
+              id = instance.queryRenderedFeatures(e.point, { layers: ["suburbs-fill"] })[0]
+                ?.properties?.id as string | undefined;
             }
           } catch {
             id = undefined;
@@ -379,7 +374,10 @@ export function SydneyMap() {
           const id = (feat?.properties?.id as string | undefined) ?? null;
           instance.getCanvas().style.cursor = id ? "pointer" : "";
           if (hoveredRef.current && hoveredRef.current !== id) {
-            instance.setFeatureState({ source: "suburbs", id: hoveredRef.current }, { hover: false });
+            instance.setFeatureState(
+              { source: "suburbs", id: hoveredRef.current },
+              { hover: false },
+            );
           }
           if (id) instance.setFeatureState({ source: "suburbs", id }, { hover: true });
           hoveredRef.current = id;
@@ -392,7 +390,10 @@ export function SydneyMap() {
         });
         instance.on("mouseleave", "suburbs-fill", () => {
           if (hoveredRef.current) {
-            instance.setFeatureState({ source: "suburbs", id: hoveredRef.current }, { hover: false });
+            instance.setFeatureState(
+              { source: "suburbs", id: hoveredRef.current },
+              { hover: false },
+            );
           }
           hoveredRef.current = null;
           setHoverId(null);
@@ -425,7 +426,7 @@ export function SydneyMap() {
       });
       setMapObj(null);
     };
-  }, []);
+  }, [city, config]);
 
   const choropleth = useMapStore((s) => s.choropleth);
   const safetyMetric = useMapStore((s) => s.safetyMetric);
@@ -435,13 +436,17 @@ export function SydneyMap() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map?.getLayer("suburbs-fill")) return;
-    map.setPaintProperty("suburbs-fill", "fill-color", fillColorExpression(choropleth, safetyMetric));
+    map.setPaintProperty(
+      "suburbs-fill",
+      "fill-color",
+      fillColorExpression(choropleth, safetyMetric),
+    );
     const visibility = choropleth === "transit" ? "visible" : "none";
     for (const id of TRANSIT_LAYER_IDS) {
       if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", visibility);
     }
-    if (choropleth === "transit") ensureTransitLines(map);
-  }, [choropleth, safetyMetric]);
+    if (choropleth === "transit") ensureTransitLines(map, city);
+  }, [city, choropleth, safetyMetric]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -468,18 +473,18 @@ export function SydneyMap() {
     }
     if (!layerReady) return;
     fittedFor.current = token;
-    fitToSelected(map);
-  }, [selectedId, focusSeq]);
+    fitToSelected(map, city);
+  }, [city, selectedId, focusSeq]);
 
-  const hovered = hoverId ? suburbsById[hoverId] : undefined;
+  const hovered = hoverId ? city.byId[hoverId] : undefined;
 
   return (
     <div className="absolute inset-0 h-full w-full bg-[#e8e4dc]">
       <div
         ref={containerRef}
         className="absolute inset-0 h-full w-full"
-        aria-label="Map of Greater Sydney suburbs"
-        data-suburb-count={suburbPolygonCount}
+        aria-label={`Map of ${config.placeLine} suburbs`}
+        data-suburb-count={city.suburbs.length}
       />
       {!ready && !svgOnly ? (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
@@ -497,7 +502,13 @@ export function SydneyMap() {
       ) : null}
       {svgOnly ? <SuburbShapes map={mapObj} /> : null}
       {!svgOnly && hovered ? (
-        <SuburbTooltip suburb={hovered} layer={choropleth} metric={safetyMetric} x={cursor.x} y={cursor.y} />
+        <SuburbTooltip
+          suburb={hovered}
+          layer={choropleth}
+          metric={safetyMetric}
+          x={cursor.x}
+          y={cursor.y}
+        />
       ) : null}
     </div>
   );

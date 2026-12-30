@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Download ABS SAL 2021 polygons for Greater Sydney urban extent and
- * write src/data/suburb-polygons.json.
+ * write src/data/sydney/polygons.json.
  *
  *   npm run data:polygons
  */
@@ -82,7 +82,7 @@ const PAGE = 200;
 const OFFSET_START = 0.00028;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const outPath = join(root, "src", "data", "suburb-polygons.json");
+const outPath = join(root, "src", "data", "sydney", "polygons.json");
 const cacheDir = join(root, "data", "cache");
 
 function fail(message) {
@@ -119,7 +119,9 @@ function slugId(name) {
 
 function displayName(absName, prior) {
   if (prior?.name) return prior.name;
-  return String(absName).replace(/\s*\(NSW\)\s*$/i, "").trim();
+  return String(absName)
+    .replace(/\s*\(NSW\)\s*$/i, "")
+    .trim();
 }
 
 function walkCoords(geom, fn) {
@@ -320,10 +322,13 @@ async function main() {
   }
   const mustFold = new Set(MUST_INCLUDE.map(foldName));
 
-  console.error(`Fetching ABS SAL 2021 in Greater Sydney envelope (${existing.length} existing ids)`);
+  console.error(
+    `Fetching ABS SAL 2021 in Greater Sydney envelope (${existing.length} existing ids)`,
+  );
   let raw = await fetchEnvelope(OFFSET_START);
   const byCode = new Map();
-  for (const f of raw) byCode.set(String(f.properties.sal_code_2021 ?? f.properties.SAL_CODE_2021), f);
+  for (const f of raw)
+    byCode.set(String(f.properties.sal_code_2021 ?? f.properties.SAL_CODE_2021), f);
 
   const presentFold = new Set(raw.map((f) => foldName(pickName(f.properties))));
   for (const name of MUST_INCLUDE) {
@@ -351,11 +356,7 @@ async function main() {
     const prior = existingByFold.get(folded);
     const must = mustFold.has(folded);
     const centroidIn = c ? insideEnvelope(c[0], c[1]) : false;
-    const keep =
-      Boolean(prior) ||
-      must ||
-      centroidIn ||
-      (bboxOverlapsEnvelope(bbox) && must);
+    const keep = Boolean(prior) || must || centroidIn || (bboxOverlapsEnvelope(bbox) && must);
     if (!keep) continue;
     if (!prior && !must && excludedByName(absName)) continue;
     if (!prior && !must && isTinyIsland(absName, area)) continue;
@@ -392,7 +393,9 @@ async function main() {
 
   kept.sort((a, b) => a.properties.name.localeCompare(b.properties.name, "en"));
 
-  const missingMust = MUST_INCLUDE.filter((n) => !kept.some((f) => foldName(f.properties.name) === foldName(n)));
+  const missingMust = MUST_INCLUDE.filter(
+    (n) => !kept.some((f) => foldName(f.properties.name) === foldName(n)),
+  );
   if (missingMust.length) {
     fail(`Missing required SALs after fetch: ${missingMust.join(", ")}. Do not invent polygons.`);
   }
@@ -402,7 +405,9 @@ async function main() {
   let json = `${JSON.stringify(payload)}\n`;
   while (Buffer.byteLength(json) > MAX_JSON_BYTES && eps < 0.0012) {
     eps *= 1.35;
-    console.error(`GeoJSON ${Buffer.byteLength(json)} bytes > 3 MB, simplifying eps=${eps.toFixed(5)}`);
+    console.error(
+      `GeoJSON ${Buffer.byteLength(json)} bytes > 3 MB, simplifying eps=${eps.toFixed(5)}`,
+    );
     payload = {
       type: "FeatureCollection",
       features: kept.map((f) => ({
@@ -414,7 +419,9 @@ async function main() {
     json = `${JSON.stringify(payload)}\n`;
   }
   if (Buffer.byteLength(json) > MAX_JSON_BYTES) {
-    fail(`suburb-polygons.json still ${Buffer.byteLength(json)} bytes after simplify. Do not ship oversized GeoJSON.`);
+    fail(
+      `polygons.json still ${Buffer.byteLength(json)} bytes after simplify. Do not ship oversized GeoJSON.`,
+    );
   }
 
   await writeFile(outPath, json);

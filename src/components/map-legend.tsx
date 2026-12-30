@@ -1,24 +1,28 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { suburbs } from "@/data/suburbs";
 import {
   BORN_AU_FILL,
   HOUSING_FILL,
   NEUTRAL_FILL,
   SAFETY_FILL,
   TRANSIT_FILL,
-  bornAuRange,
+  TRANSIT_MODE_COLOR,
   formatAud,
-  rentRange,
 } from "@/lib/choropleth";
-import { TRANSIT_MODE_COLOR, TRANSIT_MODE_LABEL, type TransitMode } from "@/lib/access";
-import { NO_DATA_LABEL, SAFETY_WINDOW, TRANSIT_NO_BUS } from "@/lib/copy";
+import { useCity } from "@/lib/city-context";
+import { NO_DATA_LABEL, SAFETY_WINDOW } from "@/lib/copy";
 import type { Choropleth, SafetyMetric } from "@/lib/map-store";
 import { useMapStore } from "@/lib/map-store";
 import type { SafetyBand } from "@/lib/suburb-types";
 import { cn } from "@/lib/utils";
 
-function DiscreteRamp({ fills, order }: { fills: Record<SafetyBand, string>; order: SafetyBand[] }) {
+function DiscreteRamp({
+  fills,
+  order,
+}: {
+  fills: Record<SafetyBand, string>;
+  order: SafetyBand[];
+}) {
   return (
     <div className="flex overflow-hidden rounded-full">
       {order.map((band) => (
@@ -53,11 +57,15 @@ const SAFETY_TITLE: Record<SafetyMetric, string> = {
 };
 
 function LegendBody({ layer, metric }: { layer: Choropleth; metric: SafetyMetric }) {
+  const { suburbs, bands, config } = useCity();
+  const { copy } = config;
   if (layer === "safety") {
     const safetyPeriod = suburbs.find((s) => s.safety?.period12)?.safety?.period12;
     return (
       <div>
-        <p className="mb-1.5 text-[11px] font-medium text-fg">{SAFETY_TITLE[metric]}</p>
+        <p className="mb-1.5 text-[11px] font-medium text-fg">
+          {SAFETY_TITLE[metric].replace("incidents", config.crimeUnit)}
+        </p>
         <DiscreteRamp fills={SAFETY_FILL} order={[5, 4, 3, 2, 1]} />
         <div className="mt-1 flex justify-between text-[10px] text-muted">
           <span>Fewer</span>
@@ -65,8 +73,8 @@ function LegendBody({ layer, metric }: { layer: Choropleth; metric: SafetyMetric
         </div>
         <p className="mt-1.5 text-[10px] leading-snug text-muted">
           {SAFETY_WINDOW}
-          {safetyPeriod ? ` · ${safetyPeriod}` : ""}. Darker = more incidents. Quintiles among Greater
-          Sydney suburbs on this map. Not a live risk score.
+          {safetyPeriod ? ` · ${safetyPeriod}` : ""}. Darker = more {config.crimeUnit}. Quintiles
+          among {config.placeLine} suburbs on this map. Not a live risk score.
         </p>
         {metric === "domestic" ? (
           <p className="mt-1 text-[10px] leading-snug text-muted">
@@ -78,54 +86,48 @@ function LegendBody({ layer, metric }: { layer: Choropleth; metric: SafetyMetric
     );
   }
   if (layer === "housing") {
-    const dcj = suburbs.some((s) => s.housing?.source === "dcj");
+    const bonds = copy.bondRent;
     return (
       <div>
         <p className="mb-1.5 text-[11px] font-medium text-fg">
-          {dcj ? "Weekly rent (new bonds, DCJ)" : "Weekly rent (Census 2021)"}
+          {bonds ? bonds.legendTitle : "Weekly rent (Census 2021)"}
         </p>
         <DiscreteRamp fills={HOUSING_FILL} order={[1, 2, 3, 4, 5]} />
         <div className="mt-1 flex justify-between text-[10px] text-muted tabular-nums">
-          <span>{formatAud(rentRange.min)}</span>
-          <span>{formatAud(rentRange.max)}</span>
+          <span>{formatAud(bands.rentRange.min)}</span>
+          <span>{formatAud(bands.rentRange.max)}</span>
         </div>
         <p className="mt-1.5 text-[10px] leading-snug text-muted">
-          {dcj
-            ? "All dwellings, by postcode. Darker = higher rent. Neighbouring suburbs may share a colour."
-            : "Darker = higher rent. Five equal groups. ABS Census 2021."}
+          {bonds ? bonds.legendNote : "Darker = higher rent. Five equal groups. ABS Census 2021."}
         </p>
         <NoDataSwatch />
       </div>
     );
   }
   if (layer === "transit") {
-    const modes: TransitMode[] = ["metro", "rail", "lightrail", "ferry"];
     return (
       <div>
         <p className="mb-1.5 text-[11px] font-medium text-fg">Transit</p>
         <DiscreteRamp fills={TRANSIT_FILL} order={[1, 2, 3, 4, 5]} />
         <div className="mt-1 flex items-start justify-between gap-3 text-[10px] leading-snug text-muted">
-          <span>Less of the suburb is a short walk to rail / metro / light rail / ferry</span>
+          <span>{copy.transitLegendLow}</span>
           <span className="shrink-0">More</span>
         </div>
         <ul className="mt-1.5 space-y-0.5">
-          {modes.map((mode) => (
-            <li key={mode} className="flex items-center gap-1.5 text-[10px] text-muted">
+          {config.modes.map(({ id, label }) => (
+            <li key={id} className="flex items-center gap-1.5 text-[10px] text-muted">
               <span
                 className="inline-block size-2.5 shrink-0 rounded-full border border-white"
-                style={{ backgroundColor: TRANSIT_MODE_COLOR[mode] }}
+                style={{ backgroundColor: TRANSIT_MODE_COLOR[id] }}
                 aria-hidden
               />
-              {TRANSIT_MODE_LABEL[mode]}
+              {label}
             </li>
           ))}
         </ul>
-        <p className="mt-1.5 text-[10px] leading-snug text-muted">
-          Darker = more of the suburb is a short walk. Two or more modes within a short walk sit one
-          step darker. Lines from zoom 9, dots from zoom 10. Simplified TfNSW GTFS shapes, CC-BY.
-        </p>
-        <p className="mt-1 text-[10px] leading-snug font-medium text-fg">{TRANSIT_NO_BUS}</p>
-        <NoDataSwatch text="No rail, metro, light rail or ferry within a short walk" />
+        <p className="mt-1.5 text-[10px] leading-snug text-muted">{copy.transitLegendNote}</p>
+        <p className="mt-1 text-[10px] leading-snug font-medium text-fg">{copy.transitNoBus}</p>
+        <NoDataSwatch text={`${copy.transitNone} within a short walk`} />
       </div>
     );
   }
@@ -134,8 +136,8 @@ function LegendBody({ layer, metric }: { layer: Choropleth; metric: SafetyMetric
       <p className="mb-1.5 text-[11px] font-medium text-fg">Born in Australia</p>
       <DiscreteRamp fills={BORN_AU_FILL} order={[1, 2, 3, 4, 5]} />
       <div className="mt-1 flex justify-between text-[10px] text-muted tabular-nums">
-        <span>{bornAuRange.min}%</span>
-        <span>{bornAuRange.max}%</span>
+        <span>{bands.bornRange.min}%</span>
+        <span>{bands.bornRange.max}%</span>
       </div>
       <p className="mt-1.5 text-[10px] leading-snug text-muted">
         Darker = higher share. Five equal groups. ABS Census 2021
@@ -169,7 +171,10 @@ export function MapLegend() {
       >
         Legend
         <ChevronDown
-          className={cn("size-4 text-muted transition-transform duration-150", open && "rotate-180")}
+          className={cn(
+            "size-4 text-muted transition-transform duration-150",
+            open && "rotate-180",
+          )}
           strokeWidth={2}
           aria-hidden
         />

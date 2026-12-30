@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { MELBOURNE, SYDNEY } from "../../cities/index.ts";
 import type { Suburb } from "../suburb-types.ts";
 import { createMcpHandler, LATEST_PROTOCOL_VERSION } from "./protocol.ts";
 import { buildTools, normalise } from "./tools.ts";
@@ -53,7 +54,7 @@ const SUBURBS: Suburb[] = [
     },
     housing: {
       medianWeeklyRent: 900,
-      source: "dcj",
+      source: "bonds",
       period: "Jun 2026 quarter",
       postcode: "2026",
       rent2Br: 950,
@@ -71,7 +72,7 @@ const SUBURBS: Suburb[] = [
     },
     housing: {
       medianWeeklyRent: 1000,
-      source: "dcj",
+      source: "bonds",
       period: "Jun 2026 quarter",
       postcode: "2026",
     },
@@ -91,11 +92,34 @@ const SUBURBS: Suburb[] = [
     safety: { last12Months: counts(3), population: 200, allPer1000: null },
   }),
   suburb("st-marys", "St. Mary's"),
+  suburb("richmond", "Richmond"),
+];
+
+const MELBOURNE_SUBURBS: Suburb[] = [
+  suburb("richmond", "Richmond", {
+    safety: {
+      period12: "Oct 2025 – Sep 2026",
+      last12Months: { assaultNonDv: 100, otherPerson: 20, motorVehicleTheft: 80, stealRetail: 50 },
+      population: 20000,
+      allPer1000: 10,
+      violencePer1000: 6,
+      propertyPer1000: 4,
+      domesticPer1000: 0,
+    },
+    housing: { medianWeeklyRent: 450, source: "census-2021", period: "Census 2021" },
+  }),
+  suburb("footscray", "Footscray"),
 ];
 
 const handle = createMcpHandler(
   { name: "uvicus", title: "Uvicus", version: "test" },
-  buildTools({ suburbs: SUBURBS, siteUrl: "https://uvicus.com", datasets: [] }),
+  buildTools({
+    siteUrl: "https://uvicus.com",
+    cities: [
+      { config: SYDNEY, suburbs: SUBURBS, datasets: [] },
+      { config: MELBOURNE, suburbs: MELBOURNE_SUBURBS, datasets: [] },
+    ],
+  }),
 );
 
 let nextId = 1;
@@ -241,6 +265,26 @@ test("compare_suburbs needs two different suburbs", async () => {
   assert.equal(ok.suburbs[1].safetyAllPer1000, 55);
   const same = await call("compare_suburbs", { suburbs: ["bondi", "Bondi"] });
   assert.equal(same.isError, true);
+});
+
+test("calls without a city mean Sydney; the city argument reaches Melbourne", async () => {
+  const both = (await call("search_suburbs", { query: "richmond" })).structuredContent;
+  assert.deepEqual(
+    both.suburbs.map((s: { city: string }) => s.city),
+    ["sydney", "melbourne"],
+  );
+  const plain = (await call("get_suburb", { suburb: "richmond" })).structuredContent;
+  assert.equal(plain.url, "https://uvicus.com/sydney/suburb/richmond");
+  const melb = (await call("get_suburb", { suburb: "Richmond", city: "melbourne" }))
+    .structuredContent;
+  assert.equal(melb.url, "https://uvicus.com/melbourne/suburb/richmond");
+  assert.equal(melb.safety.incidents.violence, 120); // otherPerson counts as violence
+  assert.equal(melb.safety.incidents.all, 200);
+  assert.equal(melb.housing.source, "ABS Census 2021");
+  assert.match(melb.safety.notes[0], /Not an official CSA score/);
+  assert.doesNotMatch(JSON.stringify(melb), /BOCSAR|DCJ|TfNSW/);
+  const mixed = await call("compare_suburbs", { suburbs: ["bondi", "footscray"] });
+  assert.equal(mixed.isError, true);
 });
 
 test("batch requests answer each request", async () => {

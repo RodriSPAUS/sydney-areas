@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Download BOCSAR SuburbData.zip and write src/data/bocsar-safety.json
+ * Download BOCSAR SuburbData.zip and write src/data/sydney/safety.json
  * for every suburb drawn on the map. Streams the CSV — never loads the
  * 440 MB file as one string.
  *
@@ -75,7 +75,11 @@ const GROUP_ROWS = [
     category: "Sexual offences",
     subcategory: "Sexual touching, sexual act and other sexual offences",
   },
-  { key: "assaultNonDv", category: "Assault", subcategory: "Non-domestic violence related assault" },
+  {
+    key: "assaultNonDv",
+    category: "Assault",
+    subcategory: "Non-domestic violence related assault",
+  },
   { key: "assaultPolice", category: "Assault", subcategory: "Assault Police" },
   { key: "assaultDv", category: "Assault", subcategory: "Domestic violence related assault" },
   { key: "robbery", category: "Robbery", subcategory: "Robbery without a weapon" },
@@ -101,9 +105,9 @@ const MISSING = new Set(["", "nc", "n.c.", "n.c", "n.a.", "n.a", "na", "n/a", "*
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cacheDir = join(root, "data", "cache");
 const zipPath = join(cacheDir, "SuburbData.zip");
-const polygonsPath = join(root, "src", "data", "suburb-polygons.json");
+const polygonsPath = join(root, "src", "data", "sydney", "polygons.json");
 const popCachePath = join(cacheDir, "sal-urp-2021.json");
-const outPath = join(root, "src", "data", "bocsar-safety.json");
+const outPath = join(root, "src", "data", "sydney", "safety.json");
 
 function fail(message) {
   console.error(message);
@@ -254,7 +258,9 @@ function matchUrp(mapSuburbs, nswRows) {
     popById.set(id, urp);
   }
   if (missing.length) {
-    console.error(`No Census 2021 population for ${missing.length} mapped suburbs: ${missing.join("; ")}`);
+    console.error(
+      `No Census 2021 population for ${missing.length} mapped suburbs: ${missing.join("; ")}`,
+    );
   }
   return popById;
 }
@@ -269,7 +275,9 @@ function harmScore(counts) {
 }
 
 function parseCount(raw) {
-  const t = String(raw ?? "").trim().toLowerCase();
+  const t = String(raw ?? "")
+    .trim()
+    .toLowerCase();
   if (MISSING.has(t)) return 0;
   const n = Number(t.replace(/,/g, ""));
   return Number.isFinite(n) ? n : 0;
@@ -331,7 +339,9 @@ async function downloadZip() {
   try {
     res = await fetch(SOURCE_URL);
   } catch (err) {
-    fail(`Download failed (${err instanceof Error ? err.message : "network error"}). Check the network and retry.`);
+    fail(
+      `Download failed (${err instanceof Error ? err.message : "network error"}). Check the network and retry.`,
+    );
   }
   if (!res.ok || !res.body) {
     fail(`Download failed (${res.status}). Check the network and retry.`);
@@ -342,7 +352,9 @@ async function downloadZip() {
     await rename(tmp, zipPath);
   } catch (err) {
     await rm(tmp, { force: true });
-    fail(`Download failed (${err instanceof Error ? err.message : "write error"}). Check the network and retry.`);
+    fail(
+      `Download failed (${err instanceof Error ? err.message : "write error"}). Check the network and retry.`,
+    );
   }
   const info = await stat(zipPath);
   console.error(`Saved ${zipPath} (${(info.size / 1e6).toFixed(1)} MB)`);
@@ -428,9 +440,7 @@ async function parseSuburbRows(mapSuburbs, lookup) {
       if (suburbIdx < 0 || categoryIdx < 0 || subIdx < 0) {
         fail(`Unexpected CSV header: ${header.slice(0, 8).join(", ")}`);
       }
-      monthIdx = header
-        .map((h, i) => (MONTH_RE.test(h) ? i : -1))
-        .filter((i) => i >= 0);
+      monthIdx = header.map((h, i) => (MONTH_RE.test(h) ? i : -1)).filter((i) => i >= 0);
       if (monthIdx.length < 12) {
         fail(`Expected monthly columns, found ${monthIdx.length}.`);
       }
@@ -440,9 +450,10 @@ async function parseSuburbRows(mapSuburbs, lookup) {
     rows += 1;
     const firstComma = stripped.indexOf(",");
     if (firstComma < 0) continue;
-    const suburbGuess = (stripped.startsWith('"')
-      ? stripped.slice(1, stripped.indexOf('"', 1))
-      : stripped.slice(0, firstComma)
+    const suburbGuess = (
+      stripped.startsWith('"')
+        ? stripped.slice(1, stripped.indexOf('"', 1))
+        : stripped.slice(0, firstComma)
     ).trim();
     const id = lookup.get(norm(suburbGuess));
     if (!id) continue;
@@ -514,7 +525,7 @@ async function main() {
   const popById = matchUrp(mapSuburbs, nswUrp);
 
   // Only what the app reads. Rates, bands and ranks are derived in
-  // src/data/suburbs.ts and src/lib/choropleth.ts so there is one definition.
+  // src/lib/city-model.ts and src/lib/choropleth.ts so there is one definition.
   const suburbs = mapSuburbs
     .filter(({ id }) => byId[id].seen)
     .map(({ id, name }) => ({
@@ -526,7 +537,8 @@ async function main() {
       last12Months: byId[id].last12Months,
     }));
   const withPop = suburbs.filter((r) => r.population != null);
-  if (!withPop.length) fail("No suburbs had both BOCSAR counts and Census 2021 population. Do not invent numbers.");
+  if (!withPop.length)
+    fail("No suburbs had both BOCSAR counts and Census 2021 population. Do not invent numbers.");
 
   const payload = {
     source: "BOCSAR SuburbData.csv",

@@ -1,4 +1,3 @@
-import { suburbsById } from "@/data/suburbs";
 import { APP_NAME } from "@/lib/copy";
 import type { Choropleth } from "@/lib/map-store";
 
@@ -9,12 +8,13 @@ const LAYER_LABELS: Record<Choropleth, string> = {
   transit: "Transit",
 };
 
+/** "Bondi · Safety · Uvicus", or "Safety · Uvicus Melbourne" with nothing selected. */
 export function shareTitle(
-  selectedId: string | null | undefined,
+  suburbName: string | null | undefined,
   choropleth: Choropleth,
+  cityName: string,
 ): string {
   const layer = LAYER_LABELS[choropleth];
-  const suburb = selectedId ? suburbsById[selectedId]?.name : undefined;
-  if (suburb) return `${suburb} · ${layer} · ${APP_NAME}`;
-  return `${layer} · ${APP_NAME}`;
+  if (suburbName) return `${suburbName}, ${cityName} · ${layer} · ${APP_NAME}`;
+  return `${layer} · ${APP_NAME} ${cityName}`;
 }

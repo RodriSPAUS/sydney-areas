@@ -1,11 +1,12 @@
 import { Search, X } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { suburbs } from "@/data/suburbs";
 import { track } from "@/lib/analytics";
+import { useCity } from "@/lib/city-context";
 import { useMapStore } from "@/lib/map-store";
 import { cn } from "@/lib/utils";
 
 export function SuburbSearch() {
+  const { suburbs, config } = useCity();
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -27,7 +28,7 @@ export function SuburbSearch() {
       return d || an.localeCompare(bn);
     });
     return hits.slice(0, 12);
-  }, [query]);
+  }, [query, suburbs]);
 
   useEffect(() => {
     setActive(0);
@@ -35,7 +36,7 @@ export function SuburbSearch() {
 
   function choose(id: string) {
     const name = suburbs.find((s) => s.id === id)?.name ?? "";
-    track("search", { suburb: id, name });
+    track("search", { city: config.id, suburb: id, name });
     selectSuburb(id);
     setQuery(name);
     setOpen(false);
@@ -73,7 +74,7 @@ export function SuburbSearch() {
         aria-expanded={open}
         aria-controls={listId}
         aria-autocomplete="list"
-        placeholder="Search suburbs"
+        placeholder={`Search ${config.name} suburbs`}
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);

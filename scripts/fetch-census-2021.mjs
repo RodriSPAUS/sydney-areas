@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Build src/data/census-2021.json for every mapped SAL.
+ * Build src/data/<city>/census.json for every mapped SAL.
  *
  * Prefers the ABS 2021 GCP FeatureServer for medians / tenure / birthplace,
- * then fills ancestry, language and families from the NSW SAL DataPack.
+ * then fills ancestry, language and families from the
+ * state's SAL DataPack.
  *
  *   npm run data:census
+ *   npm run data:census -- --city melbourne
  *   npm run data:census -- --fresh
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -15,11 +17,13 @@ import { dirname, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
+import { cityFromArgs } from "./lib/cities.mjs";
 
 const GCP_LAYER =
   "https://services1.arcgis.com/vHnIGBHHqDR6y0CR/arcgis/rest/services/2021_ABS_General_Community_Profile/FeatureServer/5/query";
-const DATAPACK_URL =
-  "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SAL_for_NSW_short-header.zip";
+const CITY = cityFromArgs();
+const STATE = CITY.stateAbbr;
+const DATAPACK_URL = `https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SAL_for_${STATE}_short-header.zip`;
 const ATTRIBUTION = "Australian Bureau of Statistics, Census of Population and Housing 2021";
 const LICENCE = "CC BY 4.0";
 
@@ -87,10 +91,10 @@ const MISSING = new Set(["", "null", "na", "n.a.", "n/a", "..", "...", "-", "*"]
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cacheDir = join(root, "data", "cache");
-const zipPath = join(cacheDir, "2021_GCP_SAL_for_NSW_short-header.zip");
-const polygonsPath = join(root, "src", "data", "suburb-polygons.json");
-const outPath = join(root, "src", "data", "census-2021.json");
-const DATA_DIR = "2021 Census GCP Suburbs and Localities for NSW";
+const zipPath = join(cacheDir, `2021_GCP_SAL_for_${STATE}_short-header.zip`);
+const polygonsPath = join(root, "src", "data", CITY.id, "polygons.json");
+const outPath = join(root, "src", "data", CITY.id, "census.json");
+const DATA_DIR = `2021 Census GCP Suburbs and Localities for ${STATE}`;
 
 function fail(message) {
   console.error(message);
@@ -120,11 +124,14 @@ function loadMapSuburbs() {
   return fc.features.map((f) => ({
     id: String(f.properties.id),
     name: String(f.properties.name),
+    code: f.properties.code ? String(f.properties.code) : null,
   }));
 }
 
 function parseNum(raw) {
-  const t = String(raw ?? "").trim().toLowerCase();
+  const t = String(raw ?? "")
+    .trim()
+    .toLowerCase();
   if (MISSING.has(t)) return null;
   const n = Number(String(raw).replace(/,/g, ""));
   return Number.isFinite(n) ? n : null;
@@ -224,7 +231,7 @@ async function fetchGcpLayer() {
   let offset = 0;
   for (;;) {
     const params = new URLSearchParams({
-      where: "SAL_CODE_2021 LIKE '1%'",
+      where: `SAL_CODE_2021 LIKE '${CITY.stateCode}%'`,
       outFields:
         "SAL_CODE_2021,SAL_NAME_2021,Median_age_persons,Median_rent_weekly,Median_mortgage_repay_monthly,R_Tot_Total,Total_Total_G37,Birthplace_Australia_P,Tot_P_P",
       returnGeometry: "false",
@@ -237,7 +244,9 @@ async function fetchGcpLayer() {
     try {
       res = await fetch(`${GCP_LAYER}?${params}`);
     } catch (err) {
-      console.error(`GCP FeatureServer failed (${err instanceof Error ? err.message : "network"}). Using DataPack only.`);
+      console.error(
+        `GCP FeatureServer failed (${err instanceof Error ? err.message : "network"}). Using DataPack only.`,
+      );
       return [];
     }
     if (!res.ok) {
@@ -246,7 +255,9 @@ async function fetchGcpLayer() {
     }
     const body = await res.json();
     if (body.error) {
-      console.error(`GCP FeatureServer failed (${body.error.message ?? "ArcGIS"}). Using DataPack only.`);
+      console.error(
+        `GCP FeatureServer failed (${body.error.message ?? "ArcGIS"}). Using DataPack only.`,
+      );
       return [];
     }
     const batch = (body.features ?? []).map((f) => f.attributes);
@@ -255,7 +266,7 @@ async function fetchGcpLayer() {
     offset += batch.length;
     if (offset > 20000) break;
   }
-  console.error(`GCP FeatureServer: ${rows.length} NSW SAL rows`);
+  console.error(`GCP FeatureServer: ${rows.length} ${STATE} SAL rows`);
   return rows;
 }
 
@@ -315,26 +326,26 @@ async function parseDataPack() {
   if (check.error?.code === "ENOENT") fail("unzip is required to read the Census DataPack.");
 
   console.error("Parsing G01 population");
-  const g01 = await readCsvByCode(entry("2021Census_G01_NSW_SAL.csv"), (r) => ({
+  const g01 = await readCsvByCode(entry(`2021Census_G01_${STATE}_SAL.csv`), (r) => ({
     usualResidentPopulation: parseNum(r.Tot_P_P),
   }));
 
   console.error("Parsing G02 medians");
-  const g02 = await readCsvByCode(entry("2021Census_G02_NSW_SAL.csv"), (r) => ({
+  const g02 = await readCsvByCode(entry(`2021Census_G02_${STATE}_SAL.csv`), (r) => ({
     medianAge: parseNum(r.Median_age_persons),
     medianWeeklyRent2021: parseNum(r.Median_rent_weekly),
     medianMortgageMonthly2021: parseNum(r.Median_mortgage_repay_monthly),
   }));
 
   console.error("Parsing G37 tenure");
-  const g37 = await readCsvByCode(entry("2021Census_G37_NSW_SAL.csv"), (r) => {
+  const g37 = await readCsvByCode(entry(`2021Census_G37_${STATE}_SAL.csv`), (r) => {
     const rented = parseNum(r.R_Tot_Total);
     const total = parseNum(r.Total_Total);
     return { pctRenting: pct(rented, total), occupiedDwellings: total };
   });
 
   console.error("Parsing G29 families");
-  const g29 = await readCsvByCode(entry("2021Census_G29_NSW_SAL.csv"), (r) => {
+  const g29 = await readCsvByCode(entry(`2021Census_G29_${STATE}_SAL.csv`), (r) => {
     const withKids =
       (parseNum(r.CF_ChU15_a_Total_F) ?? 0) +
       (parseNum(r.CF_no_ChU15_a_Total_F) ?? 0) +
@@ -344,15 +355,15 @@ async function parseDataPack() {
   });
 
   console.error("Parsing G09 country of birth");
-  const g09 = await readCsvByCode(entry("2021Census_G09F_NSW_SAL.csv"), (r) => ({
+  const g09 = await readCsvByCode(entry(`2021Census_G09F_${STATE}_SAL.csv`), (r) => ({
     bornAu: parseNum(r.P_Australia_Tot),
   }));
-  const g09tot = await readCsvByCode(entry("2021Census_G09H_NSW_SAL.csv"), (r) => ({
+  const g09tot = await readCsvByCode(entry(`2021Census_G09H_${STATE}_SAL.csv`), (r) => ({
     bornTot: parseNum(r.P_Tot_Tot),
   }));
 
   console.error("Parsing G08 ancestry");
-  const g08 = await readCsvByCode(entry("2021Census_G08_NSW_SAL.csv"), (r) => {
+  const g08 = await readCsvByCode(entry(`2021Census_G08_${STATE}_SAL.csv`), (r) => {
     const total = parseNum(r.Tot_P_Tot_resp);
     const scores = [];
     for (const [col, raw] of Object.entries(r)) {
@@ -376,7 +387,7 @@ async function parseDataPack() {
   const langParts = [];
   for (const letter of ["A", "B", "C", "D", "E"]) {
     langParts.push(
-      await readCsvByCode(entry(`2021Census_G13${letter}_NSW_SAL.csv`), (r) => {
+      await readCsvByCode(entry(`2021Census_G13${letter}_${STATE}_SAL.csv`), (r) => {
         const out = {};
         for (const [col, raw] of Object.entries(r)) {
           const m = col.match(/^POL_(.+)_Tot$/);
@@ -433,6 +444,8 @@ async function main() {
   const mapSuburbs = loadMapSuburbs();
   const lookup = csvNameLookup(mapSuburbs);
   const byId = new Map(mapSuburbs.map((s) => [s.id, { ...s }]));
+  // Polygons that carry their SAL code join on it; Sydney's older file joins by name.
+  const idByCode = new Map(mapSuburbs.flatMap((s) => (s.code ? [[s.code, s.id]] : [])));
 
   const gcpRows = await fetchGcpLayer();
   const gcpByCode = new Map();
@@ -470,18 +483,20 @@ async function main() {
     const gcp = gcpByCode.get(code) ?? {};
     const dp = pack.get(code) ?? {};
     const name = gcp.name ?? null;
-    const id =
-      (name && (lookup.get(norm(name)) || lookup.get(foldName(name)))) ||
-      (name && lookup.get(foldName(`${name} (NSW)`))) ||
-      null;
+    const id = idByCode.size
+      ? (idByCode.get(code) ?? null)
+      : (name && (lookup.get(norm(name)) || lookup.get(foldName(name)))) ||
+        (name && lookup.get(foldName(`${name} (NSW)`))) ||
+        null;
     if (!id || used.has(id)) continue;
     used.add(id);
     const mapName = byId.get(id)?.name ?? name;
     const families =
-      dp.pctFamiliesWithChildren ??
-      pct(dp.familiesWithChildren, dp.occupiedDwellings);
+      dp.pctFamiliesWithChildren ?? pct(dp.familiesWithChildren, dp.occupiedDwellings);
     const bornAu =
-      dp.bornAu != null ? pct(dp.bornAu, dp.bornTot ?? gcp.usualResidentPopulation) : gcp.pctBornAustralia;
+      dp.bornAu != null
+        ? pct(dp.bornAu, dp.bornTot ?? gcp.usualResidentPopulation)
+        : gcp.pctBornAustralia;
     const rent = gcp.medianWeeklyRent2021 ?? dp.medianWeeklyRent2021;
     const mortgage = gcp.medianMortgageMonthly2021 ?? dp.medianMortgageMonthly2021;
     suburbs.push({
@@ -515,7 +530,9 @@ async function main() {
   );
   const missing = mapSuburbs.filter((s) => !used.has(s.id)).map((s) => s.name);
   if (missing.length) {
-    console.error(`No Census row for ${missing.length} mapped suburbs (left unmatched, not invented).`);
+    console.error(
+      `No Census row for ${missing.length} mapped suburbs (left unmatched, not invented).`,
+    );
   }
 }
 

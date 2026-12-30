@@ -1,41 +1,7 @@
-import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson";
-import polygonFc from "@/data/suburb-polygons.json";
-import { allBandById, bornBandById, domesticBandById, housingBandById, propertyBandById, transitBandById, violenceBandById } from "@/lib/choropleth";
-import { suburbsById } from "@/data/suburbs";
-import type { BBox, Suburb } from "@/lib/suburb-types";
+import type { MultiPolygon, Polygon } from "geojson";
+import type { BBox } from "@/lib/suburb-types";
 
 type PolyGeom = Polygon | MultiPolygon;
-type PolyProps = { id: string; name: string };
-
-const polygonCollection = polygonFc as unknown as FeatureCollection<PolyGeom, PolyProps>;
-
-const polygonById = new Map(polygonCollection.features.map((f) => [f.properties.id, f]));
-
-export function suburbGeometry(id: string): PolyGeom | undefined {
-  return polygonById.get(id)?.geometry;
-}
-
-export function featureBBox(id: string): BBox | undefined {
-  const f = polygonById.get(id);
-  if (!f) return undefined;
-  if (f.bbox && f.bbox.length === 4) {
-    return [f.bbox[0], f.bbox[1], f.bbox[2], f.bbox[3]];
-  }
-  let minX = 180,
-    minY = 90,
-    maxX = -180,
-    maxY = -90;
-  const walk = (c: unknown) => {
-    if (Array.isArray(c) && typeof c[0] === "number") {
-      minX = Math.min(minX, c[0] as number);
-      minY = Math.min(minY, c[1] as number);
-      maxX = Math.max(maxX, c[0] as number);
-      maxY = Math.max(maxY, c[1] as number);
-    } else if (Array.isArray(c)) c.forEach(walk);
-  };
-  walk(f.geometry.coordinates);
-  return [minX, minY, maxX, maxY];
-}
 
 /** Pad a tiny suburb so fitBounds centres it in the remaining map, not edge-on. */
 export function expandBBox(bbox: BBox, minSpan = 0.022): BBox {
@@ -61,55 +27,6 @@ export function projectGeometry(
       }),
     )
     .join(" ");
-}
-
-function propsFor(id: string, name: string, suburb?: Suburb) {
-  return {
-    id,
-    name: suburb?.name ?? name,
-    bandAll: allBandById.get(id) ?? null,
-    bandViolence: violenceBandById.get(id) ?? null,
-    bandProperty: propertyBandById.get(id) ?? null,
-    bandDomestic: domesticBandById.get(id) ?? null,
-    rent: suburb?.housing?.medianWeeklyRent ?? null,
-    rentBand: housingBandById.get(id) ?? null,
-    bornAu: suburb?.backgrounds?.pctBornAustralia ?? null,
-    bornBand: bornBandById.get(id) ?? null,
-    transitBand: transitBandById.get(id) ?? null,
-    topAncestry: suburb?.backgrounds?.topAncestries[0]?.name ?? "",
-    hasFigures:
-      allBandById.has(id) ||
-      violenceBandById.has(id) ||
-      propertyBandById.has(id) ||
-      domesticBandById.has(id)
-        ? 1
-        : 0,
-  };
-}
-
-export function suburbFeature(suburb: Suburb): Feature<PolyGeom> {
-  const geometry = suburbGeometry(suburb.id) ?? {
-    type: "Polygon" as const,
-    coordinates: [],
-  };
-  return {
-    type: "Feature",
-    id: suburb.id,
-    properties: propsFor(suburb.id, suburb.name, suburb),
-    geometry,
-  };
-}
-
-export function suburbsGeoJSON(): FeatureCollection<PolyGeom> {
-  return {
-    type: "FeatureCollection",
-    features: polygonCollection.features.map((f) => ({
-      type: "Feature" as const,
-      id: f.properties.id,
-      properties: propsFor(f.properties.id, f.properties.name, suburbsById[f.properties.id]),
-      geometry: f.geometry,
-    })),
-  };
 }
 
 export function bboxCorners(bbox: BBox): [[number, number], [number, number]] {
@@ -141,5 +58,3 @@ export function fitPadding(sheetOpen: boolean): {
   if (w - left - right < 120) right = Math.max(16, w - left - 120);
   return { top, bottom, left, right };
 }
-
-export const suburbPolygonCount = polygonCollection.features.length;

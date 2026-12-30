@@ -3,20 +3,16 @@
  *
  * Built from a plain list of suburbs (not the bundled JSON) so tests can pass
  * fixtures. Every answer keeps the map's caveats: ranks are on this map, not
- * an official BOCSAR score, and each figure says where and when it is from.
+ * an official score, and each figure says where and when it is from.
  */
 import { z } from "zod";
+import { SYDNEY } from "../../cities/index.ts";
 import {
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
-  HOUSING_DCJ_NOTE,
   SAFETY_DENOMINATOR_NOTE,
-  SAFETY_DISCLAIMER,
   SAFETY_TOO_FEW,
   SAFETY_VISITOR_NOTE,
-  SOURCE_LINES,
-  TRANSIT_NO_BUS,
-  TRANSIT_NOTE,
 } from "../copy.ts";
 import { rankSentence } from "../rank-sentence.ts";
 import { buildRankTables, SAFETY_METRICS } from "../rank-tables.ts";
@@ -25,12 +21,12 @@ import {
   domesticCount,
   MIN_POP,
   propertyCount,
-  VISITOR_HUB_IDS,
   violenceCount,
 } from "../safety-counts.ts";
+import type { CityConfig } from "@/cities/types";
 import type { Choropleth, SafetyMetric } from "@/lib/map-store";
 import type { Rank } from "@/lib/rank-sentence";
-import type { SafetyCounts, Suburb } from "@/lib/suburb-types";
+import type { Suburb } from "@/lib/suburb-types";
 import { defineTool, type McpTool, ToolError } from "./protocol.ts";
 
 export type DatasetMeta = {
@@ -42,26 +38,38 @@ export type DatasetMeta = {
   extractedAt?: string;
 };
 
-export type ToolContext = {
+/** One city's figures, and where they came from. */
+export type ToolCity = {
+  config: CityConfig;
   suburbs: readonly Suburb[];
-  siteUrl: string;
   datasets: readonly DatasetMeta[];
-  /** DCJ sales quarter, which lags the rent quarter. */
+  /** Quarter of the sale prices, which lags the rent quarter. */
   salesPeriod?: string;
 };
 
-export const ATTRIBUTION =
-  "Uvicus (independent, not affiliated with ABS, BOCSAR, DCJ or TfNSW) on open data: BOCSAR (CC BY 3.0 AU), ABS Census 2021 and SAL boundaries (CC BY 4.0), NSW DCJ Rent and Sales Report (CC BY 4.0), Transport for NSW GTFS (CC BY).";
+export type ToolContext = {
+  siteUrl: string;
+  /** The first is used when a call names no city. */
+  cities: readonly ToolCity[];
+};
+
+const attribution = ({ agencies, copy }: CityConfig) =>
+  `Uvicus (independent, not affiliated with ${agencies.notAffiliated}). ${copy.licences}`;
+
+const NOT_ACROSS_CITIES =
+  "Each city is ranked on its own and states record crime differently: never compare a rate or rank in one city with another.";
 
 const RANK_NOTE =
   "rank 1 is the lowest value among suburbs ranked on this map; `of` is how many are ranked.";
 
-const LAYER_LABEL: Record<Choropleth, string> = {
-  safety: "Recorded incidents per 1,000 Census 2021 residents, last 12 months (BOCSAR)",
-  housing: "Median weekly rent, AUD (DCJ new bonds by postcode, else Census 2021)",
-  transit: "% of the suburb within 800 m of a rail, metro, light rail or ferry stop (TfNSW)",
-  backgrounds: "% of residents born in Australia (ABS Census 2021)",
-};
+function layerLabel(layer: Choropleth, { agencies, copy, crimeUnit }: CityConfig): string {
+  if (layer === "safety")
+    return `Recorded ${crimeUnit} per 1,000 Census 2021 residents, last 12 months (${agencies.crime})`;
+  if (layer === "housing")
+    return `Median weekly rent, AUD (${copy.bondRent ? `${copy.bondRent.source}, else ` : ""}ABS Census 2021)`;
+  if (layer === "transit") return `% of the suburb near a stop. ${copy.transitNote}`;
+  return "% of residents born in Australia (ABS Census 2021)";
+}
 
 /** Lower case, no accents or punctuation, single spaces: "St. Mary's" → "st marys". */
 export function normalise(text: string): string {
@@ -76,16 +84,17 @@ export function normalise(text: string): string {
 
 type RankOut = { rank: number; of: number; value: number; sentence: string } | null;
 
-export function buildTools(ctx: ToolContext): McpTool[] {
-  const { suburbs, siteUrl } = ctx;
+/** Lookups and answers for one city. */
+function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string) {
+  const { copy } = config;
   const byId = new Map(suburbs.map((s) => [s.id, s]));
   const ranks = buildRankTables(suburbs);
   const names = suburbs.map((s) => ({ suburb: s, key: normalise(s.name) }));
 
-  const url = (s: Suburb) => `${siteUrl}/sydney/suburb/${s.id}`;
+  const url = (s: Suburb) => `${siteUrl}/${config.id}/suburb/${s.id}`;
 
   const rankOut = (layer: Choropleth, rank: Rank | undefined): RankOut =>
-    rank ? { ...rank, sentence: rankSentence(layer, rank) } : null;
+    rank ? { ...rank, sentence: rankSentence(layer, rank, config.crimeUnit) } : null;
 
   function search(query: string, limit: number): Suburb[] {
     const q = normalise(query);
@@ -116,7 +125,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
     if (hits.length === 1) return hits[0];
     if (!hits.length) {
       throw new ToolError(
-        `No Greater Sydney suburb on this map matches "${ref}". Use search_suburbs to find the id.`,
+        `No ${config.placeLine} suburb on this map matches "${ref}". Use search_suburbs to find the id and its city.`,
       );
     }
     const list = hits.map((s) => `${s.name} (${s.id})`).join(", ");
@@ -127,10 +136,10 @@ export function buildTools(ctx: ToolContext): McpTool[] {
     const safety = s.safety;
     if (!safety?.last12Months) return null;
     const c = safety.last12Months;
-    const { stealRetail: _retail, ...byOffence } = c as SafetyCounts;
-    const notes = [SAFETY_DISCLAIMER, SAFETY_DENOMINATOR_NOTE];
+    const { stealRetail: _retail, ...byOffence } = c;
+    const notes = [copy.safetyDisclaimer, SAFETY_DENOMINATOR_NOTE];
     if (safety.population == null || safety.population < MIN_POP) notes.push(SAFETY_TOO_FEW);
-    if (VISITOR_HUB_IDS.has(s.id)) notes.push(SAFETY_VISITOR_NOTE);
+    if (config.visitorHubs.includes(s.id)) notes.push(SAFETY_VISITOR_NOTE);
     return {
       period: safety.period12 ?? null,
       residents: safety.population ?? null,
@@ -151,8 +160,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       ranks: Object.fromEntries(
         SAFETY_METRICS.map((m) => [m, rankOut("safety", ranks.rank(s.id, "safety", m))]),
       ) as Record<SafetyMetric, RankOut>,
-      definitions:
-        "violence = homicide, sexual offences, non-DV assault, assault on police, robbery, theft from person; property = break and enter dwelling, theft from dwelling or vehicle, motor vehicle theft, malicious damage; all = violence + property; domestic = DV assault only. Retail theft is never counted.",
+      definitions: copy.safetyDefinitions,
       notes,
     };
   }
@@ -160,13 +168,13 @@ export function buildTools(ctx: ToolContext): McpTool[] {
   function housingOut(s: Suburb) {
     const h = s.housing;
     if (!h) return null;
-    const dcj = h.source === "dcj";
+    const bonds = h.source === "bonds" ? copy.bondRent : null;
     return {
       medianWeeklyRentAud: h.medianWeeklyRent ?? null,
-      source: dcj ? "NSW DCJ Rent and Sales Report, new bonds by postcode" : "ABS Census 2021",
+      source: bonds?.source ?? "ABS Census 2021",
       period: h.period ?? null,
       postcode: h.postcode ?? null,
-      weeklyRentByDwellingAud: dcj
+      weeklyRentByDwellingAud: bonds
         ? {
             oneBedroom: h.rent1Br ?? null,
             twoBedroom: h.rent2Br ?? null,
@@ -176,13 +184,13 @@ export function buildTools(ctx: ToolContext): McpTool[] {
           }
         : null,
       medianSalePriceAud: h.medianPurchase ?? null,
-      salePeriod: h.medianPurchase != null ? (ctx.salesPeriod ?? null) : null,
+      salePeriod: h.medianPurchase != null ? (salesPeriod ?? null) : null,
       census2021: {
         medianWeeklyRentAud: h.medianWeeklyRent2021 ?? null,
         medianMortgageMonthlyAud: h.medianMortgageMonthly2021 ?? null,
       },
       rank: rankOut("housing", ranks.rank(s.id, "housing", "all")),
-      notes: [dcj ? HOUSING_DCJ_NOTE : HOUSING_CENSUS_NOTE, h.rentNote].filter((n): n is string =>
+      notes: [bonds?.note ?? HOUSING_CENSUS_NOTE, h.rentNote].filter((n): n is string =>
         Boolean(n),
       ),
     };
@@ -202,7 +210,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       },
       nearbyStops: t.names.slice(0, 12),
       rank: rankOut("transit", ranks.rank(s.id, "transit", "all")),
-      notes: [TRANSIT_NOTE, TRANSIT_NO_BUS],
+      notes: [copy.transitNote, copy.transitNoBus],
     };
   }
 
@@ -210,6 +218,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
     return {
       id: s.id,
       name: s.name,
+      city: config.id,
       url: url(s),
       safety: safetyOut(s),
       housing: housingOut(s),
@@ -220,12 +229,12 @@ export function buildTools(ctx: ToolContext): McpTool[] {
             topAncestries: s.backgrounds.topAncestries,
             topLanguageOtherThanEnglish: s.backgrounds.topLanguageOther,
             rank: rankOut("backgrounds", ranks.rank(s.id, "backgrounds", "all")),
-            notes: [BACKGROUNDS_NOTE],
+            notes: s.backgrounds.topAncestries.length ? [BACKGROUNDS_NOTE] : [],
           }
         : null,
       transit: transitOut(s),
       rankNote: RANK_NOTE,
-      attribution: ATTRIBUTION,
+      attribution: attribution(config),
     };
   }
 
@@ -242,7 +251,11 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       safetyRank: rankOut("safety", safetyRank),
       safetyPeriod: s.safety?.period12 ?? null,
       medianWeeklyRentAud: s.housing?.medianWeeklyRent ?? null,
-      rentSource: s.housing ? (s.housing.source === "dcj" ? "DCJ new bonds" : "Census 2021") : null,
+      rentSource: s.housing
+        ? s.housing.source === "bonds"
+          ? `${copy.bondRent?.agency} new bonds`
+          : "Census 2021"
+        : null,
       rentPeriod: s.housing?.period ?? null,
       rentRank: rankOut("housing", ranks.rank(s.id, "housing", "all")),
       medianAge: s.households?.medianAge ?? null,
@@ -253,6 +266,16 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       transitModesNearby: s.transit.modesNearby,
     };
   }
+
+  return { config, suburbs, byId, ranks, url, search, resolve, profile, summary };
+}
+
+export function buildTools(ctx: ToolContext): McpTool[] {
+  const readers = ctx.cities.map((city) => cityReader(city, ctx.siteUrl));
+  const ids = ctx.cities.map(({ config }) => config.id);
+  const names = ctx.cities.map(({ config }) => config.placeLine).join(" or ");
+  const fallback = ids[0];
+  const readerFor = (id: string) => readers.find(({ config }) => config.id === id)!;
 
   const readOnly = {
     readOnlyHint: true,
@@ -268,32 +291,53 @@ export function buildTools(ctx: ToolContext): McpTool[] {
     .max(80)
     .describe("Suburb id from search_suburbs (e.g. 'bondi'), or its exact name.");
 
+  const cityRef = z
+    .enum(ids as [string, ...string[]])
+    .default(fallback)
+    .describe(
+      `City the suburb is in. Defaults to ${fallback}. Some names, such as Richmond, exist in more than one.`,
+    );
+
   return [
     defineTool({
       name: "search_suburbs",
-      title: "Search Greater Sydney suburbs",
-      description:
-        "Find Greater Sydney suburbs on the Uvicus map by name (or part of a name) or by 4-digit NSW postcode. Returns ids to pass to get_suburb, compare_suburbs or links.",
+      title: "Search suburbs",
+      description: `Find ${names} suburbs on the Uvicus maps by name (or part of a name) or, for Sydney, by 4-digit postcode. Returns each suburb's id and city to pass to get_suburb, compare_suburbs or links.`,
       input: z.object({
         query: z
           .string()
           .trim()
           .min(1)
           .max(80)
-          .describe("Suburb name, part of one, or a postcode."),
+          .describe("Suburb name, part of one, or a NSW postcode."),
+        city: z
+          .enum(ids as [string, ...string[]])
+          .optional()
+          .describe("Leave out to search every city."),
         limit: z.number().int().min(1).max(25).default(10),
       }),
       annotations: readOnly,
-      run: ({ query, limit }) => {
-        const hits = search(query, limit);
+      run: ({ query, city, limit }) => {
+        const exact = normalise(query);
+        const hits = readers
+          .filter(({ config }) => !city || config.id === city)
+          .flatMap((reader) => reader.search(query, limit).map((suburb) => ({ reader, suburb })))
+          // Exact names first, so one city's partial matches cannot crowd out another's.
+          .sort(
+            (a, b) =>
+              Number(normalise(b.suburb.name) === exact) -
+              Number(normalise(a.suburb.name) === exact),
+          )
+          .slice(0, limit);
         return {
           query,
           count: hits.length,
-          suburbs: hits.map((s) => ({
-            id: s.id,
-            name: s.name,
-            postcode: s.housing?.postcode ?? null,
-            url: url(s),
+          suburbs: hits.map(({ reader, suburb }) => ({
+            id: suburb.id,
+            name: suburb.name,
+            city: reader.config.id,
+            postcode: suburb.housing?.postcode ?? null,
+            url: reader.url(suburb),
           })),
         };
       },
@@ -301,29 +345,34 @@ export function buildTools(ctx: ToolContext): McpTool[] {
     defineTool({
       name: "get_suburb",
       title: "Suburb profile",
-      description:
-        "Everything Uvicus has for one Greater Sydney suburb: recorded crime (BOCSAR, last 12 months, counts and per 1,000 residents), weekly rent (NSW DCJ new bonds or Census 2021), Census 2021 households and backgrounds, and rail/metro/light rail/ferry access, each with its rank among suburbs on this map, period and caveats. Ranks are not an official safety score.",
-      input: z.object({ suburb: suburbRef }),
+      description: `Everything Uvicus has for one ${names} suburb: recorded crime (last 12 months, counts and per 1,000 residents), weekly rent, Census 2021 households and backgrounds, and rail, tram, light rail or ferry access, each with its rank among that city's suburbs, period and caveats. Ranks are not an official safety score.`,
+      input: z.object({ suburb: suburbRef, city: cityRef }),
       annotations: readOnly,
-      run: ({ suburb }) => profile(resolve(suburb)),
+      run: ({ suburb, city }) => {
+        const reader = readerFor(city);
+        return reader.profile(reader.resolve(suburb));
+      },
     }),
     defineTool({
       name: "compare_suburbs",
       title: "Compare suburbs",
       description:
-        "Headline figures for 2 to 4 Greater Sydney suburbs side by side: recorded incidents per 1,000 residents, median weekly rent, Census 2021 age, renting and families, share born in Australia, and train/ferry access. Use get_suburb for the full detail and caveats of one suburb.",
+        "Headline figures for 2 to 4 suburbs of one city side by side: recorded crime per 1,000 residents, median weekly rent, Census 2021 age, renting and families, share born in Australia, and train, tram or ferry access. Suburbs of different cities cannot be compared. Use get_suburb for the full detail and caveats of one suburb.",
       input: z.object({
         suburbs: z.array(suburbRef).min(2).max(4).describe("2 to 4 suburb ids or names."),
+        city: cityRef,
       }),
       annotations: readOnly,
-      run: ({ suburbs: refs }) => {
-        const picked = refs.map(resolve);
+      run: ({ suburbs: refs, city }) => {
+        const reader = readerFor(city);
+        const picked = refs.map(reader.resolve);
         const unique = [...new Map(picked.map((s) => [s.id, s])).values()];
         if (unique.length < 2) throw new ToolError("Pass at least two different suburbs.");
         return {
-          suburbs: unique.map(summary),
-          notes: [SAFETY_DISCLAIMER, SAFETY_DENOMINATOR_NOTE, RANK_NOTE],
-          attribution: ATTRIBUTION,
+          city,
+          suburbs: unique.map(reader.summary),
+          notes: [reader.config.copy.safetyDisclaimer, SAFETY_DENOMINATOR_NOTE, RANK_NOTE],
+          attribution: attribution(reader.config),
         };
       },
     }),
@@ -331,9 +380,10 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       name: "rank_suburbs",
       title: "Rank suburbs on one layer",
       description:
-        "List Greater Sydney suburbs with the lowest or highest value on one map layer: safety (recorded incidents per 1,000 residents; metric all, violence, property or domestic), housing (median weekly rent), transit (% within 800 m of a rail, metro, light rail or ferry stop) or backgrounds (% born in Australia). Suburbs under 1,000 residents are not ranked for safety. This is a ranking on this map, not an official safety rating.",
+        "List one city's suburbs with the lowest or highest value on one map layer: safety (recorded crime per 1,000 residents; metric all, violence, property or domestic), housing (median weekly rent), transit (% within 800 m of a train, metro, light rail, tram or ferry stop) or backgrounds (% born in Australia). Suburbs under 1,000 residents are not ranked for safety. This is a ranking on this map, not an official safety rating.",
       input: z.object({
         layer: z.enum(["safety", "housing", "transit", "backgrounds"]),
+        city: cityRef,
         metric: z
           .enum(["all", "violence", "property", "domestic"])
           .default("all")
@@ -342,13 +392,15 @@ export function buildTools(ctx: ToolContext): McpTool[] {
         limit: z.number().int().min(1).max(25).default(10),
       }),
       annotations: readOnly,
-      run: ({ layer, metric, order, limit }) => {
+      run: ({ layer, city, metric, order, limit }) => {
+        const { config, byId, ranks, url } = readerFor(city);
         const all = ranks.sorted(layer, metric);
         const rows = (order === "lowest" ? all : [...all].reverse()).slice(0, limit);
         return {
+          city,
           layer,
           metric: layer === "safety" ? metric : null,
-          measure: LAYER_LABEL[layer],
+          measure: layerLabel(layer, config),
           order,
           rankedSuburbs: all.length,
           suburbs: rows.map(({ id, rank }) => {
@@ -357,11 +409,11 @@ export function buildTools(ctx: ToolContext): McpTool[] {
           }),
           notes: [
             RANK_NOTE,
-            ...(layer === "safety" ? [SAFETY_DISCLAIMER, SAFETY_DENOMINATOR_NOTE] : []),
-            ...(layer === "transit" ? [TRANSIT_NO_BUS] : []),
+            ...(layer === "safety" ? [config.copy.safetyDisclaimer, SAFETY_DENOMINATOR_NOTE] : []),
+            ...(layer === "transit" ? [config.copy.transitNoBus] : []),
             ...(layer === "backgrounds" ? [BACKGROUNDS_NOTE] : []),
           ],
-          attribution: ATTRIBUTION,
+          attribution: attribution(config),
         };
       },
     }),
@@ -369,22 +421,26 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       name: "get_sources",
       title: "Sources, periods and licences",
       description:
-        "Where every Uvicus figure comes from, the period it covers, when it was extracted, its licence and its limits. Call this before quoting figures as current.",
+        "Where every Uvicus figure comes from in each city, the period it covers, when it was extracted, its licence and its limits. Call this before quoting figures as current.",
       input: z.object({}),
       annotations: readOnly,
       run: () => ({
-        about:
-          "Uvicus is an independent map of Greater Sydney suburbs. It is not affiliated with, or endorsed by, the ABS, BOCSAR, DCJ or TfNSW. Colours and ranks compare suburbs on this map; they are not a live risk score and not an official safety rating.",
-        suburbsOnMap: suburbs.length,
-        datasets: ctx.datasets,
-        method: SOURCE_LINES.map((line) => ({ layer: line.name, detail: line.detail })),
-        attribution: ATTRIBUTION,
-        website: siteUrl,
+        about: `Uvicus is an independent set of suburb maps for ${ctx.cities.map(({ config }) => config.placeLine).join(" and ")}. ${NOT_ACROSS_CITIES}`,
+        cities: ctx.cities.map(({ config, suburbs, datasets }) => ({
+          city: config.id,
+          about: config.copy.aboutIntro,
+          suburbsOnMap: suburbs.length,
+          datasets,
+          method: config.copy.sources.map((line) => ({ layer: line.name, detail: line.detail })),
+          attribution: attribution(config),
+          map: `${ctx.siteUrl}/${config.id}`,
+        })),
+        website: ctx.siteUrl,
       }),
     }),
   ];
 }
 
-export const SERVER_INSTRUCTIONS = `Uvicus answers questions about Greater Sydney suburbs from open data: recorded crime (BOCSAR), weekly rent (NSW DCJ new bonds by postcode, else ABS Census 2021), who lives there (Census 2021), and rail, metro, light rail and ferry access (TfNSW). Use search_suburbs to find an id, get_suburb for one suburb, compare_suburbs for 2-4, rank_suburbs for top/bottom lists, get_sources for periods and licences.
+export const SERVER_INSTRUCTIONS = `Uvicus answers questions about Sydney and Melbourne suburbs from open data: recorded crime, weekly rent, who lives there (Census 2021), and train, metro, light rail, tram and ferry access. Use search_suburbs to find an id and its city, get_suburb for one suburb, compare_suburbs for 2-4 in one city, rank_suburbs for top/bottom lists, get_sources for periods and licences. Calls without a city mean ${SYDNEY.name}: pass city "melbourne" for Melbourne.
 
-When you quote figures: say they rank suburbs on the Uvicus map and are not an official BOCSAR score or a live risk score; give the period; say rent is a postcode median of new bonds (or Census 2021), not today's advertised prices; say crime rates divide by 2021 residents, so busy centres read high. Credit "Uvicus, using BOCSAR, ABS, DCJ and TfNSW open data" and link the suburb's url.`;
+When you quote figures: say they rank suburbs on the Uvicus map and are not an official or live safety score; give the period; say whether rent is a median of new bonds or a Census 2021 figure, not today's advertised prices; say crime rates divide by 2021 residents, so busy centres read high. ${NOT_ACROSS_CITIES} Credit Uvicus and the agencies in "attribution", and link the suburb's url.`;

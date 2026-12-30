@@ -1,7 +1,6 @@
 import type { ExpressionSpecification } from "maplibre-gl";
-import { suburbs } from "@/data/suburbs";
 import type { Choropleth, SafetyMetric } from "@/lib/map-store";
-import type { SafetyBand, Suburb } from "@/lib/suburb-types";
+import type { SafetyBand, Suburb, TransitMode } from "@/lib/suburb-types";
 
 /**
  * Colorblind-safe 5-class sequential fills. Darker = more of the mapped value.
@@ -83,56 +82,57 @@ function safetyQuintileBands(rows: { id: string; value: number }[]): Map<string,
   return map;
 }
 
-function rateRows(pick: (s: Suburb) => number | null | undefined): { id: string; value: number }[] {
-  return suburbs.flatMap((s) => {
-    const value = pick(s);
-    return value == null ? [] : [{ id: s.id, value }];
-  });
-}
+type Range = { min: number; max: number };
 
-const rents = suburbs.flatMap((s) =>
-  s.housing?.medianWeeklyRent != null ? [{ id: s.id, value: s.housing.medianWeeklyRent }] : [],
-);
-const bornAu = suburbs.flatMap((s) =>
-  s.backgrounds ? [{ id: s.id, value: s.backgrounds.pctBornAustralia }] : [],
-);
-const transitWalks = suburbs.flatMap((s) =>
-  s.transit.walkPct > 0 ? [{ id: s.id, value: s.transit.walkPct }] : [],
-);
-const violenceRates = rateRows((s) => s.safety?.violencePer1000);
-const propertyRates = rateRows((s) => s.safety?.propertyPer1000);
-const allRates = rateRows((s) => s.safety?.allPer1000);
-const domesticRates = rateRows((s) => s.safety?.domesticPer1000);
-
-export const housingBandById = quintileBands(rents);
-export const bornBandById = quintileBands(bornAu);
-const transitBaseBands = quintileBands(transitWalks);
-export const transitBandById = new Map<string, SafetyBand>();
-for (const suburb of suburbs) {
-  const band = transitBaseBands.get(suburb.id);
-  if (!band) continue;
-  const bump = suburb.transit.modesNearby.length >= 2 && band < 5;
-  transitBandById.set(suburb.id, bump ? ((band + 1) as SafetyBand) : band);
-}
-export const violenceBandById = safetyQuintileBands(violenceRates);
-export const propertyBandById = safetyQuintileBands(propertyRates);
-export const allBandById = safetyQuintileBands(allRates);
-export const domesticBandById = safetyQuintileBands(domesticRates);
-
-const SAFETY_BANDS: Record<SafetyMetric, Map<string, SafetyBand>> = {
-  all: allBandById,
-  violence: violenceBandById,
-  property: propertyBandById,
-  domestic: domesticBandById,
+export type Bands = {
+  safety: Record<SafetyMetric, Map<string, SafetyBand>>;
+  housing: Map<string, SafetyBand>;
+  transit: Map<string, SafetyBand>;
+  backgrounds: Map<string, SafetyBand>;
+  rentRange: Range;
+  bornRange: Range;
 };
 
-export const rentRange = {
-  min: rents.length ? Math.min(...rents.map((r) => r.value)) : 0,
-  max: rents.length ? Math.max(...rents.map((r) => r.value)) : 1,
-};
-export const bornAuRange = {
-  min: bornAu.length ? Math.min(...bornAu.map((r) => r.value)) : 0,
-  max: bornAu.length ? Math.max(...bornAu.map((r) => r.value)) : 1,
+function rangeOf(rows: { value: number }[]): Range {
+  if (!rows.length) return { min: 0, max: 1 };
+  const values = rows.map((row) => row.value);
+  return { min: Math.min(...values), max: Math.max(...values) };
+}
+
+/** Quintiles for every layer, among one city's suburbs. */
+export function buildBands(suburbs: readonly Suburb[]): Bands {
+  const rows = (pick: (s: Suburb) => number | null | undefined) =>
+    suburbs.flatMap((s) => {
+      const value = pick(s);
+      return value == null ? [] : [{ id: s.id, value }];
+    });
+  const rents = rows((s) => s.housing?.medianWeeklyRent);
+  const born = rows((s) => s.backgrounds?.pctBornAustralia);
+  const transit = quintileBands(rows((s) => s.transit.walkPct || null));
+  for (const { id, transit: t } of suburbs) {
+    const band = transit.get(id);
+    if (band && band < 5 && t.modesNearby.length >= 2) transit.set(id, (band + 1) as SafetyBand);
+  }
+  return {
+    safety: {
+      all: safetyQuintileBands(rows((s) => s.safety?.allPer1000)),
+      violence: safetyQuintileBands(rows((s) => s.safety?.violencePer1000)),
+      property: safetyQuintileBands(rows((s) => s.safety?.propertyPer1000)),
+      domestic: safetyQuintileBands(rows((s) => s.safety?.domesticPer1000)),
+    },
+    housing: quintileBands(rents),
+    transit,
+    backgrounds: quintileBands(born),
+    rentRange: rangeOf(rents),
+    bornRange: rangeOf(born),
+  };
+}
+
+export const TRANSIT_MODE_COLOR: Record<TransitMode, string> = {
+  rail: "#1C1917",
+  metro: "#DB2777",
+  lightrail: "#C2410C",
+  ferry: "#0369A1",
 };
 
 const BAND_PROP: Record<SafetyMetric, string> = {
@@ -175,10 +175,6 @@ export function fillColorExpression(
   return discreteFill("bornBand", BORN_AU_FILL);
 }
 
-export function activeSafetyBand(suburb: Suburb, metric: SafetyMetric): SafetyBand | undefined {
-  return SAFETY_BANDS[metric].get(suburb.id);
-}
-
 export function formatAud(amount: number): string {
   return new Intl.NumberFormat("en-AU", {
     style: "currency",
@@ -188,22 +184,18 @@ export function formatAud(amount: number): string {
 }
 
 export function suburbFill(
-  suburb: Suburb,
+  bands: Bands,
+  id: string,
   layer: Choropleth,
   metric: SafetyMetric = "all",
 ): string {
-  if (layer === "safety") {
-    const band = activeSafetyBand(suburb, metric);
-    return band ? SAFETY_FILL[band] : NEUTRAL_FILL;
-  }
-  if (layer === "housing") {
-    const band = housingBandById.get(suburb.id);
-    return band ? HOUSING_FILL[band] : NEUTRAL_FILL;
-  }
-  if (layer === "transit") {
-    const band = transitBandById.get(suburb.id);
-    return band ? TRANSIT_FILL[band] : NEUTRAL_FILL;
-  }
-  const band = bornBandById.get(suburb.id);
-  return band ? BORN_AU_FILL[band] : NEUTRAL_FILL;
+  const [band, fills] =
+    layer === "safety"
+      ? [bands.safety[metric].get(id), SAFETY_FILL]
+      : layer === "housing"
+        ? [bands.housing.get(id), HOUSING_FILL]
+        : layer === "transit"
+          ? [bands.transit.get(id), TRANSIT_FILL]
+          : [bands.backgrounds.get(id), BORN_AU_FILL];
+  return band ? fills[band] : NEUTRAL_FILL;
 }

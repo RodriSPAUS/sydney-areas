@@ -5,6 +5,25 @@ Whoever continues (human or agent) reads this; chat is not enough.
 
 ---
 
+## 2026-12-31 — Melbourne before Brisbane, and a city chooser
+
+**What:** `/melbourne` with 572 suburbs, `/` as a city chooser, data split per
+city. Transit walking shares are computed at build time. MCP tools take `city`
+and default to Sydney.
+
+**Why Melbourne first:** Victoria publishes offences by suburb, with family
+violence and retail theft split out. Queensland police leave sexual offences
+and domestic-violence order breaches out by suburb, and their open data store
+was refusing downloads.
+
+**Limits, on purpose:** Melbourne counts offences and Sydney incidents, in
+different groups, so nothing compares the two. CSA's "other crimes against the
+person" (homicide, sexual offences, abduction, blackmail) counts as violence.
+Rent is Census 2021 only: the Homes Victoria file could not be downloaded.
+Ancestry, language and families wait for the ABS site, which was closed.
+
+---
+
 ## 2026-12-31 — City in the URL
 
 **What:** The map is at `/sydney` and suburb pages at `/sydney/suburb/<id>`.
