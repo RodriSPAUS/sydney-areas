@@ -82,6 +82,19 @@ function safetyQuintileBands(rows: { id: string; value: number }[]): Map<string,
   return map;
 }
 
+/** Suburbs that share one published figure must not fall either side of a cut. */
+function shareTies(
+  bands: Map<string, SafetyBand>,
+  rows: { id: string; value: number }[],
+): Map<string, SafetyBand> {
+  const lowest = new Map<number, SafetyBand>();
+  for (const { id, value } of rows) {
+    const band = bands.get(id)!;
+    lowest.set(value, Math.min(band, lowest.get(value) ?? 5) as SafetyBand);
+  }
+  return new Map(rows.map(({ id, value }) => [id, lowest.get(value)!]));
+}
+
 type Range = { min: number; max: number };
 
 export type Bands = {
@@ -120,7 +133,7 @@ export function buildBands(suburbs: readonly Suburb[]): Bands {
       property: safetyQuintileBands(rows((s) => s.safety?.propertyPer1000)),
       domestic: safetyQuintileBands(rows((s) => s.safety?.domesticPer1000)),
     },
-    housing: quintileBands(rents),
+    housing: shareTies(quintileBands(rents), rents),
     transit,
     backgrounds: quintileBands(born),
     rentRange: rangeOf(rents),
