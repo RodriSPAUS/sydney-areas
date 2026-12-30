@@ -10,6 +10,7 @@ import { SYDNEY } from "../../cities/index.ts";
 import {
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
+  RENT_NOT_RANKED,
   SAFETY_DENOMINATOR_NOTE,
   SAFETY_TOO_FEW,
   SAFETY_VISITOR_NOTE,
@@ -66,7 +67,7 @@ function layerLabel(layer: Choropleth, { agencies, copy, crimeUnit }: CityConfig
   if (layer === "safety")
     return `Recorded ${crimeUnit} per 1,000 Census 2021 residents, last 12 months (${agencies.crime})`;
   if (layer === "housing")
-    return `Median weekly rent, AUD (${copy.bondRent ? `${copy.bondRent.source}, else ` : ""}ABS Census 2021)`;
+    return `Median weekly rent, AUD (${copy.bondRent ? `${copy.bondRent.source}${copy.bondRent.rankCensus ? ", else ABS Census 2021" : ""}` : "ABS Census 2021"})`;
   if (layer === "transit") return `% of the suburb near a stop. ${copy.transitNote}`;
   return "% of residents born in Australia (ABS Census 2021)";
 }
@@ -181,8 +182,10 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
             threeBedroom: h.rent3Br ?? null,
             house: h.rentHouse ?? null,
             flat: h.rentFlat ?? null,
+            ...(h.byType ? { byDwelling: h.byType } : {}),
           }
         : null,
+      coversArea: h.area ?? null,
       medianSalePriceAud: h.medianPurchase ?? null,
       salePeriod: h.medianPurchase != null ? (salesPeriod ?? null) : null,
       census2021: {
@@ -190,9 +193,11 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
         medianMortgageMonthlyAud: h.medianMortgageMonthly2021 ?? null,
       },
       rank: rankOut("housing", ranks.rank(s.id, "housing", "all")),
-      notes: [bonds?.note ?? HOUSING_CENSUS_NOTE, h.rentNote].filter((n): n is string =>
-        Boolean(n),
-      ),
+      notes: [
+        bonds?.note ?? HOUSING_CENSUS_NOTE,
+        h.rentNote,
+        h.ranked === false ? RENT_NOT_RANKED : null,
+      ].filter((n): n is string => Boolean(n)),
     };
   }
 

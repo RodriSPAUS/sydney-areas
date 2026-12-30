@@ -25,6 +25,8 @@ export type CityCopy = {
     note: string;
     scope: string;
     credit: string;
+    /** Rank and colour a Census 2021 rent where no bond figure exists. */
+    rankCensus: boolean;
     /** For AI assistants: what the figure is, and what it covers. */
     source: string;
   } | null;

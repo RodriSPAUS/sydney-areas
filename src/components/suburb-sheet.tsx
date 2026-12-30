@@ -9,6 +9,7 @@ import { useCity } from "@/lib/city-context";
 import {
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
+  RENT_NOT_RANKED,
   NO_DATA_LABEL,
   SAFETY_DENOMINATOR_NOTE,
   SAFETY_TOO_FEW,
@@ -205,6 +206,7 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
   const bonds = h?.source === "bonds" ? config.copy.bondRent : null;
   const beds: { label: string; value: number }[] = [];
   if (bonds && h) {
+    beds.push(...(h.byType ?? []));
     if (h.rent1Br != null) beds.push({ label: "1 bed", value: h.rent1Br });
     if (h.rent2Br != null) beds.push({ label: "2 bed", value: h.rent2Br });
     if (h.rent3Br != null) beds.push({ label: "3 bed", value: h.rent3Br });
@@ -223,12 +225,14 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
       )}
       {bonds && h ? (
         <p className="text-sm text-muted">
-          All dwellings{h.postcode ? ` · postcode ${h.postcode}` : ""} · {h.period ?? ""}
+          All dwellings{h.postcode ? ` · postcode ${h.postcode}` : ""}
+          {h.area ? ` · ${h.area} together` : ""} · {h.period ?? ""}
         </p>
       ) : h ? (
         <p className="text-muted">ABS Census 2021</p>
       ) : null}
       {h ? <p className="text-xs text-muted">{bonds ? bonds.note : HOUSING_CENSUS_NOTE}</p> : null}
+      {h?.ranked === false ? <p className="text-xs text-muted">{RENT_NOT_RANKED}</p> : null}
       {hRank ? <p className="text-xs text-muted">{rankSentence("housing", hRank)}</p> : null}
       {hh ? (
         <>

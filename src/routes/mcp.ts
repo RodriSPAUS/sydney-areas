@@ -6,6 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { melbourne } from "@/cities/melbourne-data";
 import { sydney } from "@/cities/sydney-data";
 import melbourneCensus from "@/data/melbourne/census.json";
+import melbourneRent from "@/data/melbourne/rent.json";
 import melbourneSafety from "@/data/melbourne/safety.json";
 import sydneyCensus from "@/data/sydney/census.json";
 import sydneyRent from "@/data/sydney/rent.json";
@@ -73,7 +74,8 @@ const handle = createMcpHandler(
         suburbs: melbourne.suburbs,
         datasets: [
           dataset("Safety", `12 months to ${melbourneSafety.latestMonthInFile}`, melbourneSafety),
-          dataset("Rent, households and backgrounds", "Census 2021", melbourneCensus),
+          dataset("Housing", melbourneRent.period, melbourneRent),
+          dataset("Households and backgrounds", "Census 2021", melbourneCensus),
           {
             name: "Transit",
             attribution: "Transport Victoria, GTFS Schedule",

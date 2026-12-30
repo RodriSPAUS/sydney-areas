@@ -31,6 +31,9 @@ export const SAFETY_TOO_FEW =
 export const HOUSING_CENSUS_NOTE =
   "ABS Census 2021 median rent. Not today’s advertised price. Not Domain or CoreLogic.";
 
+export const RENT_NOT_RANKED =
+  "No newer rent is published for this suburb by name. A 2021 rent cannot be ranked with 2026 ones.";
+
 export const BACKGROUNDS_NOTE =
   "Ancestry is Census 2021. People can report more than one origin. This is not a judgement of the suburb.";
 

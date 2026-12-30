@@ -1,5 +1,6 @@
 import census from "@/data/melbourne/census.json";
 import polygons from "@/data/melbourne/polygons.json";
+import rent from "@/data/melbourne/rent.json";
 import safety from "@/data/melbourne/safety.json";
 import stops from "@/data/melbourne/transit-stops.json";
 import transit from "@/data/melbourne/transit.json";
@@ -10,6 +11,7 @@ import { createCity } from "@/lib/city-model";
 export const melbourne = createCity(MELBOURNE, {
   census,
   polygons,
+  rent,
   safety,
   stops,
   transit,

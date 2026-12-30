@@ -4,7 +4,7 @@ Maps of Greater Sydney and Greater Melbourne suburbs. No account.
 
 Sydney: Safety is BOCSAR recorded incidents. Who lives there is ABS Census 2021. Weekly rent is NSW DCJ new-bond medians by postcode, with Census 2021 as fallback. Census age, renting, and families sit on the Housing sheet.
 
-Melbourne: Safety is Crime Statistics Agency (CSA) recorded offences. Rent and who lives there are ABS Census 2021. Transit is trains and trams.
+Melbourne: Safety is Crime Statistics Agency (CSA) recorded offences. Rent is Homes Victoria new bonds over 12 months, for the 166 suburbs it names. Who lives there is ABS Census 2021. Transit is trains and trams.
 
 ## Cities
 
@@ -39,7 +39,8 @@ npm run dev
 - Transit: `src/data/sydney/transit-stops.json` (stops) and `src/data/sydney/transit-lines.json` (simplified shapes). Transport for NSW Complete GTFS, CC-BY. Rail, metro, light rail, and ferry only. Metro is a named subset of the rail points, drawn in its own colour, and is not double-counted as rail. Suburb colour is the share of the polygon within 800 m of one of those stops, not the count of points inside the boundary. Lines are the GTFS shapes for those services, clipped to Greater Sydney and simplified, and are loaded only when Transit is first shown. No bus.
 - Melbourne safety: `src/data/melbourne/safety.json`, CSA LGA Recorded Offences, Table 03 (CC BY 4.0). CSA folds homicide and sexual offences into one count by suburb. Offences, not incidents: do not compare with Sydney.
 - Melbourne transit: Transport Victoria GTFS Schedule (CC BY 4.0), metropolitan and V/Line trains and trams.
-- Melbourne gaps: no ancestry, language or family figures until `npm run data:census -- --city melbourne` can reach the ABS DataPack; no new-bond rents (Homes Victoria) yet.
+- Melbourne gaps: no ancestry, language or family figures until `npm run data:census -- --city melbourne` can reach the ABS DataPack. The same goes for nine Sydney suburbs, see the decision log.
+- Melbourne rent: `src/data/melbourne/rent.json`. By hand each quarter: download the workbook and run `npm run data:rent:vic -- <file.xlsx>`. Suburbs it does not name show their 2021 rent without colour or rank.
 - `src/data/<city>/transit.json` holds the walking shares. Re-run `data:transit` after stops or polygons change.
 - Refresh:
 

@@ -99,6 +99,7 @@ export const SYDNEY: CityConfig = {
     safetySheetNote:
       "All is violence + property. Retail theft and domestic assault are not in All. The list is the last 12 months. NSW Bureau of Crime Statistics and Research (BOCSAR). CC-BY 3.0 AU. Population: ABS Census 2021.",
     bondRent: {
+      rankCensus: true,
       agency: "DCJ",
       legendTitle: "Weekly rent (new bonds, DCJ)",
       legendNote:

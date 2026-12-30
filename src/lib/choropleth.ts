@@ -106,7 +106,7 @@ export function buildBands(suburbs: readonly Suburb[]): Bands {
       const value = pick(s);
       return value == null ? [] : [{ id: s.id, value }];
     });
-  const rents = rows((s) => s.housing?.medianWeeklyRent);
+  const rents = rows((s) => (s.housing?.ranked === false ? null : s.housing?.medianWeeklyRent));
   const born = rows((s) => s.backgrounds?.pctBornAustralia);
   const transit = quintileBands(rows((s) => s.transit.walkPct || null));
   for (const { id, transit: t } of suburbs) {

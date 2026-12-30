@@ -32,7 +32,8 @@ export function safetyRate(suburb: Suburb, metric: SafetyMetric): number | null 
 /** The value a layer colours a suburb by, or null when it is not ranked. */
 export function layerValue(suburb: Suburb, layer: Choropleth, metric: SafetyMetric): number | null {
   if (layer === "safety") return safetyRate(suburb, metric);
-  if (layer === "housing") return suburb.housing?.medianWeeklyRent ?? null;
+  if (layer === "housing")
+    return suburb.housing?.ranked === false ? null : (suburb.housing?.medianWeeklyRent ?? null);
   if (layer === "transit") return suburb.transit.walkPct > 0 ? suburb.transit.walkPct : null;
   return suburb.backgrounds?.pctBornAustralia ?? null;
 }

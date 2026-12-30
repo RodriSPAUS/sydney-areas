@@ -20,8 +20,8 @@ export const MELBOURNE: CityConfig = {
   agencies: {
     crime: "CSA",
     transit: "Transport Victoria",
-    openData: "ABS and the Crime Statistics Agency (CSA)",
-    notAffiliated: "ABS, CSA or Transport Victoria",
+    openData: "the ABS, the Crime Statistics Agency (CSA) and Homes Victoria",
+    notAffiliated: "ABS, CSA, Homes Victoria or Transport Victoria",
   },
   offences: [
     { key: "assaultNonDv", label: "Non-family assault" },
@@ -41,11 +41,11 @@ export const MELBOURNE: CityConfig = {
   ],
   copy: {
     description:
-      "Crime, rent and who lives there — ranked among Greater Melbourne suburbs. Independent map on ABS and Crime Statistics Agency open data. Not affiliated with those agencies. Not a live risk score.",
+      "Crime, rent and who lives there — ranked among Greater Melbourne suburbs. Independent map on ABS, Crime Statistics Agency and Homes Victoria open data. Not affiliated with those agencies. Not a live risk score.",
     aboutIntro:
-      "Uvicus is an independent map of Greater Melbourne suburbs. It is not affiliated with, or endorsed by, the ABS, the Crime Statistics Agency (CSA) or Transport Victoria. Colours rank suburbs on this map. They are not a live risk score and not an official safety rating.",
+      "Uvicus is an independent map of Greater Melbourne suburbs. It is not affiliated with, or endorsed by, the ABS, the Crime Statistics Agency (CSA), Homes Victoria or Transport Victoria. Colours rank suburbs on this map. They are not a live risk score and not an official safety rating.",
     licences:
-      "Crime Statistics Agency CC BY 4.0. ABS Census 2021 and SAL CC BY 4.0. Transport Victoria GTFS Schedule CC BY 4.0.",
+      "Crime Statistics Agency CC BY 4.0. Homes Victoria Rental Report CC BY 4.0. ABS Census 2021 and SAL CC BY 4.0. Transport Victoria GTFS Schedule CC BY 4.0.",
     sources: [
       {
         name: "Safety",
@@ -55,7 +55,7 @@ export const MELBOURNE: CityConfig = {
       {
         name: "Housing",
         detail:
-          "ABS Census 2021 median weekly rent. It is a 2021 figure, not today’s advertised price. Not Domain or CoreLogic prices. Census 2021 median age and share renting sit on the housing sheet, not on their own map layer.",
+          "Homes Victoria Rental Report: median weekly rent of new bonds over 12 months, with figures by dwelling type. It names about 165 Greater Melbourne suburbs, some of them in groups that share one figure. Other suburbs show their ABS Census 2021 rent on the sheet and get no colour or rank, because 2021 and 2026 rents cannot be compared. Not Domain or CoreLogic prices. Census 2021 median age and share renting sit on the housing sheet, not on their own map layer.",
       },
       {
         name: "Backgrounds",
@@ -73,11 +73,11 @@ export const MELBOURNE: CityConfig = {
           "Australian Bureau of Statistics Suburbs and Localities 2021 (SAL), inside the Greater Melbourne capital city area.",
       },
     ],
-    mapAttribution: "Boundaries ABS · Safety CSA · Rent Census 2021",
+    mapAttribution: "Boundaries ABS · Safety CSA · Rent Homes Victoria",
     footerSources:
-      "Sources (open data, unofficial): Boundaries ABS SAL 2021 · Safety Crime Statistics Agency · Households, birthplace and rent Census 2021.",
+      "Sources (open data, unofficial): Boundaries ABS SAL 2021 · Safety Crime Statistics Agency · Households and birthplace Census 2021 · Rent Homes Victoria or Census 2021.",
     firstVisitSources:
-      "Open data from ABS and the Crime Statistics Agency. Uvicus is independent — not a government site.",
+      "Open data from ABS, the Crime Statistics Agency and Homes Victoria. Uvicus is independent — not a government site.",
     safetyDisclaimer:
       "Ranked on this map by recorded offences per 1,000 residents. Not an official CSA score and not a live risk score.",
     safetyDefinitions:
@@ -86,7 +86,17 @@ export const MELBOURNE: CityConfig = {
       "No CSA row for this suburb. The boundary is from ABS Suburbs and Localities 2021.",
     safetySheetNote:
       "All is violence + property. Retail theft and family violence assault are not in All. CSA does not split homicide and sexual offences by suburb. The list is the last 12 months. Crime Statistics Agency Victoria. CC BY 4.0. Population: ABS Census 2021.",
-    bondRent: null,
+    bondRent: {
+      rankCensus: false,
+      agency: "Homes Victoria",
+      legendTitle: "Weekly rent (new bonds, 12 months)",
+      legendNote:
+        "All dwellings. Darker = higher rent. Homes Victoria names about 165 suburbs, some in groups that share a colour. The rest are grey.",
+      note: "Median weekly rent of new bonds over 12 months (Homes Victoria). Not today’s advertised price.",
+      scope: "Homes Victoria reports some suburbs together. Cells with few bonds are omitted.",
+      credit: "Homes Victoria, Rental Report. CC BY 4.0.",
+      source: "Homes Victoria Rental Report, new bonds over 12 months",
+    },
     transitNote:
       "Share of this suburb within 800 m of a train station or tram stop. A stop in the next suburb still counts. Not a trip planner.",
     transitNoBus:

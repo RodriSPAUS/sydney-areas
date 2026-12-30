@@ -373,7 +373,11 @@ async function main() {
       type: "Feature",
       id,
       bbox,
-      properties: { id, name: shown },
+      properties: {
+        id,
+        name: shown,
+        code: String(f.properties.sal_code_2021 ?? f.properties.SAL_CODE_2021),
+      },
       geometry: f.geometry,
     });
   }
@@ -386,7 +390,7 @@ async function main() {
       type: "Feature",
       id,
       bbox: f.bbox ?? featureBBox(f.geometry),
-      properties: { id, name: String(f.properties.name) },
+      properties: { ...f.properties, id, name: String(f.properties.name) },
       geometry: f.geometry,
     });
   }

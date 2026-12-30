@@ -76,6 +76,12 @@ export type Suburb = {
     rent3Br?: number | null;
     rentHouse?: number | null;
     rentFlat?: number | null;
+    /** Area the bond figure covers, when that is not this suburb alone. */
+    area?: string;
+    /** Medians by dwelling, where the state publishes them this way. */
+    byType?: { label: string; value: number }[];
+    /** False for a Census rent shown beside newer bond rents: too old to rank with them. */
+    ranked?: boolean;
   };
   households?: {
     medianAge: number;

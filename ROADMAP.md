@@ -95,7 +95,8 @@ Exit to paid ads: ~1,000 visits/month or ~200 Domain clicks/month.
 
 - [ ] Clone pipeline to Brisbane (new state crime source). Brought forward 2026-12-31, no longer waits for Phase 2 traffic. City URLs are in.
 - [x] Melbourne: map, suburb pages, city chooser, MCP
-- [ ] Melbourne: new-bond rents (Homes Victoria) and ancestry (ABS DataPack)
+- [x] Melbourne: new-bond rents (Homes Victoria)
+- [ ] Melbourne, and nine Sydney suburbs: ancestry, language and families (ABS DataPack)
 - [ ] More sheet partners: storage, contents insurance — never on the map
 - [ ] Optional one-page suburb PDF for an agent to host
 - [ ] Login only if a loose email list is no longer enough

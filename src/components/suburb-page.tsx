@@ -8,6 +8,7 @@ import type { City } from "@/lib/city-model";
 import {
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
+  RENT_NOT_RANKED,
   SAFETY_DENOMINATOR_NOTE,
   SAFETY_TOO_FEW,
   SAFETY_VISITOR_NOTE,
@@ -111,6 +112,7 @@ function HousingSection({ suburb }: { suburb: Suburb }) {
             ["3 bed", h.rent3Br],
             ["House", h.rentHouse],
             ["Flat", h.rentFlat],
+            ...(h.byType ?? []).map(({ label, value }) => [label, value]),
           ] as [string, number | null | undefined][]
         ).filter((row): row is [string, number] => row[1] != null)
       : [];
@@ -136,8 +138,9 @@ function HousingSection({ suburb }: { suburb: Suburb }) {
       {h ? (
         <Note>
           {bonds
-            ? `${bonds.note} ${h.postcode ? `Postcode ${h.postcode}, ` : ""}${h.period ?? ""}.`
+            ? `${bonds.note} ${h.area ? `Covers ${h.area}. ` : ""}${h.postcode ? `Postcode ${h.postcode}, ` : ""}${h.period ?? ""}.`
             : HOUSING_CENSUS_NOTE}
+          {h.ranked === false ? ` ${RENT_NOT_RANKED}` : ""}
         </Note>
       ) : null}
     </>

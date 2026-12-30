@@ -5,6 +5,31 @@ Whoever continues (human or agent) reads this; chat is not enough.
 
 ---
 
+## 2026-12-31 — Nine Sydney suburbs had a namesake's figures
+
+**What:** Darlington, Enmore, Greendale, Kingswood, Lilli Pilli, Nelson,
+Silverwater, Summer Hill and The Rocks showed Census and rent figures of
+another NSW place with the same name (Enmore had Armidale's postcode). Sydney
+polygons now carry their SAL code, the Census script joins on it, and
+`data:check` fails if the two disagree. Crime figures were not affected.
+
+**Until the next refresh:** ancestry, language and families are blank for the
+nine, because the ABS DataPack site is closed. Silverwater and Summer Hill
+show Census 2021 rent; the other seven take the DCJ figure of their postcode.
+
+---
+
+## 2026-12-31 — Melbourne rents: named suburbs only
+
+**What:** Homes Victoria medians for 166 suburbs, 12 months to June 2026.
+Others keep a Census 2021 rent on the sheet, with no colour or rank.
+
+**Why:** The workbook reports areas and does not define which other suburbs
+each one covers. Guessing would invent figures, and ranking 2021 rents with
+2026 ones would make unnamed suburbs look cheap.
+
+---
+
 ## 2026-12-31 — Melbourne before Brisbane, and a city chooser
 
 **What:** `/melbourne` with 572 suburbs, `/` as a city chooser, data split per

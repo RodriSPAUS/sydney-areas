@@ -49,6 +49,7 @@ type CensusRow = {
 
 type RentRow = {
   id: string;
+  name?: string;
   medianWeeklyRent?: number | null;
   medianPurchase?: number | null;
   period?: string;
@@ -60,6 +61,8 @@ type RentRow = {
   rent3Br?: number | null;
   rentHouse?: number | null;
   rentFlat?: number | null;
+  area?: string;
+  byType?: { label: string; value: number }[];
 };
 
 type TransitRow = {
@@ -125,40 +128,34 @@ function safetyOf(row: SafetyRow | undefined): Suburb["safety"] {
   };
 }
 
-/**
- * Which Census topics this city's file holds. A file built without the ABS
- * DataPack has no ancestry or family figures for anyone; where the file has
- * them, a suburb missing its own is too small to describe and is left out.
- */
-type CensusTopics = { ancestry: boolean; families: boolean };
-
-function householdsOf(row: CensusRow | undefined, topics: CensusTopics): Suburb["households"] {
+function householdsOf(row: CensusRow | undefined): Suburb["households"] {
   const pctRenting = clampPersonPct(row?.pctRenting);
-  const families = clampPersonPct(row?.pctFamiliesWithChildren);
   if (row?.medianAge == null || pctRenting == null) return undefined;
-  if (topics.families && families == null) return undefined;
   return {
     medianAge: row.medianAge,
     pctRenting,
-    pctFamiliesWithChildren: families,
+    pctFamiliesWithChildren: clampPersonPct(row.pctFamiliesWithChildren),
   };
 }
 
-function backgroundsOf(row: CensusRow | undefined, topics: CensusTopics): Suburb["backgrounds"] {
+/** Ancestry and language can be missing on their own: they come from another ABS file. */
+function backgroundsOf(row: CensusRow | undefined): Suburb["backgrounds"] {
   const born = clampPersonPct(row?.pctBornAustralia);
   if (!row || born == null) return undefined;
-  const topAncestries = (row.topAncestries ?? []).filter(
-    (item) => typeof item.pct === "number" && item.pct >= 0 && item.pct <= 100,
-  );
-  if (topics.ancestry && !topAncestries.length) return undefined;
   return {
     pctBornAustralia: born,
-    topAncestries,
+    topAncestries: (row.topAncestries ?? []).filter(
+      (item) => typeof item.pct === "number" && item.pct >= 0 && item.pct <= 100,
+    ),
     topLanguageOther: row.topLanguageOther || null,
   };
 }
 
-function housingOf(census: CensusRow | undefined, rent: RentRow | undefined): Suburb["housing"] {
+function housingOf(
+  census: CensusRow | undefined,
+  rent: RentRow | undefined,
+  rankCensus: boolean,
+): Suburb["housing"] {
   const rent2021 = census?.medianWeeklyRent2021 ?? null;
   const fromCensus: Suburb["housing"] =
     rent2021 == null
@@ -169,6 +166,7 @@ function housingOf(census: CensusRow | undefined, rent: RentRow | undefined): Su
           medianMortgageMonthly2021: census?.medianMortgageMonthly2021,
           source: "census-2021",
           period: "Census 2021",
+          ranked: rankCensus,
         };
   if (!rent || (rent.medianWeeklyRent == null && rent.medianPurchase == null)) return fromCensus;
   return {
@@ -176,6 +174,9 @@ function housingOf(census: CensusRow | undefined, rent: RentRow | undefined): Su
     ...(rent.medianWeeklyRent != null ? { medianWeeklyRent: rent.medianWeeklyRent } : {}),
     ...(rent.medianPurchase != null ? { medianPurchase: rent.medianPurchase } : {}),
     source: rent.medianWeeklyRent != null ? "bonds" : fromCensus?.source,
+    ranked: rent.medianWeeklyRent != null || rankCensus,
+    ...(rent.area && rent.area !== rent.name ? { area: rent.area } : {}),
+    byType: rent.byType,
     period: rent.period ?? fromCensus?.period,
     postcode: rent.postcode,
     rentNote: rent.bondsNote ?? rent.rentNote,
@@ -217,21 +218,15 @@ export function createCity(config: CityConfig, data: CityData): City {
   const rent = indexById<RentRow>(data.rent?.suburbs);
   const transit = indexById<TransitRow>(data.transit.suburbs);
 
-  const censusRows = [...census.values()];
-  const topics: CensusTopics = {
-    ancestry: censusRows.some((row) => row.topAncestries?.length),
-    families: censusRows.some((row) => row.pctFamiliesWithChildren != null),
-  };
-
   const suburbs: Suburb[] = features.map(({ bbox, properties: { id, name } }) => ({
     id,
     name,
     bbox,
     transit: transitOf(transit.get(id), places),
     safety: safetyOf(safety.get(id)),
-    households: householdsOf(census.get(id), topics),
-    backgrounds: backgroundsOf(census.get(id), topics),
-    housing: housingOf(census.get(id), rent.get(id)),
+    households: householdsOf(census.get(id)),
+    backgrounds: backgroundsOf(census.get(id)),
+    housing: housingOf(census.get(id), rent.get(id), config.copy.bondRent?.rankCensus ?? true),
   }));
   const byId = Object.fromEntries(suburbs.map((s) => [s.id, s]));
   const featureById = new Map(features.map((f) => [f.properties.id, f]));
