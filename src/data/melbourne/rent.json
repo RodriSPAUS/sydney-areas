@@ -1,0 +1,5542 @@
+{
+ "source": "Homes Victoria Rental Report, moving annual median rent by suburb and town",
+ "sourceUrl": "https://discover.data.vic.gov.au/dataset/rental-report-quarterly-moving-annual-rents-by-suburb-and-town",
+ "licence": "CC BY 4.0",
+ "attribution": "Homes Victoria, Rental Report",
+ "period": "Year to Jun 2026",
+ "extractedAt": "2026-12-30T22:05:30.362Z",
+ "suburbs": [
+  {
+   "id": "abbotsford",
+   "name": "Abbotsford",
+   "area": "Collingwood-Abbotsford",
+   "medianWeeklyRent": 650,
+   "bonds": 1525,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1050
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 775
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 965
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1174
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "albert-park",
+   "name": "Albert Park",
+   "area": "Albert Park-Middle Park-West St Kilda",
+   "medianWeeklyRent": 695,
+   "bonds": 546,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1110
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 845
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1200
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1600
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "alphington",
+   "name": "Alphington",
+   "area": "Fairfield-Alphington",
+   "medianWeeklyRent": 585,
+   "bonds": 693,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 850
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 900
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1150
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "altona",
+   "name": "Altona",
+   "area": "Altona",
+   "medianWeeklyRent": 560,
+   "bonds": 4196,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 378
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 560
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 480
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 540
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 590
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "armadale",
+   "name": "Armadale",
+   "area": "Armadale",
+   "medianWeeklyRent": 650,
+   "bonds": 550,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 478
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1100
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 870
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1125
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "ascot-vale",
+   "name": "Ascot Vale",
+   "area": "Moonee Ponds-Ascot Vale",
+   "medianWeeklyRent": 585,
+   "bonds": 1444,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 501
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 570
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 780
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 990
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "ashburton",
+   "name": "Ashburton",
+   "area": "Burwood-Ashburton",
+   "medianWeeklyRent": 700,
+   "bonds": 819,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 585
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 700
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 870
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "aspendale",
+   "name": "Aspendale",
+   "area": "Aspendale-Chelsea-Carrum",
+   "medianWeeklyRent": 630,
+   "bonds": 960,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 435
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 590
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 688
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 890
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "avondale-heights",
+   "name": "Avondale Heights",
+   "area": "Keilor East-Avondale Heights",
+   "medianWeeklyRent": 575,
+   "bonds": 1097,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 625
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 530
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 620
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 850
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "balwyn",
+   "name": "Balwyn",
+   "area": "Balwyn",
+   "medianWeeklyRent": 750,
+   "bonds": 781,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 505
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 800
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 775
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1050
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "bayswater",
+   "name": "Bayswater",
+   "area": "Bayswater",
+   "medianWeeklyRent": 590,
+   "bonds": 432,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 645
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 515
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 700
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "beaumaris",
+   "name": "Beaumaris",
+   "area": "Hampton-Beaumaris",
+   "medianWeeklyRent": 800,
+   "bonds": 896,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 670
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 900
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 895
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1395
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "bentleigh",
+   "name": "Bentleigh",
+   "area": "Bentleigh",
+   "medianWeeklyRent": 720,
+   "bonds": 1847,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 410
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 800
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 780
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1100
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "berwick",
+   "name": "Berwick",
+   "area": "Berwick",
+   "medianWeeklyRent": 600,
+   "bonds": 2376,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 570
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 510
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 570
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 625
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "blackburn",
+   "name": "Blackburn",
+   "area": "Blackburn",
+   "medianWeeklyRent": 640,
+   "bonds": 757,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 690
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 805
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "boronia",
+   "name": "Boronia",
+   "area": "Boronia",
+   "medianWeeklyRent": 580,
+   "bonds": 555,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 540
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 700
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "box-hill",
+   "name": "Box Hill",
+   "area": "Box Hill",
+   "medianWeeklyRent": 630,
+   "bonds": 2546,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 507
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 630
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 667
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 880
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "area": "Brighton",
+   "medianWeeklyRent": 893,
+   "bonds": 738,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 690
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1230
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 795
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1100
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1695
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "brighton-east",
+   "name": "Brighton East",
+   "area": "Brighton East",
+   "medianWeeklyRent": 900,
+   "bonds": 337,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 272
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 850
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 740
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 950
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1450
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "broadmeadows",
+   "name": "Broadmeadows",
+   "area": "Broadmeadows-Roxburgh Park",
+   "medianWeeklyRent": 530,
+   "bonds": 1863,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 360
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 485
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 520
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "brunswick",
+   "name": "Brunswick",
+   "area": "Brunswick",
+   "medianWeeklyRent": 640,
+   "bonds": 1820,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 643
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 900
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 690
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 850
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1100
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "brunswick-east",
+   "name": "Brunswick East",
+   "area": "East Brunswick",
+   "medianWeeklyRent": 620,
+   "bonds": 903,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 900
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 740
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 900
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1075
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "brunswick-west",
+   "name": "Brunswick West",
+   "area": "West Brunswick",
+   "medianWeeklyRent": 525,
+   "bonds": 916,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 430
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 778
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 690
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 790
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1075
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "bulleen",
+   "name": "Bulleen",
+   "area": "Bulleen-Templestowe-Doncaster",
+   "medianWeeklyRent": 700,
+   "bonds": 1651,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 615
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 695
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 895
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "bundoora",
+   "name": "Bundoora",
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "medianWeeklyRent": 575,
+   "bonds": 2156,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 590
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 585
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "burnley",
+   "name": "Burnley",
+   "area": "Richmond-Burnley",
+   "medianWeeklyRent": 670,
+   "bonds": 2368,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1050
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 783
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1050
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1300
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "burwood",
+   "name": "Burwood",
+   "area": "Burwood-Ashburton",
+   "medianWeeklyRent": 700,
+   "bonds": 819,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 585
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 700
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 870
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "burwood-east",
+   "name": "Burwood East",
+   "area": "Vermont-Forest Hill-Burwood East",
+   "medianWeeklyRent": 680,
+   "bonds": 881,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 680
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 773
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "camberwell",
+   "name": "Camberwell",
+   "area": "Camberwell-Glen Iris",
+   "medianWeeklyRent": 680,
+   "bonds": 1331,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 873
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 695
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 898
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1250
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "canterbury",
+   "name": "Canterbury",
+   "area": "Canterbury-Surrey Hills-Mont Albert",
+   "medianWeeklyRent": 680,
+   "bonds": 533,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 630
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 800
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1120
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "carlton",
+   "name": "Carlton",
+   "area": "Carlton-Parkville",
+   "medianWeeklyRent": 649,
+   "bonds": 2461,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 863
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 990
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1225
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "carlton-north",
+   "name": "Carlton North",
+   "area": "Carlton North",
+   "medianWeeklyRent": 763,
+   "bonds": 348,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 465
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 850
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 800
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 950
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1350
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "carnegie",
+   "name": "Carnegie",
+   "area": "Carnegie",
+   "medianWeeklyRent": 590,
+   "bonds": 1004,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 430
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 798
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 620
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 800
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1125
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "carrum",
+   "name": "Carrum",
+   "area": "Aspendale-Chelsea-Carrum",
+   "medianWeeklyRent": 630,
+   "bonds": 960,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 435
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 590
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 688
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 890
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "carrum-downs",
+   "name": "Carrum Downs",
+   "area": "Seaford-Carrum Downs",
+   "medianWeeklyRent": 580,
+   "bonds": 1468,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 490
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 510
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 580
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 680
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "caulfield",
+   "name": "Caulfield",
+   "area": "Caulfield",
+   "medianWeeklyRent": 690,
+   "bonds": 2278,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 850
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 680
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 900
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1250
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "chadstone",
+   "name": "Chadstone",
+   "area": "Chadstone-Oakleigh",
+   "medianWeeklyRent": 640,
+   "bonds": 935,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 690
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 810
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "chelsea",
+   "name": "Chelsea",
+   "area": "Aspendale-Chelsea-Carrum",
+   "medianWeeklyRent": 630,
+   "bonds": 960,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 435
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 590
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 688
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 890
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "cheltenham",
+   "name": "Cheltenham",
+   "area": "Cheltenham",
+   "medianWeeklyRent": 650,
+   "bonds": 1504,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 750
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 928
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "clayton",
+   "name": "Clayton",
+   "area": "Clayton",
+   "medianWeeklyRent": 630,
+   "bonds": 1999,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 678
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 800
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "clifton-hill",
+   "name": "Clifton Hill",
+   "area": "Fitzroy North-Clifton Hill",
+   "medianWeeklyRent": 750,
+   "bonds": 787,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1000
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 780
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1000
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1250
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "coburg",
+   "name": "Coburg",
+   "area": "Coburg-Pascoe Vale South",
+   "medianWeeklyRent": 620,
+   "bonds": 1125,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 430
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 750
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 923
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "coburg-north",
+   "name": "Coburg North",
+   "area": "Pascoe Vale-Coburg North",
+   "medianWeeklyRent": 560,
+   "bonds": 938,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 280
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 568
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 830
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "collingwood",
+   "name": "Collingwood",
+   "area": "Collingwood-Abbotsford",
+   "medianWeeklyRent": 650,
+   "bonds": 1525,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1050
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 775
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 965
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1174
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "craigieburn",
+   "name": "Craigieburn",
+   "area": "Craigieburn",
+   "medianWeeklyRent": 520,
+   "bonds": 3731,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 283
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 440
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 450
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 550
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "cranbourne",
+   "name": "Cranbourne",
+   "area": "Cranbourne",
+   "medianWeeklyRent": 590,
+   "bonds": 5190,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 360
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 475
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 540
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 610
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "croydon",
+   "name": "Croydon",
+   "area": "Croydon-Lilydale",
+   "medianWeeklyRent": 625,
+   "bonds": 1625,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 640
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "dandenong",
+   "name": "Dandenong",
+   "area": "Dandenong",
+   "medianWeeklyRent": 530,
+   "bonds": 1552,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 403
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 575
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 595
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 760
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "dandenong-north",
+   "name": "Dandenong North",
+   "area": "Dandenong North-Endeavour Hills",
+   "medianWeeklyRent": 550,
+   "bonds": 1017,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 350
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 490
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 650
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "deer-park",
+   "name": "Deer Park",
+   "area": "St Albans-Deer Park",
+   "medianWeeklyRent": 480,
+   "bonds": 1500,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 375
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 430
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 430
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 482
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 570
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "docklands",
+   "name": "Docklands",
+   "area": "Docklands",
+   "medianWeeklyRent": 730,
+   "bonds": 3032,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 621
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 800
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1200
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "doncaster",
+   "name": "Doncaster",
+   "area": "Bulleen-Templestowe-Doncaster",
+   "medianWeeklyRent": 700,
+   "bonds": 1651,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 615
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 695
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 895
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "doncaster-east",
+   "name": "Doncaster East",
+   "area": "Doncaster East-Donvale",
+   "medianWeeklyRent": 750,
+   "bonds": 859,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 593
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 725
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 553
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 700
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 880
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "donvale",
+   "name": "Donvale",
+   "area": "Doncaster East-Donvale",
+   "medianWeeklyRent": 750,
+   "bonds": 859,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 593
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 725
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 553
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 700
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 880
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "dromana",
+   "name": "Dromana",
+   "area": "Dromana-Portsea",
+   "medianWeeklyRent": 600,
+   "bonds": 1501,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 410
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 590
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "east-melbourne",
+   "name": "East Melbourne",
+   "area": "East Melbourne",
+   "medianWeeklyRent": 672,
+   "bonds": 430,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 525
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 725
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1200
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 850
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1300
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "elsternwick",
+   "name": "Elsternwick",
+   "area": "Elsternwick",
+   "medianWeeklyRent": 615,
+   "bonds": 549,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 640
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 880
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 788
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 850
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1400
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "eltham",
+   "name": "Eltham",
+   "area": "Eltham-Research-Montmorency",
+   "medianWeeklyRent": 663,
+   "bonds": 454,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 375
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 673
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 545
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 680
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 850
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "elwood",
+   "name": "Elwood",
+   "area": "Elwood",
+   "medianWeeklyRent": 615,
+   "bonds": 1112,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 640
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 875
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 821
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1100
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1525
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "endeavour-hills",
+   "name": "Endeavour Hills",
+   "area": "Dandenong North-Endeavour Hills",
+   "medianWeeklyRent": 550,
+   "bonds": 1017,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 350
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 490
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 650
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "epping",
+   "name": "Epping",
+   "area": "Mill Park-Epping",
+   "medianWeeklyRent": 540,
+   "bonds": 1864,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 525
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 488
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 540
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "essendon",
+   "name": "Essendon",
+   "area": "Essendon",
+   "medianWeeklyRent": 565,
+   "bonds": 1757,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 525
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 660
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 920
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "fairfield",
+   "name": "Fairfield",
+   "area": "Fairfield-Alphington",
+   "medianWeeklyRent": 585,
+   "bonds": 693,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 850
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 900
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1150
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "fawkner",
+   "name": "Fawkner",
+   "area": "Oak Park-Glenroy-Fawkner",
+   "medianWeeklyRent": 550,
+   "bonds": 1676,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 575
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "ferntree-gully",
+   "name": "Ferntree Gully",
+   "area": "Ferntree Gully",
+   "medianWeeklyRent": 615,
+   "bonds": 429,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 630
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 613
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 740
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "fitzroy",
+   "name": "Fitzroy",
+   "area": "Fitzroy",
+   "medianWeeklyRent": 700,
+   "bonds": 566,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 776
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1175
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 800
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1100
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "fitzroy-north",
+   "name": "Fitzroy North",
+   "area": "Fitzroy North-Clifton Hill",
+   "medianWeeklyRent": 750,
+   "bonds": 787,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1000
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 780
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1000
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1250
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "flemington",
+   "name": "Flemington",
+   "area": "Flemington-Kensington",
+   "medianWeeklyRent": 600,
+   "bonds": 1978,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 918
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 785
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 950
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "flinders",
+   "name": "Flinders",
+   "area": "Hastings-Flinders",
+   "medianWeeklyRent": 600,
+   "bonds": 523,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 495
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 510
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 620
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "footscray",
+   "name": "Footscray",
+   "area": "Footscray",
+   "medianWeeklyRent": 545,
+   "bonds": 1708,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 575
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "forest-hill",
+   "name": "Forest Hill",
+   "area": "Vermont-Forest Hill-Burwood East",
+   "medianWeeklyRent": 680,
+   "bonds": 881,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 680
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 773
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "frankston",
+   "name": "Frankston",
+   "area": "Frankston",
+   "medianWeeklyRent": 580,
+   "bonds": 1959,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 499
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 505
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 595
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 700
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "gladstone-park",
+   "name": "Gladstone Park",
+   "area": "Gladstone Park-Tullamarine",
+   "medianWeeklyRent": 550,
+   "bonds": 497,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 570
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "glen-iris",
+   "name": "Glen Iris",
+   "area": "Camberwell-Glen Iris",
+   "medianWeeklyRent": 680,
+   "bonds": 1331,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 873
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 695
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 898
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1250
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "glen-waverley",
+   "name": "Glen Waverley",
+   "area": "Glen Waverley-Mulgrave",
+   "medianWeeklyRent": 730,
+   "bonds": 1843,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 660
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 820
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "glenroy",
+   "name": "Glenroy",
+   "area": "Oak Park-Glenroy-Fawkner",
+   "medianWeeklyRent": 550,
+   "bonds": 1676,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 575
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "greensborough",
+   "name": "Greensborough",
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "medianWeeklyRent": 575,
+   "bonds": 2156,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 590
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 585
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hampton",
+   "name": "Hampton",
+   "area": "Hampton-Beaumaris",
+   "medianWeeklyRent": 800,
+   "bonds": 896,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 670
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 900
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 895
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1395
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hampton-park",
+   "name": "Hampton Park",
+   "area": "Narre Warren-Hampton Park",
+   "medianWeeklyRent": 580,
+   "bonds": 1980,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 360
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 485
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 650
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hastings",
+   "name": "Hastings",
+   "area": "Hastings-Flinders",
+   "medianWeeklyRent": 600,
+   "bonds": 523,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 495
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 510
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 620
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hawthorn",
+   "name": "Hawthorn",
+   "area": "Hawthorn",
+   "medianWeeklyRent": 580,
+   "bonds": 1297,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 625
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 963
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 760
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 990
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1500
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hawthorn-east",
+   "name": "Hawthorn East",
+   "area": "East Hawthorn",
+   "medianWeeklyRent": 625,
+   "bonds": 821,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 640
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1025
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 760
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1100
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1350
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "heidelberg",
+   "name": "Heidelberg",
+   "area": "Heidelberg-Heidelberg West",
+   "medianWeeklyRent": 600,
+   "bonds": 1349,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 678
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 533
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 780
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "heidelberg-west",
+   "name": "Heidelberg West",
+   "area": "Heidelberg-Heidelberg West",
+   "medianWeeklyRent": 600,
+   "bonds": 1349,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 678
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 533
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 780
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hoppers-crossing",
+   "name": "Hoppers Crossing",
+   "area": "Werribee-Hoppers Crossing",
+   "medianWeeklyRent": 485,
+   "bonds": 11627,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 378
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 410
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 420
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 460
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 520
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hughesdale",
+   "name": "Hughesdale",
+   "area": "Murrumbeena-Hughesdale",
+   "medianWeeklyRent": 590,
+   "bonds": 705,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 615
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 748
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 995
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "hurstbridge",
+   "name": "Hurstbridge",
+   "area": "Bundoora-Greensborough-Hurstbridge",
+   "medianWeeklyRent": 575,
+   "bonds": 2156,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 590
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 585
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "ivanhoe",
+   "name": "Ivanhoe",
+   "area": "Ivanhoe-Ivanhoe East",
+   "medianWeeklyRent": 600,
+   "bonds": 810,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 665
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 780
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 938
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "ivanhoe-east",
+   "name": "Ivanhoe East",
+   "area": "Ivanhoe-Ivanhoe East",
+   "medianWeeklyRent": 600,
+   "bonds": 810,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 665
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 780
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 938
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "keilor",
+   "name": "Keilor",
+   "area": "Keilor",
+   "medianWeeklyRent": 650,
+   "bonds": 39,
+   "byType": [
+    {
+     "label": "3 bedroom house",
+     "value": 630
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 700
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "keilor-east",
+   "name": "Keilor East",
+   "area": "Keilor East-Avondale Heights",
+   "medianWeeklyRent": 575,
+   "bonds": 1097,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 625
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 530
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 620
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 850
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "kensington",
+   "name": "Kensington",
+   "area": "Flemington-Kensington",
+   "medianWeeklyRent": 600,
+   "bonds": 1978,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 918
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 785
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 950
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "kew",
+   "name": "Kew",
+   "area": "Kew",
+   "medianWeeklyRent": 700,
+   "bonds": 782,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 490
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 835
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 693
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 900
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1380
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "lalor",
+   "name": "Lalor",
+   "area": "Thomastown-Lalor",
+   "medianWeeklyRent": 510,
+   "bonds": 1028,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 490
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 530
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 600
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "lilydale",
+   "name": "Lilydale",
+   "area": "Croydon-Lilydale",
+   "medianWeeklyRent": 625,
+   "bonds": 1625,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 640
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "malvern",
+   "name": "Malvern",
+   "area": "Malvern",
+   "medianWeeklyRent": 650,
+   "bonds": 421,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 498
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1100
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 775
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1200
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1350
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "malvern-east",
+   "name": "Malvern East",
+   "area": "Malvern East",
+   "medianWeeklyRent": 632,
+   "bonds": 829,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 630
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 850
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 675
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 775
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1280
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne",
+   "area": "CBD-St Kilda Rd",
+   "medianWeeklyRent": 680,
+   "bonds": 13183,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1000
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "melton",
+   "name": "Melton",
+   "area": "Melton",
+   "medianWeeklyRent": 440,
+   "bonds": 3864,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 394
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 375
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 380
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 420
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 460
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mentone",
+   "name": "Mentone",
+   "area": "Mentone-Parkdale-Mordialloc",
+   "medianWeeklyRent": 600,
+   "bonds": 961,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 778
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 980
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "middle-park",
+   "name": "Middle Park",
+   "area": "Albert Park-Middle Park-West St Kilda",
+   "medianWeeklyRent": 695,
+   "bonds": 546,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1110
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 845
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1200
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1600
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mill-park",
+   "name": "Mill Park",
+   "area": "Mill Park-Epping",
+   "medianWeeklyRent": 540,
+   "bonds": 1864,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 525
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 488
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 540
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mitcham",
+   "name": "Mitcham",
+   "area": "Nunawading-Mitcham",
+   "medianWeeklyRent": 620,
+   "bonds": 696,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 540
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 673
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 555
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 660
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 790
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mont-albert",
+   "name": "Mont Albert",
+   "area": "Canterbury-Surrey Hills-Mont Albert",
+   "medianWeeklyRent": 680,
+   "bonds": 533,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 630
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 800
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1120
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "montmorency",
+   "name": "Montmorency",
+   "area": "Eltham-Research-Montmorency",
+   "medianWeeklyRent": 663,
+   "bonds": 454,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 375
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 673
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 545
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 680
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 850
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "moonee-ponds",
+   "name": "Moonee Ponds",
+   "area": "Moonee Ponds-Ascot Vale",
+   "medianWeeklyRent": 585,
+   "bonds": 1444,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 501
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 570
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 780
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 990
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mordialloc",
+   "name": "Mordialloc",
+   "area": "Mentone-Parkdale-Mordialloc",
+   "medianWeeklyRent": 600,
+   "bonds": 961,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 778
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 980
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mornington",
+   "name": "Mornington",
+   "area": "Mt Eliza-Mornington-Mt Martha",
+   "medianWeeklyRent": 730,
+   "bonds": 842,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 660
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 710
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 950
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mount-eliza",
+   "name": "Mount Eliza",
+   "area": "Mt Eliza-Mornington-Mt Martha",
+   "medianWeeklyRent": 730,
+   "bonds": 842,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 660
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 710
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 950
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mount-martha",
+   "name": "Mount Martha",
+   "area": "Mt Eliza-Mornington-Mt Martha",
+   "medianWeeklyRent": 730,
+   "bonds": 842,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 660
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 710
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 950
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mount-waverley",
+   "name": "Mount Waverley",
+   "area": "Mount Waverley",
+   "medianWeeklyRent": 730,
+   "bonds": 800,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 565
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 570
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 680
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 850
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "mulgrave",
+   "name": "Mulgrave",
+   "area": "Glen Waverley-Mulgrave",
+   "medianWeeklyRent": 730,
+   "bonds": 1843,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 660
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 820
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "murrumbeena",
+   "name": "Murrumbeena",
+   "area": "Murrumbeena-Hughesdale",
+   "medianWeeklyRent": 590,
+   "bonds": 705,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 615
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 748
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 995
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "narre-warren",
+   "name": "Narre Warren",
+   "area": "Narre Warren-Hampton Park",
+   "medianWeeklyRent": 580,
+   "bonds": 1980,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 360
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 485
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 650
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "newport",
+   "name": "Newport",
+   "area": "Newport-Spotswood",
+   "medianWeeklyRent": 650,
+   "bonds": 783,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 720
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 925
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "noble-park",
+   "name": "Noble Park",
+   "area": "Noble Park",
+   "medianWeeklyRent": 530,
+   "bonds": 1031,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 598
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 570
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 685
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "north-melbourne",
+   "name": "North Melbourne",
+   "area": "North Melbourne-West Melbourne",
+   "medianWeeklyRent": 620,
+   "bonds": 2914,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 540
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 680
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 900
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 680
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 900
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1200
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "northcote",
+   "name": "Northcote",
+   "area": "Northcote",
+   "medianWeeklyRent": 640,
+   "bonds": 957,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 430
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 855
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 920
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1285
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "nunawading",
+   "name": "Nunawading",
+   "area": "Nunawading-Mitcham",
+   "medianWeeklyRent": 620,
+   "bonds": 696,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 540
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 673
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 555
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 660
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 790
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "oak-park",
+   "name": "Oak Park",
+   "area": "Oak Park-Glenroy-Fawkner",
+   "medianWeeklyRent": 550,
+   "bonds": 1676,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 575
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "oakleigh",
+   "name": "Oakleigh",
+   "area": "Chadstone-Oakleigh",
+   "medianWeeklyRent": 640,
+   "bonds": 935,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 690
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 810
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "pakenham",
+   "name": "Pakenham",
+   "area": "Pakenham",
+   "medianWeeklyRent": 550,
+   "bonds": 1969,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 510
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 480
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 540
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 600
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "parkdale",
+   "name": "Parkdale",
+   "area": "Mentone-Parkdale-Mordialloc",
+   "medianWeeklyRent": 600,
+   "bonds": 961,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 420
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 610
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 778
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 980
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "parkville",
+   "name": "Parkville",
+   "area": "Carlton-Parkville",
+   "medianWeeklyRent": 649,
+   "bonds": 2461,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 863
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 990
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1225
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "pascoe-vale",
+   "name": "Pascoe Vale",
+   "area": "Pascoe Vale-Coburg North",
+   "medianWeeklyRent": 560,
+   "bonds": 938,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 280
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 568
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 830
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "pascoe-vale-south",
+   "name": "Pascoe Vale South",
+   "area": "Coburg-Pascoe Vale South",
+   "medianWeeklyRent": 620,
+   "bonds": 1125,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 430
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 720
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 750
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 923
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "port-melbourne",
+   "name": "Port Melbourne",
+   "area": "Port Melbourne",
+   "medianWeeklyRent": 800,
+   "bonds": 1079,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 575
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1166
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 760
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1000
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1100
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "portsea",
+   "name": "Portsea",
+   "area": "Dromana-Portsea",
+   "medianWeeklyRent": 600,
+   "bonds": 1501,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 410
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 590
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "prahran",
+   "name": "Prahran",
+   "area": "Prahran-Windsor",
+   "medianWeeklyRent": 610,
+   "bonds": 1815,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 490
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1050
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 798
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1095
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1400
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "preston",
+   "name": "Preston",
+   "area": "Preston",
+   "medianWeeklyRent": 600,
+   "bonds": 1350,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 605
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 720
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 928
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "area": "Eltham-Research-Montmorency",
+   "medianWeeklyRent": 663,
+   "bonds": 454,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 375
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 673
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 545
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 680
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 850
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "reservoir",
+   "name": "Reservoir",
+   "area": "Reservoir",
+   "medianWeeklyRent": 550,
+   "bonds": 1727,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 425
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 510
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 628
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 520
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 700
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "area": "Richmond-Burnley",
+   "medianWeeklyRent": 670,
+   "bonds": 2368,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 700
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1050
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 783
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1050
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1300
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "ringwood",
+   "name": "Ringwood",
+   "area": "Ringwood",
+   "medianWeeklyRent": 590,
+   "bonds": 1113,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 465
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 540
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 655
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 640
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 790
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "rowville",
+   "name": "Rowville",
+   "area": "Rowville",
+   "medianWeeklyRent": 660,
+   "bonds": 381,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 640
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 628
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "roxburgh-park",
+   "name": "Roxburgh Park",
+   "area": "Broadmeadows-Roxburgh Park",
+   "medianWeeklyRent": 530,
+   "bonds": 1863,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 360
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 520
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 485
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 520
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "scoresby",
+   "name": "Scoresby",
+   "area": "Wantirna-Scoresby",
+   "medianWeeklyRent": 650,
+   "bonds": 848,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 570
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 645
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 555
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 625
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 748
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "seaford",
+   "name": "Seaford",
+   "area": "Seaford-Carrum Downs",
+   "medianWeeklyRent": 580,
+   "bonds": 1468,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 380
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 490
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 580
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 510
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 580
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 680
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "seddon",
+   "name": "Seddon",
+   "area": "Yarraville-Seddon",
+   "medianWeeklyRent": 650,
+   "bonds": 1008,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 525
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 730
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 740
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 860
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "south-melbourne",
+   "name": "South Melbourne",
+   "area": "South Melbourne",
+   "medianWeeklyRent": 695,
+   "bonds": 1315,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 585
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1150
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 760
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1080
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1600
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "south-yarra",
+   "name": "South Yarra",
+   "area": "South Yarra",
+   "medianWeeklyRent": 650,
+   "bonds": 3195,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 540
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 730
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1100
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 800
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1150
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1575
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "southbank",
+   "name": "Southbank",
+   "area": "Southbank",
+   "medianWeeklyRent": 700,
+   "bonds": 4524,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1050
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "spotswood",
+   "name": "Spotswood",
+   "area": "Newport-Spotswood",
+   "medianWeeklyRent": 650,
+   "bonds": 783,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 720
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 925
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "springvale",
+   "name": "Springvale",
+   "area": "Springvale",
+   "medianWeeklyRent": 599,
+   "bonds": 1451,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 673
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 605
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 725
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "st-albans",
+   "name": "St Albans",
+   "area": "St Albans-Deer Park",
+   "medianWeeklyRent": 480,
+   "bonds": 1500,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 375
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 430
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 430
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 482
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 570
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "st-kilda",
+   "name": "St Kilda",
+   "area": "St Kilda",
+   "medianWeeklyRent": 580,
+   "bonds": 2524,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 925
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 750
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 950
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1045
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "st-kilda-east",
+   "name": "St Kilda East",
+   "area": "East St Kilda",
+   "medianWeeklyRent": 575,
+   "bonds": 1325,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 850
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 775
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 955
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1238
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "st-kilda-west",
+   "name": "St Kilda West",
+   "area": "Albert Park-Middle Park-West St Kilda",
+   "medianWeeklyRent": 695,
+   "bonds": 546,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1110
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 845
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1200
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1600
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "sunbury",
+   "name": "Sunbury",
+   "area": "Sunbury",
+   "medianWeeklyRent": 530,
+   "bonds": 1270,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 320
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 440
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 450
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 570
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "sunshine",
+   "name": "Sunshine",
+   "area": "Sunshine",
+   "medianWeeklyRent": 490,
+   "bonds": 1467,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 350
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 418
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 450
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 500
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "surrey-hills",
+   "name": "Surrey Hills",
+   "area": "Canterbury-Surrey Hills-Mont Albert",
+   "medianWeeklyRent": 680,
+   "bonds": 533,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 595
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 630
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 800
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1120
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "sydenham",
+   "name": "Sydenham",
+   "area": "Sydenham",
+   "medianWeeklyRent": 500,
+   "bonds": 4590,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 440
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 480
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 530
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "templestowe",
+   "name": "Templestowe",
+   "area": "Bulleen-Templestowe-Doncaster",
+   "medianWeeklyRent": 700,
+   "bonds": 1651,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 620
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 615
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 695
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 895
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "thomastown",
+   "name": "Thomastown",
+   "area": "Thomastown-Lalor",
+   "medianWeeklyRent": 510,
+   "bonds": 1028,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 530
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 490
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 530
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 600
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "thornbury",
+   "name": "Thornbury",
+   "area": "Thornbury",
+   "medianWeeklyRent": 560,
+   "bonds": 763,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 413
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 800
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 810
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 990
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "toorak",
+   "name": "Toorak",
+   "area": "Toorak",
+   "medianWeeklyRent": 695,
+   "bonds": 528,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 470
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 660
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1000
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 705
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1350
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1945
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "tullamarine",
+   "name": "Tullamarine",
+   "area": "Gladstone Park-Tullamarine",
+   "medianWeeklyRent": 550,
+   "bonds": 497,
+   "byType": [
+    {
+     "label": "2 bedroom flat",
+     "value": 480
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 570
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 620
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "vermont",
+   "name": "Vermont",
+   "area": "Vermont-Forest Hill-Burwood East",
+   "medianWeeklyRent": 680,
+   "bonds": 881,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 550
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 600
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 680
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 560
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 773
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "wantirna",
+   "name": "Wantirna",
+   "area": "Wantirna-Scoresby",
+   "medianWeeklyRent": 650,
+   "bonds": 848,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 450
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 570
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 645
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 555
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 625
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 748
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "werribee",
+   "name": "Werribee",
+   "area": "Werribee-Hoppers Crossing",
+   "medianWeeklyRent": 485,
+   "bonds": 11627,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 378
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 410
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 420
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 460
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 520
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "west-footscray",
+   "name": "West Footscray",
+   "area": "West Footscray",
+   "medianWeeklyRent": 560,
+   "bonds": 1203,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 365
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 550
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 610
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 750
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "west-melbourne",
+   "name": "West Melbourne",
+   "area": "North Melbourne-West Melbourne",
+   "medianWeeklyRent": 620,
+   "bonds": 2914,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 540
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 680
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 900
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 680
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 900
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1200
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "whittlesea",
+   "name": "Whittlesea",
+   "area": "Whittlesea",
+   "medianWeeklyRent": 530,
+   "bonds": 3044,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 373
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 460
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 500
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 473
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 510
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 550
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "williamstown",
+   "name": "Williamstown",
+   "area": "Williamstown",
+   "medianWeeklyRent": 700,
+   "bonds": 396,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 440
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 588
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 750
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 620
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 795
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 943
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "area": "Prahran-Windsor",
+   "medianWeeklyRent": 610,
+   "bonds": 1815,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 490
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 1050
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 798
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 1095
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 1400
+    }
+   ],
+   "period": "Year to Jun 2026"
+  },
+  {
+   "id": "yarraville",
+   "name": "Yarraville",
+   "area": "Yarraville-Seddon",
+   "medianWeeklyRent": 650,
+   "bonds": 1008,
+   "byType": [
+    {
+     "label": "1 bedroom flat",
+     "value": 400
+    },
+    {
+     "label": "2 bedroom flat",
+     "value": 525
+    },
+    {
+     "label": "3 bedroom flat",
+     "value": 730
+    },
+    {
+     "label": "2 bedroom house",
+     "value": 650
+    },
+    {
+     "label": "3 bedroom house",
+     "value": 740
+    },
+    {
+     "label": "4 bedroom house",
+     "value": 860
+    }
+   ],
+   "period": "Year to Jun 2026"
+  }
+ ]
+}

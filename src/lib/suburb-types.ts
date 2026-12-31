@@ -8,21 +8,43 @@ export type AncestryShare = {
 /** Bounding box: [minLng, minLat, maxLng, maxLat] */
 export type BBox = [number, number, number, number];
 
-export type SafetyCounts = {
-  homicide: number;
-  sexualAssault: number;
-  otherSexual: number;
-  assaultNonDv: number;
-  assaultPolice: number;
-  assaultDv: number;
-  robbery: number;
-  stealFromPerson: number;
-  breakEnterDwelling: number;
-  stealFromDwelling: number;
-  stealFromVehicle: number;
-  motorVehicleTheft: number;
-  maliciousDamage: number;
-  stealRetail: number;
+/**
+ * Offence counts. Which keys are present depends on what the state's crime
+ * agency publishes by suburb; see `offences` in each city's config.
+ */
+export type SafetyCounts = Partial<
+  Record<
+    | "homicide"
+    | "sexualAssault"
+    | "otherSexual"
+    /** Victoria: homicide, sexual offences, abduction and blackmail in one count. */
+    | "otherPerson"
+    | "assaultNonDv"
+    | "assaultPolice"
+    | "assaultDv"
+    | "robbery"
+    | "stealFromPerson"
+    | "breakEnterDwelling"
+    | "stealFromDwelling"
+    | "stealFromVehicle"
+    | "motorVehicleTheft"
+    | "maliciousDamage"
+    | "stealRetail",
+    number
+  >
+>;
+
+export type TransitMode = "rail" | "metro" | "lightrail" | "ferry";
+
+export type SuburbTransit = {
+  rail: number;
+  metro: number;
+  lightrail: number;
+  ferry: number;
+  total: number;
+  walkPct: number;
+  modesNearby: TransitMode[];
+  names: { name: string; mode: TransitMode }[];
 };
 
 export type Suburb = {
@@ -44,7 +66,8 @@ export type Suburb = {
     medianPurchase?: number;
     medianWeeklyRent2021?: number | null;
     medianMortgageMonthly2021?: number | null;
-    source?: "dcj" | "census-2021";
+    /** "bonds" = the state's rental bond figures. */
+    source?: "bonds" | "census-2021";
     period?: string;
     postcode?: string;
     rentNote?: string;
@@ -53,25 +76,22 @@ export type Suburb = {
     rent3Br?: number | null;
     rentHouse?: number | null;
     rentFlat?: number | null;
+    /** Area the bond figure covers, when that is not this suburb alone. */
+    area?: string;
+    /** Medians by dwelling, where the state publishes them this way. */
+    byType?: { label: string; value: number }[];
+    /** False for a Census rent shown beside newer bond rents: too old to rank with them. */
+    ranked?: boolean;
   };
   households?: {
     medianAge: number;
     pctRenting: number;
-    pctFamiliesWithChildren: number;
+    pctFamiliesWithChildren: number | null;
   };
   backgrounds?: {
     pctBornAustralia: number;
     topAncestries: AncestryShare[];
-    topLanguageOther: string;
+    topLanguageOther: string | null;
   };
-  transit: {
-    rail: number;
-    metro: number;
-    lightrail: number;
-    ferry: number;
-    total: number;
-    walkPct: number;
-    modesNearby: ("rail" | "metro" | "lightrail" | "ferry")[];
-    names: { name: string; mode: "rail" | "metro" | "lightrail" | "ferry" }[];
-  };
+  transit: SuburbTransit;
 };

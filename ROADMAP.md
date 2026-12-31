@@ -13,7 +13,8 @@ who lives there versus the rest of Greater Sydney — no account, no paid report
 
 ## Rules
 
-- The product is the map. Do not put a marketing page in front of it.
+- The product is the map. The front page only picks a city or a suburb; do not turn it into a marketing page.
+- Rank each city on its own. Never set a rate in one city against another.
 - Safety colours stay ad-free.
 - Do not invent Domain / CoreLogic prices or crime counts.
 - Do not add login until email capture is not enough.
@@ -92,7 +93,10 @@ Exit to paid ads: ~1,000 visits/month or ~200 Domain clicks/month.
 
 ## Phase 3 — only if Phase 2 is not empty
 
-- [ ] Clone pipeline to Melbourne / Brisbane (new state crime sources)
+- [ ] Clone pipeline to Brisbane (new state crime source). Brought forward 2026-12-31, no longer waits for Phase 2 traffic. City URLs are in.
+- [x] Melbourne: map, suburb pages, city chooser, MCP
+- [x] Melbourne: new-bond rents (Homes Victoria)
+- [ ] Melbourne, and nine Sydney suburbs: ancestry, language and families (ABS DataPack)
 - [ ] More sheet partners: storage, contents insurance — never on the map
 - [ ] Optional one-page suburb PDF for an agent to host
 - [ ] Login only if a loose email list is no longer enough

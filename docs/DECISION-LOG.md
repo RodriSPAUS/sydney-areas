@@ -5,6 +5,65 @@ Whoever continues (human or agent) reads this; chat is not enough.
 
 ---
 
+## 2026-12-31 — Nine Sydney suburbs had a namesake's figures
+
+**What:** Darlington, Enmore, Greendale, Kingswood, Lilli Pilli, Nelson,
+Silverwater, Summer Hill and The Rocks showed Census and rent figures of
+another NSW place with the same name (Enmore had Armidale's postcode). Sydney
+polygons now carry their SAL code, the Census script joins on it, and
+`data:check` fails if the two disagree. Crime figures were not affected.
+
+**Until the next refresh:** ancestry, language and families are blank for the
+nine, because the ABS DataPack site is closed. Silverwater and Summer Hill
+show Census 2021 rent; the other seven take the DCJ figure of their postcode.
+
+---
+
+## 2026-12-31 — Melbourne rents: named suburbs only
+
+**What:** Homes Victoria medians for 166 suburbs, 12 months to June 2026.
+Others keep a Census 2021 rent on the sheet, with no colour or rank.
+
+**Why:** The workbook reports areas and does not define which other suburbs
+each one covers. Guessing would invent figures, and ranking 2021 rents with
+2026 ones would make unnamed suburbs look cheap.
+
+---
+
+## 2026-12-31 — Melbourne before Brisbane, and a city chooser
+
+**What:** `/melbourne` with 572 suburbs, `/` as a city chooser, data split per
+city. Transit walking shares are computed at build time. MCP tools take `city`
+and default to Sydney.
+
+**Why Melbourne first:** Victoria publishes offences by suburb, with family
+violence and retail theft split out. Queensland police leave sexual offences
+and domestic-violence order breaches out by suburb, and their open data store
+was refusing downloads.
+
+**Limits, on purpose:** Melbourne counts offences and Sydney incidents, in
+different groups, so nothing compares the two. CSA's "other crimes against the
+person" (homicide, sexual offences, abduction, blackmail) counts as violence.
+Rent is Census 2021 only: the Homes Victoria file could not be downloaded.
+Ancestry, language and families wait for the ABS site, which was closed.
+
+---
+
+## 2026-12-31 — City in the URL
+
+**What:** The map is at `/sydney` and suburb pages at `/sydney/suburb/<id>`.
+Old `/suburb/<id>` links answer 301. `/` answers 302 to `/sydney` and keeps
+`?s=&layer=&metric=`. Camera, bounds, metro stations and CBD hubs moved to
+`src/cities/sydney.ts`.
+
+**Why:** Brisbane is next (brought forward from Phase 3). Paddington, Manly,
+Windsor and Fairfield exist in both cities, so a bare suburb id is ambiguous.
+
+**What we did not add:** a second city, the city chooser on `/`, or per-city
+data loading. Sydney figures and ranks are unchanged.
+
+---
+
 ## 2026-12-07 — Read-only MCP server at /mcp
 
 **What:** `https://uvicus.com/mcp`, a public MCP server for AI assistants.

@@ -4788,29 +4788,16 @@
     {
       "id": "darlington-sydney-nsw",
       "name": "Darlington (Sydney - NSW)",
-      "salCode": "11214",
-      "medianAge": 35,
-      "pctRenting": 28,
-      "pctFamiliesWithChildren": 40,
-      "pctBornAustralia": 85,
-      "topAncestries": [
-        {
-          "name": "English",
-          "pct": 48
-        },
-        {
-          "name": "Australian",
-          "pct": 43
-        },
-        {
-          "name": "Irish",
-          "pct": 9
-        }
-      ],
-      "topLanguageOther": "Mandarin",
-      "medianWeeklyRent2021": 333,
-      "medianMortgageMonthly2021": 1621,
-      "usualResidentPopulation": 378
+      "salCode": "11215",
+      "medianAge": 27,
+      "pctRenting": 59,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 53,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 650,
+      "medianMortgageMonthly2021": 3200,
+      "usualResidentPopulation": 2597
     },
     {
       "id": "davidson",
@@ -6030,29 +6017,16 @@
     {
       "id": "enmore-inner-west-nsw",
       "name": "Enmore (Inner West - NSW)",
-      "salCode": "11427",
-      "medianAge": 57,
-      "pctRenting": 0,
-      "pctFamiliesWithChildren": 0,
-      "pctBornAustralia": 88,
-      "topAncestries": [
-        {
-          "name": "Australian",
-          "pct": 47
-        },
-        {
-          "name": "English",
-          "pct": 29
-        },
-        {
-          "name": "Irish",
-          "pct": 24
-        }
-      ],
-      "topLanguageOther": "Afrikaans",
-      "medianWeeklyRent2021": null,
-      "medianMortgageMonthly2021": 1961,
-      "usualResidentPopulation": 34
+      "salCode": "11428",
+      "medianAge": 35,
+      "pctRenting": 49,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 66,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 500,
+      "medianMortgageMonthly2021": 2994,
+      "usualResidentPopulation": 3871
     },
     {
       "id": "epping",
@@ -7056,29 +7030,16 @@
     {
       "id": "greendale-liverpool-nsw",
       "name": "Greendale (Liverpool - NSW)",
-      "salCode": "11764",
-      "medianAge": 48,
-      "pctRenting": 16,
-      "pctFamiliesWithChildren": 22,
-      "pctBornAustralia": 85,
-      "topAncestries": [
-        {
-          "name": "Australian",
-          "pct": 57
-        },
-        {
-          "name": "English",
-          "pct": 39
-        },
-        {
-          "name": "Scottish",
-          "pct": 10
-        }
-      ],
-      "topLanguageOther": "Afrikaans",
-      "medianWeeklyRent2021": 260,
-      "medianMortgageMonthly2021": 2040,
-      "usualResidentPopulation": 94
+      "salCode": "11765",
+      "medianAge": 42,
+      "pctRenting": 28,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 69,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 483,
+      "medianMortgageMonthly2021": 2850,
+      "usualResidentPopulation": 314
     },
     {
       "id": "greenfield-park",
@@ -8757,29 +8718,16 @@
     {
       "id": "kingswood-penrith-nsw",
       "name": "Kingswood (Penrith - NSW)",
-      "salCode": "12170",
-      "medianAge": 31,
-      "pctRenting": 0,
-      "pctFamiliesWithChildren": 0,
-      "pctBornAustralia": 100,
-      "topAncestries": [
-        {
-          "name": "Australian",
-          "pct": 100
-        },
-        {
-          "name": "English",
-          "pct": 100
-        },
-        {
-          "name": "Australian Aboriginal",
-          "pct": 0
-        }
-      ],
-      "topLanguageOther": "Afrikaans",
-      "medianWeeklyRent2021": null,
-      "medianMortgageMonthly2021": null,
-      "usualResidentPopulation": 4
+      "salCode": "12171",
+      "medianAge": 34,
+      "pctRenting": 55,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 61,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 355,
+      "medianMortgageMonthly2021": 1755,
+      "usualResidentPopulation": 10633
     },
     {
       "id": "kirkham",
@@ -9540,29 +9488,16 @@
     {
       "id": "lilli-pilli-sutherland-shire-nsw",
       "name": "Lilli Pilli (Sutherland Shire - NSW)",
-      "salCode": "12330",
-      "medianAge": 59,
-      "pctRenting": 11,
-      "pctFamiliesWithChildren": 29,
-      "pctBornAustralia": 80,
-      "topAncestries": [
-        {
-          "name": "English",
-          "pct": 43
-        },
-        {
-          "name": "Australian",
-          "pct": 38
-        },
-        {
-          "name": "Scottish",
-          "pct": 16
-        }
-      ],
-      "topLanguageOther": "German",
-      "medianWeeklyRent2021": 390,
-      "medianMortgageMonthly2021": 1566,
-      "usualResidentPopulation": 647
+      "salCode": "12331",
+      "medianAge": 44,
+      "pctRenting": 5,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 87,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 900,
+      "medianMortgageMonthly2021": 4000,
+      "usualResidentPopulation": 1405
     },
     {
       "id": "lilyfield",
@@ -11619,29 +11554,16 @@
     {
       "id": "nelson-the-hills-shire-nsw",
       "name": "Nelson (The Hills Shire - NSW)",
-      "salCode": "12930",
-      "medianAge": 23,
-      "pctRenting": 0,
-      "pctFamiliesWithChildren": 0,
-      "pctBornAustralia": 100,
-      "topAncestries": [
-        {
-          "name": "English",
-          "pct": 67
-        },
-        {
-          "name": "Australian",
-          "pct": 25
-        },
-        {
-          "name": "Irish",
-          "pct": 25
-        }
-      ],
-      "topLanguageOther": "Afrikaans",
-      "medianWeeklyRent2021": 100,
-      "medianMortgageMonthly2021": null,
-      "usualResidentPopulation": 12
+      "salCode": "12931",
+      "medianAge": 47,
+      "pctRenting": 17,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 84,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 450,
+      "medianMortgageMonthly2021": 2762,
+      "usualResidentPopulation": 460
     },
     {
       "id": "neutral-bay",
@@ -14967,29 +14889,16 @@
     {
       "id": "silverwater-parramatta-nsw",
       "name": "Silverwater (Parramatta - NSW)",
-      "salCode": "13561",
-      "medianAge": 51,
-      "pctRenting": 26,
-      "pctFamiliesWithChildren": 31,
-      "pctBornAustralia": 86,
-      "topAncestries": [
-        {
-          "name": "English",
-          "pct": 48
-        },
-        {
-          "name": "Australian",
-          "pct": 47
-        },
-        {
-          "name": "Scottish",
-          "pct": 14
-        }
-      ],
-      "topLanguageOther": "Afrikaans",
-      "medianWeeklyRent2021": 380,
-      "medianMortgageMonthly2021": 1625,
-      "usualResidentPopulation": 274
+      "salCode": "13562",
+      "medianAge": 35,
+      "pctRenting": 49,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 54,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 450,
+      "medianMortgageMonthly2021": 2167,
+      "usualResidentPopulation": 3600
     },
     {
       "id": "smeaton-grange",
@@ -15615,29 +15524,16 @@
     {
       "id": "summer-hill-inner-west-nsw",
       "name": "Summer Hill (Inner West - NSW)",
-      "salCode": "13701",
-      "medianAge": 43,
-      "pctRenting": 19,
-      "pctFamiliesWithChildren": 46,
-      "pctBornAustralia": 84,
-      "topAncestries": [
-        {
-          "name": "Australian",
-          "pct": 45
-        },
-        {
-          "name": "English",
-          "pct": 40
-        },
-        {
-          "name": "Irish",
-          "pct": 9
-        }
-      ],
-      "topLanguageOther": "Afrikaans",
-      "medianWeeklyRent2021": 300,
-      "medianMortgageMonthly2021": 2550,
-      "usualResidentPopulation": 128
+      "salCode": "13702",
+      "medianAge": 36,
+      "pctRenting": 49,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 64,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 460,
+      "medianMortgageMonthly2021": 2708,
+      "usualResidentPopulation": 7288
     },
     {
       "id": "surry-hills",
@@ -16047,29 +15943,16 @@
     {
       "id": "the-rocks-sydney-nsw",
       "name": "The Rocks (Sydney - NSW)",
-      "salCode": "13855",
-      "medianAge": 49,
-      "pctRenting": 0,
-      "pctFamiliesWithChildren": 47,
-      "pctBornAustralia": 80,
-      "topAncestries": [
-        {
-          "name": "English",
-          "pct": 44
-        },
-        {
-          "name": "Australian",
-          "pct": 39
-        },
-        {
-          "name": "New Zealander",
-          "pct": 10
-        }
-      ],
-      "topLanguageOther": "Afrikaans",
-      "medianWeeklyRent2021": 200,
-      "medianMortgageMonthly2021": 2084,
-      "usualResidentPopulation": 70
+      "salCode": "13856",
+      "medianAge": 43,
+      "pctRenting": 57,
+      "pctFamiliesWithChildren": null,
+      "pctBornAustralia": 46,
+      "topAncestries": [],
+      "topLanguageOther": null,
+      "medianWeeklyRent2021": 850,
+      "medianMortgageMonthly2021": 4333,
+      "usualResidentPopulation": 629
     },
     {
       "id": "theresa-park",

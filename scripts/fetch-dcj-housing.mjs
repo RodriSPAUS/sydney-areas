@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build src/data/dcj-housing.json from NSW DCJ Rent and Sales Report
+ * Build src/data/sydney/rent.json from NSW DCJ Rent and Sales Report
  * postcode tables, joined to mapped SALs via ABS 2021 SAL↔POA
  * correspondence (largest overlap). Fallback: SAL centroid in POA.
  *
@@ -31,15 +31,29 @@ const CORR_ZIP_URL =
 const POA_LAYER = "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/POA/MapServer/0/query";
 const ATTRIBUTION = "NSW Department of Communities and Justice, Rent and Sales Report";
 const LICENCE = "CC BY 4.0";
-const MISSING = new Set(["", "null", "na", "n.a.", "n/a", "..", "...", "-", "*", "s", "(s)", "–", "—"]);
+const MISSING = new Set([
+  "",
+  "null",
+  "na",
+  "n.a.",
+  "n/a",
+  "..",
+  "...",
+  "-",
+  "*",
+  "s",
+  "(s)",
+  "–",
+  "—",
+]);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cacheDir = join(root, "data", "cache");
 const corrZipPath = join(cacheDir, "asgs2021correspondences.zip");
 const corrXlsxPath = join(cacheDir, "CG_SAL_2021_POA_2021.xlsx");
-const polygonsPath = join(root, "src", "data", "suburb-polygons.json");
-const censusPath = join(root, "src", "data", "census-2021.json");
-const outPath = join(root, "src", "data", "dcj-housing.json");
+const polygonsPath = join(root, "src", "data", "sydney", "polygons.json");
+const censusPath = join(root, "src", "data", "sydney", "census.json");
+const outPath = join(root, "src", "data", "sydney", "rent.json");
 
 const UA = { "User-Agent": "SydneyAreas/1.0" };
 
@@ -251,7 +265,8 @@ async function parseSales(path) {
   const pcCol = headerIndex(header.cells, [/^postcode$/i]);
   const dwellCol = headerIndex(header.cells, [/dwelling/i]);
   const medianCol = headerIndex(header.cells, [/median/i, /sales price/i]);
-  const thousands = header.cells[medianCol]?.includes("000") || /\$'000/i.test(header.cells[medianCol] ?? "");
+  const thousands =
+    header.cells[medianCol]?.includes("000") || /\$'000/i.test(header.cells[medianCol] ?? "");
   if (pcCol < 0 || medianCol < 0 || dwellCol < 0) {
     throw new Error(`Sales headers missing (pc=${pcCol} dwell=${dwellCol} median=${medianCol})`);
   }
@@ -435,7 +450,20 @@ async function writeEmpty(reason) {
   console.error(`Wrote empty ${outPath} (${reason}). Census 2021 housing stays.`);
 }
 
-const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const MONTHS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
 
 /**
  * Newest `<kind>-tables-<month>-<year>-quarter.xlsx` linked from the DCJ report
@@ -448,7 +476,9 @@ async function latestTableUrl(kind, fallback) {
     if (!res.ok) throw new Error(String(res.status));
     html = await res.text();
   } catch (err) {
-    console.error(`Could not read ${REPORT_URL} (${err instanceof Error ? err.message : err}); using ${fallback}`);
+    console.error(
+      `Could not read ${REPORT_URL} (${err instanceof Error ? err.message : err}); using ${fallback}`,
+    );
     return fallback;
   }
   const re = new RegExp(`[^"'\\s>]*${kind}-tables-([a-z]+)-(\\d{4})-quarter\\.xlsx`, "gi");
@@ -501,7 +531,9 @@ async function main() {
     try {
       sales = await parseSales(salesPath);
     } catch (err) {
-      console.error(`Sales parse failed (${err instanceof Error ? err.message : err}). Shipping rent only.`);
+      console.error(
+        `Sales parse failed (${err instanceof Error ? err.message : err}). Shipping rent only.`,
+      );
     }
   }
 

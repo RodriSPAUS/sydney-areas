@@ -1,6 +1,6 @@
 import { formatAud } from "@/lib/choropleth";
-import { rankSentence, safetyRank } from "@/lib/ranks";
-import { TRANSIT_MODE_LABEL } from "@/lib/access";
+import { useCity } from "@/lib/city-context";
+import { rankSentence } from "@/lib/rank-sentence";
 import type { Choropleth, SafetyMetric } from "@/lib/map-store";
 import type { Suburb } from "@/lib/suburb-types";
 
@@ -17,10 +17,13 @@ export function SuburbTooltip({
   x: number;
   y: number;
 }) {
-  const sRank = safetyRank(suburb.id, metric);
+  const { config, rank } = useCity();
+  const sRank = rank(suburb.id, "safety", metric);
   const transitLine = (suburb: Suburb) => {
-    const modes = suburb.transit.modesNearby.map((mode) => TRANSIT_MODE_LABEL[mode]);
-    if (modes.length === 0) return "No rail, metro, light rail or ferry within a short walk";
+    const modes = config.modes
+      .filter(({ id }) => suburb.transit.modesNearby.includes(id))
+      .map(({ label }) => label);
+    if (modes.length === 0) return `${config.copy.transitNone} within a short walk`;
     return modes.join(" · ");
   };
 
@@ -30,7 +33,7 @@ export function SuburbTooltip({
         ? `${sRank.value} / 1,000 residents`
         : suburb.safety?.last12Months
           ? "Counts only · no stable rate"
-          : "No BOCSAR extract"
+          : `No ${config.agencies.crime} extract`
       : layer === "housing"
         ? suburb.housing?.medianWeeklyRent != null
           ? `${formatAud(suburb.housing.medianWeeklyRent)} / week`
@@ -46,14 +49,14 @@ export function SuburbTooltip({
   const secondary =
     layer === "safety"
       ? sRank
-        ? rankSentence("safety", sRank)
+        ? rankSentence("safety", sRank, config.crimeUnit)
         : suburb.safety?.population
           ? "Fewer than 1,000 residents: too few for a stable rate"
           : "Boundary only"
       : layer === "housing"
         ? suburb.housing?.medianPurchase != null
           ? `Median purchase ${formatAud(suburb.housing.medianPurchase)}`
-          : suburb.housing?.source === "dcj"
+          : suburb.housing?.source === "bonds"
             ? `Postcode ${suburb.housing.postcode ?? ""} · ${suburb.housing.period ?? ""}`
             : suburb.housing
               ? "ABS Census 2021"
@@ -61,7 +64,9 @@ export function SuburbTooltip({
         : layer === "transit"
           ? transitLine(suburb)
           : suburb.backgrounds
-            ? `${suburb.backgrounds.topAncestries[0]?.name ?? ""} ${suburb.backgrounds.topAncestries[0]?.pct ?? ""}% · ${suburb.backgrounds.topLanguageOther}`
+            ? suburb.backgrounds.topAncestries.length
+              ? `${suburb.backgrounds.topAncestries[0].name} ${suburb.backgrounds.topAncestries[0].pct}% · ${suburb.backgrounds.topLanguageOther ?? "—"}`
+              : "ABS Census 2021"
             : "Click for the name";
 
   return (
@@ -73,7 +78,9 @@ export function SuburbTooltip({
       <p className="text-sm font-semibold tracking-tight text-fg">{suburb.name}</p>
       <p className="mt-1 text-sm text-fg">{primary}</p>
       <p className="mt-0.5 text-xs leading-snug text-muted">{secondary}</p>
-      <p className="mt-2 text-[10px] tracking-wide text-subtle uppercase">Click for the full profile</p>
+      <p className="mt-2 text-[10px] tracking-wide text-subtle uppercase">
+        Click for the full profile
+      </p>
     </div>
   );
 }

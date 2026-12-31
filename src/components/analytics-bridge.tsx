@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
-import { suburbsById } from "@/data/suburbs";
 import { track, trackOutbound } from "@/lib/analytics";
+import { useCity } from "@/lib/city-context";
 import { useMapStore } from "@/lib/map-store";
 
 export function AnalyticsBridge() {
+  const { byId, config } = useCity();
+  const city = config.id;
   const choropleth = useMapStore((s) => s.choropleth);
   const safetyMetric = useMapStore((s) => s.safetyMetric);
   const selectedId = useMapStore((s) => s.selectedId);
@@ -21,9 +23,11 @@ export function AnalyticsBridge() {
     if (lastLayer.current === layerKey) return;
     lastLayer.current = layerKey;
     const props =
-      choropleth === "safety" ? { layer: choropleth, metric: safetyMetric } : { layer: choropleth };
+      choropleth === "safety"
+        ? { city, layer: choropleth, metric: safetyMetric }
+        : { city, layer: choropleth };
     track("layer", props);
-  }, [layerKey, choropleth, safetyMetric]);
+  }, [city, layerKey, choropleth, safetyMetric]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -31,11 +35,11 @@ export function AnalyticsBridge() {
       return;
     }
     if (lastSuburb.current === selectedId) return;
-    const suburb = suburbsById[selectedId];
+    const suburb = byId[selectedId];
     if (!suburb) return;
     lastSuburb.current = selectedId;
-    track("suburb_open", { suburb: selectedId, name: suburb.name, layer: choropleth });
-  }, [selectedId, choropleth]);
+    track("suburb_open", { city, suburb: selectedId, name: suburb.name, layer: choropleth });
+  }, [byId, city, selectedId, choropleth]);
 
   useEffect(() => {
     function onClick(event: MouseEvent) {

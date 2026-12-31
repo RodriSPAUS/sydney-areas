@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { SYDNEY } from "@/cities";
 import { track } from "@/lib/analytics";
 import { SIGNUP_BLURB, SIGNUP_PRIVACY } from "@/lib/copy";
+import { useCity } from "@/lib/city-context";
 import { signupEndpoint } from "@/lib/signup";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +17,7 @@ export function EmailSignup({
   suburbName: string;
   className?: string;
 }) {
+  const city = useCity().config.id;
   const endpoint = signupEndpoint();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
@@ -28,12 +31,13 @@ export function EmailSignup({
     const body = new FormData();
     body.set("email", email.trim());
     // Buttondown tags let one list hold "which suburbs this person follows".
-    body.set("tag", `suburb:${suburbId}`);
+    // Sydney tags predate other cities and stay as they were.
+    body.set("tag", city === SYDNEY.id ? `suburb:${suburbId}` : `suburb:${city}/${suburbId}`);
     try {
       // The embed endpoint answers with a redirect and no CORS headers, so the
       // response is opaque; a network error is the only failure we can see.
       await fetch(endpoint, { method: "POST", body, mode: "no-cors" });
-      track("signup", { suburb: suburbId });
+      track("signup", { city, suburb: suburbId });
       setState("done");
     } catch {
       setState("failed");

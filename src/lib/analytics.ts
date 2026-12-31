@@ -1,6 +1,9 @@
 type Props = Record<string, string | number | boolean | undefined>;
 
-type PlausibleFn = (name: string, options?: { props?: Record<string, string | number | boolean> }) => void;
+type PlausibleFn = (
+  name: string,
+  options?: { props?: Record<string, string | number | boolean> },
+) => void;
 
 declare global {
   interface Window {

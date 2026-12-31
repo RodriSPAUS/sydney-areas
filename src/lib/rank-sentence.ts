@@ -6,7 +6,9 @@ export type Rank = {
   value: number;
 };
 
-const WORDS: Record<Choropleth, { more: string; less: string; most: string; least: string }> = {
+type Words = { more: string; less: string; most: string; least: string };
+
+const WORDS: Record<Choropleth, Words> = {
   safety: {
     more: "More recorded incidents",
     less: "Fewer recorded incidents",
@@ -38,8 +40,16 @@ const WORDS: Record<Choropleth, { more: string; less: string; most: string; leas
  * as a share of the other suburbs ranked on this map. Rank 1 is always the
  * lowest value, so `rank - 1` suburbs sit below and `of - rank` sit above.
  */
-export function rankSentence(layer: Choropleth, rank: Rank): string {
-  const words = WORDS[layer];
+export function rankSentence(
+  layer: Choropleth,
+  rank: Rank,
+  crimeUnit: "incidents" | "offences" = "incidents",
+): string {
+  const sentence = compare(WORDS[layer], rank);
+  return layer === "safety" ? sentence.replace("incidents", crimeUnit) : sentence;
+}
+
+function compare(words: Words, rank: Rank): string {
   const tail = `of ${rank.of.toLocaleString("en-AU")} suburbs on this map`;
   const others = rank.of - 1;
   if (others <= 0) return `Only suburb ranked on this map`;

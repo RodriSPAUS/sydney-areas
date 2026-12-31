@@ -5,10 +5,11 @@ import {
   FIRST_VISIT_CTA,
   FIRST_VISIT_KEY,
   FIRST_VISIT_TITLE,
-  SOURCE_LINES,
 } from "@/lib/copy";
+import { useCity } from "@/lib/city-context";
 
 export function FirstVisitCard() {
+  const { copy } = useCity().config;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -44,13 +45,15 @@ export function FirstVisitCard() {
           {FIRST_VISIT_TITLE}
         </h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-snug text-fg">
-          {FIRST_VISIT_BULLETS.map((line) => (
+          {[...FIRST_VISIT_BULLETS, copy.firstVisitSources].map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
-        <p className="mt-3 text-[11px] font-semibold tracking-wide text-primary uppercase">Sources</p>
+        <p className="mt-3 text-[11px] font-semibold tracking-wide text-primary uppercase">
+          Sources
+        </p>
         <ul className="mt-1 space-y-0.5 text-xs leading-snug text-muted">
-          {SOURCE_LINES.map((row) => (
+          {copy.sources.map((row) => (
             <li key={row.name}>{row.name}</li>
           ))}
         </ul>

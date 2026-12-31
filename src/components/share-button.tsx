@@ -1,6 +1,7 @@
 import { Check, Share2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { useCity } from "@/lib/city-context";
 import { useMapStore } from "@/lib/map-store";
 import { shareTitle } from "@/lib/share-title";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ type Outcome = "idle" | "copied" | "failed";
  * native share sheet; everything else copies the link.
  */
 export function ShareButton({ className, label }: { className?: string; label?: string }) {
+  const { byId, config } = useCity();
   const [outcome, setOutcome] = useState<Outcome>("idle");
   const timer = useRef<number | undefined>(undefined);
 
@@ -27,8 +29,8 @@ export function ShareButton({ className, label }: { className?: string; label?: 
   async function onClick() {
     const { selectedId, choropleth } = useMapStore.getState();
     const url = window.location.href;
-    const title = shareTitle(selectedId, choropleth);
-    const props = { layer: choropleth, suburb: selectedId ?? undefined };
+    const title = shareTitle(selectedId ? byId[selectedId]?.name : null, choropleth, config.name);
+    const props = { city: config.id, layer: choropleth, suburb: selectedId ?? undefined };
 
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     if (coarse && typeof navigator.share === "function") {

@@ -1,48 +1,27 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { suburbsById } from "@/data/suburbs";
 import { LAYERS } from "@/components/layer-bar";
 import { EmailSignup } from "@/components/email-signup";
 import { ShareButton } from "@/components/share-button";
-import { activeSafetyBand, formatAud, SAFETY_FILL } from "@/lib/choropleth";
+import { formatAud, SAFETY_FILL } from "@/lib/choropleth";
+import { useCity } from "@/lib/city-context";
 import {
-  TRANSIT_NO_BUS,
-  TRANSIT_NOTE,
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
-  HOUSING_DCJ_NOTE,
+  RENT_NOT_RANKED,
   NO_DATA_LABEL,
   SAFETY_DENOMINATOR_NOTE,
-  SAFETY_DISCLAIMER,
   SAFETY_TOO_FEW,
   SAFETY_VISITOR_NOTE,
   SAFETY_WINDOW,
 } from "@/lib/copy";
-import { TRANSIT_MODE_LABEL } from "@/lib/access";
 import type { Choropleth, SafetyMetric } from "@/lib/map-store";
 import { useMapStore } from "@/lib/map-store";
-import { layerRank, rankSentence, safetyRank } from "@/lib/ranks";
-import { metricCount, VISITOR_HUB_IDS } from "@/lib/safety-counts";
-import type { SafetyBand, SafetyCounts, Suburb } from "@/lib/suburb-types";
+import { rankSentence } from "@/lib/rank-sentence";
+import { metricCount } from "@/lib/safety-counts";
+import type { SafetyBand, Suburb } from "@/lib/suburb-types";
 import { cn } from "@/lib/utils";
-
-const COUNT_ROWS: { key: keyof SafetyCounts; label: string }[] = [
-  { key: "homicide", label: "Homicide" },
-  { key: "sexualAssault", label: "Sexual assault" },
-  { key: "otherSexual", label: "Other sexual offences" },
-  { key: "robbery", label: "Robbery" },
-  { key: "assaultNonDv", label: "Non-DV assault" },
-  { key: "assaultPolice", label: "Assault on police" },
-  { key: "stealFromPerson", label: "Theft from person" },
-  { key: "breakEnterDwelling", label: "Break and enter (home)" },
-  { key: "motorVehicleTheft", label: "Stolen vehicles" },
-  { key: "stealFromDwelling", label: "Theft from home" },
-  { key: "stealFromVehicle", label: "Theft from vehicle" },
-  { key: "maliciousDamage", label: "Property damage" },
-  { key: "assaultDv", label: "Domestic assault" },
-  { key: "stealRetail", label: "Retail theft" },
-];
 
 const SECTION_ORDER: Choropleth[] = ["safety", "housing", "transit", "backgrounds"];
 
@@ -124,11 +103,14 @@ function metricRate(suburb: Suburb, metric: SafetyMetric): number | null | undef
 
 function headerNote(suburb: Suburb, layer: Choropleth): string {
   if (layer === "housing" && suburb.housing) {
-    return suburb.housing.source === "dcj"
-      ? `New bonds · ${suburb.housing.period ?? "DCJ"}`
+    return suburb.housing.source === "bonds"
+      ? `New bonds · ${suburb.housing.period ?? ""}`
       : "Census 2021 rent";
   }
-  if (layer === "backgrounds") return "ABS Census 2021 · ancestry";
+  if (layer === "backgrounds")
+    return suburb.backgrounds?.topAncestries.length
+      ? "ABS Census 2021 · ancestry"
+      : "ABS Census 2021";
   if (layer === "transit") return "Within a short walk";
   return suburb.safety?.period12
     ? `${SAFETY_WINDOW} · ${suburb.safety.period12}`
@@ -137,19 +119,15 @@ function headerNote(suburb: Suburb, layer: Choropleth): string {
 
 function SafetyBody({ suburb }: { suburb: Suburb }) {
   const safetyMetric = useMapStore((s) => s.safetyMetric);
-  const metricBand = activeSafetyBand(suburb, safetyMetric);
-  const sRank = safetyRank(suburb.id, safetyMetric);
+  const { bands, config, rank } = useCity();
+  const { copy } = config;
+  const metricBand = bands.safety[safetyMetric].get(suburb.id);
+  const sRank = rank(suburb.id, "safety", safetyMetric);
   const counts = suburb.safety?.last12Months;
 
-  if (!suburb.safety) {
-    return (
-      <p className="text-muted">
-        No BOCSAR row in this extract. The boundary is from ABS Suburbs and Localities 2021.
-      </p>
-    );
-  }
+  if (!suburb.safety || !counts) return <p className="text-muted">{copy.safetyMissing}</p>;
 
-  const incidents = counts ? metricCount(counts, safetyMetric) : null;
+  const incidents = metricCount(counts, safetyMetric);
   const population = suburb.safety.population;
   const rate = metricRate(suburb, safetyMetric);
 
@@ -161,15 +139,15 @@ function SafetyBody({ suburb }: { suburb: Suburb }) {
             {rateLabel(rate)}
             <span className="ml-1 text-sm font-medium text-muted">/ 1,000 residents</span>
           </p>
-        ) : incidents != null ? (
+        ) : (
           <p className="text-2xl font-semibold tracking-tight tabular-nums">
             {incidents.toLocaleString("en-AU")}
-            <span className="ml-1 text-sm font-medium text-muted">recorded incidents</span>
+            <span className="ml-1 text-sm font-medium text-muted">recorded {config.crimeUnit}</span>
           </p>
-        ) : null}
+        )}
         <p className="text-xs text-muted">
-          {rate != null && incidents != null
-            ? `${incidents.toLocaleString("en-AU")} recorded incidents`
+          {rate != null
+            ? `${incidents.toLocaleString("en-AU")} recorded ${config.crimeUnit}`
             : SAFETY_WINDOW}
           {suburb.safety.period12 ? ` · ${suburb.safety.period12}` : ""}
           {population ? ` · ${population.toLocaleString("en-AU")} residents (Census 2021)` : ""}
@@ -177,15 +155,17 @@ function SafetyBody({ suburb }: { suburb: Suburb }) {
         {metricBand ? (
           <>
             <BandBar band={metricBand} />
-            {sRank ? <p className="font-medium">{rankSentence("safety", sRank)}</p> : null}
+            {sRank ? (
+              <p className="font-medium">{rankSentence("safety", sRank, config.crimeUnit)}</p>
+            ) : null}
           </>
         ) : (
           <p className="font-medium">{SAFETY_TOO_FEW}</p>
         )}
-        {VISITOR_HUB_IDS.has(suburb.id) ? (
+        {config.visitorHubs.includes(suburb.id) ? (
           <p className="rounded-xl bg-bg px-3 py-2 text-xs text-fg">{SAFETY_VISITOR_NOTE}</p>
         ) : null}
-        <p className="text-xs text-muted">{SAFETY_DISCLAIMER}</p>
+        <p className="text-xs text-muted">{copy.safetyDisclaimer}</p>
       </div>
       <div className={cn("mt-2 hidden grid-cols-2 gap-2", rate != null && "md:grid")}>
         <Stat label="All / 1,000" value={rateLabel(suburb.safety.allPer1000)} />
@@ -195,29 +175,23 @@ function SafetyBody({ suburb }: { suburb: Suburb }) {
       </div>
       <details className="group mt-2">
         <summary className="flex h-11 cursor-pointer list-none items-center justify-between text-sm font-medium text-fg">
-          Recorded incidents
+          Recorded {config.crimeUnit}
           <ChevronDown
             className="size-4 text-muted transition-transform duration-150 group-open:rotate-180"
             strokeWidth={2}
             aria-hidden
           />
         </summary>
-        {counts ? (
-          <ul className="mt-2 divide-y divide-border">
-            {COUNT_ROWS.map(({ key, label }) => (
-              <li key={key} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
-                <span className="text-muted">{label}</span>
-                <span className="tabular-nums text-fg">{counts[key]}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <ul className="mt-2 divide-y divide-border">
+          {config.offences.map(({ key, label }) => (
+            <li key={key} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
+              <span className="text-muted">{label}</span>
+              <span className="tabular-nums text-fg">{counts[key] ?? 0}</span>
+            </li>
+          ))}
+        </ul>
         <p className="mt-2 text-xs text-muted">{SAFETY_DENOMINATOR_NOTE}</p>
-        <p className="mt-2 text-xs text-muted">
-          All is violence + property. Retail theft and domestic assault are not in All. The list is
-          the last 12 months. NSW Bureau of Crime Statistics and Research (BOCSAR). CC-BY 3.0 AU.
-          Population: ABS Census 2021.
-        </p>
+        <p className="mt-2 text-xs text-muted">{copy.safetySheetNote}</p>
       </details>
     </>
   );
@@ -226,16 +200,18 @@ function SafetyBody({ suburb }: { suburb: Suburb }) {
 function HousingBody({ suburb }: { suburb: Suburb }) {
   const h = suburb.housing;
   const hh = suburb.households;
-  const hRank = layerRank(suburb.id, "housing", "all");
+  const { config, rank } = useCity();
+  const hRank = rank(suburb.id, "housing");
   if (!h && !hh) return <p className="text-muted">No rent or sale figure for this suburb.</p>;
-  const dcj = h?.source === "dcj";
+  const bonds = h?.source === "bonds" ? config.copy.bondRent : null;
   const beds: { label: string; value: number }[] = [];
-  if (dcj && h) {
+  if (bonds && h) {
+    beds.push(...(h.byType ?? []));
     if (h.rent1Br != null) beds.push({ label: "1 bed", value: h.rent1Br });
     if (h.rent2Br != null) beds.push({ label: "2 bed", value: h.rent2Br });
     if (h.rent3Br != null) beds.push({ label: "3 bed", value: h.rent3Br });
   }
-  const showHouseFlat = Boolean(dcj && h && (h.rentHouse != null || h.rentFlat != null));
+  const showHouseFlat = Boolean(bonds && h && (h.rentHouse != null || h.rentFlat != null));
 
   return (
     <>
@@ -247,26 +223,33 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
       ) : (
         <p className="text-muted">No rent figure for this suburb.</p>
       )}
-      {dcj && h ? (
+      {bonds && h ? (
         <p className="text-sm text-muted">
-          All dwellings · postcode {h.postcode ?? "—"} · {h.period ?? ""}
+          All dwellings{h.postcode ? ` · postcode ${h.postcode}` : ""}
+          {h.area ? ` · ${h.area} together` : ""} · {h.period ?? ""}
         </p>
       ) : h ? (
         <p className="text-muted">ABS Census 2021</p>
       ) : null}
-      {h ? (
-        <p className="text-xs text-muted">{dcj ? HOUSING_DCJ_NOTE : HOUSING_CENSUS_NOTE}</p>
-      ) : null}
+      {h ? <p className="text-xs text-muted">{bonds ? bonds.note : HOUSING_CENSUS_NOTE}</p> : null}
+      {h?.ranked === false ? <p className="text-xs text-muted">{RENT_NOT_RANKED}</p> : null}
       {hRank ? <p className="text-xs text-muted">{rankSentence("housing", hRank)}</p> : null}
       {hh ? (
         <>
-          <div className="mt-2 grid grid-cols-3 gap-2">
+          <div
+            className={cn(
+              "mt-2 grid gap-2",
+              hh.pctFamiliesWithChildren == null ? "grid-cols-2" : "grid-cols-3",
+            )}
+          >
             <Stat
               label="Median age"
               value={hh.medianAge == null ? NO_DATA_LABEL : String(hh.medianAge)}
             />
             <Stat label="Renting" value={personPctLabel(hh.pctRenting)} />
-            <Stat label="With children" value={personPctLabel(hh.pctFamiliesWithChildren)} />
+            {hh.pctFamiliesWithChildren != null ? (
+              <Stat label="With children" value={personPctLabel(hh.pctFamiliesWithChildren)} />
+            ) : null}
           </div>
           <p className="text-xs text-muted">ABS Census 2021</p>
         </>
@@ -297,23 +280,16 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
         <p>
           Median purchase{" "}
           <span className="font-semibold tabular-nums">{formatAud(h.medianPurchase)}</span>
-          {dcj ? " · DCJ sales" : ""}
+          {bonds ? ` · ${bonds.agency} sales` : ""}
         </p>
       ) : null}
-      {dcj && h?.medianWeeklyRent2021 != null ? (
+      {bonds && h?.medianWeeklyRent2021 != null ? (
         <p className="text-muted">Census 2021 median rent {formatAud(h.medianWeeklyRent2021)}</p>
       ) : null}
-      {dcj ? (
-        <p className="text-xs text-muted">
-          New rental bonds in this postcode, not this suburb alone. Cells with few bonds are
-          omitted.
-        </p>
-      ) : null}
+      {bonds ? <p className="text-xs text-muted">{bonds.scope}</p> : null}
       {h ? (
         <p className="text-xs text-muted">
-          {dcj
-            ? "NSW Department of Communities and Justice, Rent and Sales Report. CC BY."
-            : "Australian Bureau of Statistics, Census 2021. CC BY 4.0."}
+          {bonds ? bonds.credit : "Australian Bureau of Statistics, Census 2021. CC BY 4.0."}
         </p>
       ) : null}
     </>
@@ -322,12 +298,15 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
 
 function TransitBody({ suburb }: { suburb: Suburb }) {
   const transit = suburb.transit;
-  const rank = layerRank(suburb.id, "transit", "all");
-  const modes = transit.modesNearby.map((mode) => TRANSIT_MODE_LABEL[mode]);
+  const { config, rank: rankOf } = useCity();
+  const rank = rankOf(suburb.id, "transit");
+  const modes = config.modes
+    .filter(({ id }) => transit.modesNearby.includes(id))
+    .map(({ label }) => label);
   const shown = transit.names.slice(0, 12);
   const extra = transit.names.length - shown.length;
-  const groups = (["metro", "rail", "lightrail", "ferry"] as const)
-    .map((mode) => ({ mode, items: shown.filter((stop) => stop.mode === mode) }))
+  const groups = config.modes
+    .map(({ id, label }) => ({ mode: id, label, items: shown.filter((stop) => stop.mode === id) }))
     .filter((group) => group.items.length > 0);
 
   return (
@@ -343,9 +322,7 @@ function TransitBody({ suburb }: { suburb: Suburb }) {
       {rank ? <p className="text-xs text-muted">{rankSentence("transit", rank)}</p> : null}
       {groups.map((group) => (
         <div key={group.mode}>
-          <p className="text-[10px] tracking-wide text-muted uppercase">
-            {TRANSIT_MODE_LABEL[group.mode]}
-          </p>
+          <p className="text-[10px] tracking-wide text-muted uppercase">{group.label}</p>
           <ul className="mt-0.5">
             {group.items.map((stop) => (
               <li key={`${group.mode}-${stop.name}`}>{stop.name}</li>
@@ -354,16 +331,16 @@ function TransitBody({ suburb }: { suburb: Suburb }) {
         </div>
       ))}
       {extra > 0 ? <p className="text-xs text-muted">+{extra} more</p> : null}
-      <p className="text-xs text-muted">{TRANSIT_NOTE}</p>
-      <p className="text-xs text-muted">{TRANSIT_NO_BUS}</p>
+      <p className="text-xs text-muted">{config.copy.transitNote}</p>
+      <p className="text-xs text-muted">{config.copy.transitNoBus}</p>
     </>
   );
 }
 
 function BackgroundsBody({ suburb }: { suburb: Suburb }) {
-  const rank = layerRank(suburb.id, "backgrounds", "all");
+  const rank = useCity().rank(suburb.id, "backgrounds");
   if (!suburb.backgrounds) return <p className="text-muted">No Census 2021 ancestry figures.</p>;
-  const born = suburb.backgrounds.pctBornAustralia;
+  const { pctBornAustralia: born, topAncestries, topLanguageOther } = suburb.backgrounds;
   const bornOk = born != null && born >= 0 && born <= 100;
   return (
     <>
@@ -375,21 +352,24 @@ function BackgroundsBody({ suburb }: { suburb: Suburb }) {
         <p className="text-2xl font-semibold tracking-tight">{NO_DATA_LABEL}</p>
       )}
       {rank ? <p className="text-xs text-muted">{rankSentence("backgrounds", rank)}</p> : null}
-      <p>{suburb.backgrounds.topAncestries.map((a) => `${a.name} ${a.pct}%`).join(" · ")}</p>
-      <p className="text-muted">
-        Top language other than English: {suburb.backgrounds.topLanguageOther}
-      </p>
-      <p className="text-xs text-muted">{BACKGROUNDS_NOTE}</p>
+      {topAncestries.length ? (
+        <>
+          <p>{topAncestries.map((a) => `${a.name} ${a.pct}%`).join(" · ")}</p>
+          <p className="text-muted">Top language other than English: {topLanguageOther ?? "—"}</p>
+          <p className="text-xs text-muted">{BACKGROUNDS_NOTE}</p>
+        </>
+      ) : null}
     </>
   );
 }
 
 export function SuburbSheet() {
+  const { byId, config } = useCity();
   const selectedId = useMapStore((s) => s.selectedId);
   const selectSuburb = useMapStore((s) => s.selectSuburb);
   const choropleth = useMapStore((s) => s.choropleth);
   const setChoropleth = useMapStore((s) => s.setChoropleth);
-  const suburb = selectedId ? suburbsById[selectedId] : undefined;
+  const suburb = selectedId ? byId[selectedId] : undefined;
   const open = Boolean(suburb);
   const scroller = useRef<HTMLDivElement>(null);
 
@@ -486,7 +466,7 @@ export function SuburbSheet() {
             ))}
             <p className="border-t border-border pt-3 text-sm">
               <Link
-                to="/suburb/$id"
+                to={`/${config.id}/suburb/$id`}
                 params={{ id: suburb.id }}
                 className="font-medium text-primary underline-offset-2 hover:underline"
               >

@@ -1,16 +1,17 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useMemo, useState } from "react";
 import { SuburbTooltip } from "@/components/suburb-tooltip";
-import { suburbs } from "@/data/suburbs";
 import { suburbFill } from "@/lib/choropleth";
-import { featureBBox, projectGeometry, suburbGeometry } from "@/lib/geo";
+import { useCity } from "@/lib/city-context";
+import { projectGeometry } from "@/lib/geo";
 import { useMapStore } from "@/lib/map-store";
 import { cn } from "@/lib/utils";
 
-const WORLD: [number, number, number, number] = [150.55, -34.22, 151.42, -33.52];
-
-function geoProject(lng: number, lat: number) {
-  const [west, south, east, north] = WORLD;
+function geoProject(
+  [[west, south], [east, north]]: [[number, number], [number, number]],
+  lng: number,
+  lat: number,
+) {
   return {
     x: ((lng - west) / (east - west)) * 1000,
     y: ((north - lat) / (north - south)) * 1000,
@@ -22,6 +23,8 @@ function canHover() {
 }
 
 export function SuburbShapes({ map }: { map: MapLibreMap | null }) {
+  const { suburbs, geometry, bands, config } = useCity();
+  const world = config.maxBounds;
   const choropleth = useMapStore((s) => s.choropleth);
   const safetyMetric = useMapStore((s) => s.safetyMetric);
   const selectedId = useMapStore((s) => s.selectedId);
@@ -52,10 +55,8 @@ export function SuburbShapes({ map }: { map: MapLibreMap | null }) {
     if (map) return `0 0 ${size.w} ${size.h}`;
     const focus = selected ?? hovered;
     if (!focus) return "0 0 1000 1000";
-    const box = featureBBox(focus.id);
-    if (!box) return "0 0 1000 1000";
-    const [west, south, east, north] = WORLD;
-    const [w, s, e, n] = box;
+    const [[west, south], [east, north]] = world;
+    const [w, s, e, n] = focus.bbox;
     const padX = (e - w) * 1.8;
     const padY = (n - s) * 1.8;
     const x = ((w - padX - west) / (east - west)) * 1000;
@@ -63,18 +64,18 @@ export function SuburbShapes({ map }: { map: MapLibreMap | null }) {
     const bw = ((e + padX - (w - padX)) / (east - west)) * 1000;
     const bh = ((n + padY - (s - padY)) / (north - south)) * 1000;
     return `${x} ${y} ${bw} ${bh}`;
-  }, [map, size.w, size.h, selected, hovered]);
+  }, [map, size.w, size.h, selected, hovered, world]);
 
   const ordered = useMemo(() => {
     return [...suburbs].sort((a, b) => {
       const rank = (id: string) => (id === selectedId ? 2 : id === hoveredId ? 1 : 0);
       return rank(a.id) - rank(b.id);
     });
-  }, [hoveredId, selectedId]);
+  }, [suburbs, hoveredId, selectedId]);
 
   const project = (lng: number, lat: number) => {
     if (map) return map.project({ lng, lat });
-    return geoProject(lng, lat);
+    return geoProject(world, lng, lat);
   };
 
   return (
@@ -98,7 +99,7 @@ export function SuburbShapes({ map }: { map: MapLibreMap | null }) {
         aria-label="Suburb boundaries"
       >
         {ordered.map((suburb) => {
-          const geom = suburbGeometry(suburb.id);
+          const geom = geometry(suburb.id);
           if (!geom) return null;
           const d = projectGeometry(geom, project);
           const on = suburb.id === selectedId;
@@ -108,8 +109,10 @@ export function SuburbShapes({ map }: { map: MapLibreMap | null }) {
             <path
               key={suburb.id}
               d={d}
-              fill={suburbFill(suburb, choropleth, safetyMetric)}
+              fill={suburbFill(bands, suburb.id, choropleth, safetyMetric)}
               fillRule="evenodd"
+              // The viewBox zooms in on a suburb; borders must not zoom with it.
+              vectorEffect="non-scaling-stroke"
               className={cn(
                 "suburb-poly pointer-events-auto",
                 dim && "is-dim",
@@ -130,7 +133,13 @@ export function SuburbShapes({ map }: { map: MapLibreMap | null }) {
         })}
       </svg>
       {hovered && canHover() ? (
-        <SuburbTooltip suburb={hovered} layer={choropleth} metric={safetyMetric} x={cursor.x} y={cursor.y} />
+        <SuburbTooltip
+          suburb={hovered}
+          layer={choropleth}
+          metric={safetyMetric}
+          x={cursor.x}
+          y={cursor.y}
+        />
       ) : null}
     </div>
   );
