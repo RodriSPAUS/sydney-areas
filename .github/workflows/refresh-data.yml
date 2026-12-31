@@ -33,7 +33,9 @@ jobs:
       - name: BOCSAR recorded incidents
         run: npm run data:bocsar -- --fresh
 
+      # If DCJ fails, the script keeps the committed rent.json and sets rent_kept.
       - name: DCJ rent and sales
+        id: dcj
         run: npm run data:housing -- --fresh
 
       - name: CSA recorded offences (Melbourne)
@@ -52,11 +54,17 @@ jobs:
 
       - name: Summarise what changed
         id: summary
+        env:
+          RENT_KEPT: ${{ steps.dcj.outputs.rent_kept }}
         run: |
           {
             echo 'body<<EOF'
             echo 'Automated monthly refresh from BOCSAR, NSW DCJ and CSA Victoria.'
             echo
+            if [ -n "$RENT_KEPT" ]; then
+              echo "**NSW rents were not updated:** the DCJ refresh failed. The rents kept are from the $RENT_KEPT. See the DCJ step log."
+              echo
+            fi
             echo '```'
             npm run -s data:check 2>&1
             echo '```'

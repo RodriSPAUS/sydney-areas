@@ -8,10 +8,14 @@
  *   npm run data:housing -- --fresh
  *
  * Does not invent medians. Missing / suppressed cells stay null.
+ *
+ * When a download, parse or join fails and rent.json already has rents, that
+ * file is left as it is and the script exits 0. In a GitHub Action it also sets
+ * the `rent_kept` output to the quarter that was kept.
  */
 import { spawnSync } from "node:child_process";
 import { createWriteStream, readFileSync } from "node:fs";
-import { mkdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -450,6 +454,31 @@ async function writeEmpty(reason) {
   console.error(`Wrote empty ${outPath} (${reason}). Census 2021 housing stays.`);
 }
 
+/** The current rent.json if it has rents worth keeping, else null. */
+async function readPrevious() {
+  try {
+    const data = JSON.parse(await readFile(outPath, "utf8"));
+    return data.suburbs.some((s) => s.medianWeeklyRent != null) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Keep good data after a failure; write the empty file only when there is none. */
+async function giveUp(previous, reason) {
+  if (!previous) {
+    await writeEmpty(reason);
+    return;
+  }
+  const period = previous.period ?? "unknown quarter";
+  const message = `DCJ rents not updated (${reason}). Keeping ${outPath} from ${period}.`;
+  console.error(`WARNING: ${message}`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning::${message}`);
+  if (process.env.GITHUB_OUTPUT) {
+    await appendFile(process.env.GITHUB_OUTPUT, `rent_kept=${period}\n`);
+  }
+}
+
 const MONTHS = [
   "january",
   "february",
@@ -501,6 +530,7 @@ async function latestTableUrl(kind, fallback) {
 async function main() {
   const fresh = process.argv.includes("--fresh");
   await mkdir(cacheDir, { recursive: true });
+  const previous = await readPrevious();
 
   const mapFc = JSON.parse(readFileSync(polygonsPath, "utf8"));
   const census = JSON.parse(readFileSync(censusPath, "utf8"));
@@ -513,7 +543,7 @@ async function main() {
 
   const gotRent = await downloadFile(rentUrl, rentPath, fresh);
   if (!gotRent) {
-    await writeEmpty("Could not download DCJ rent tables");
+    await giveUp(previous, "Could not download DCJ rent tables");
     return;
   }
   const gotSales = await downloadFile(salesUrl, salesPath, fresh);
@@ -522,7 +552,7 @@ async function main() {
   try {
     rent = await parseRent(rentPath);
   } catch (err) {
-    await writeEmpty(`Rent parse failed: ${err instanceof Error ? err.message : err}`);
+    await giveUp(previous, `Rent parse failed: ${err instanceof Error ? err.message : err}`);
     return;
   }
 
@@ -535,6 +565,11 @@ async function main() {
         `Sales parse failed (${err instanceof Error ? err.message : err}). Shipping rent only.`,
       );
     }
+  }
+  // Rent without sales would wipe the purchase medians we already have.
+  if (previous?.salesPeriod && !sales.byPc.size) {
+    await giveUp(previous, "No DCJ sales medians");
+    return;
   }
 
   let salToPoa = new Map();
@@ -557,6 +592,10 @@ async function main() {
   }
 
   if (idToPc.size < mapFc.features.length * 0.5) {
+    if (previous) {
+      await giveUp(previous, "SAL→POA correspondence unavailable or incomplete");
+      return;
+    }
     console.error("Correspondence covered too few SALs — trying POA centroid join.");
     try {
       const fallback = await centroidFallback(mapFc.features);
@@ -569,7 +608,7 @@ async function main() {
   }
 
   if (!idToPc.size) {
-    await writeEmpty("No SAL→POA join (correspondence and centroid both failed)");
+    await giveUp(previous, "No SAL→POA join (correspondence and centroid both failed)");
     return;
   }
 
@@ -598,6 +637,16 @@ async function main() {
       bondsNote: `New bonds, postcode ${postcode}, ${rent.period}`,
       rentNote: `Postcode ${postcode} median, new bonds, ${rent.period}. Not this suburb alone.`,
     });
+  }
+
+  // A layout change can parse "successfully" and lose most rows.
+  const countRents = (rows) => rows.filter((s) => s.medianWeeklyRent != null).length;
+  if (previous && countRents(suburbs) < countRents(previous.suburbs) * 0.9) {
+    await giveUp(
+      previous,
+      `Only ${countRents(suburbs)} suburbs got a rent, was ${countRents(previous.suburbs)}`,
+    );
+    return;
   }
 
   const payload = {
