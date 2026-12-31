@@ -5,6 +5,16 @@ Whoever continues (human or agent) reads this; chat is not enough.
 
 ---
 
+## 2026-12-31 — A DCJ failure keeps the last rents
+
+**What:** DCJ answered 403 to the refresh Action. The script wrote an empty
+`rent.json`, `data:check` failed and the crime update was lost with it. Now a
+failed download, parse or join leaves a `rent.json` that has rents untouched,
+and the PR says which quarter was kept. With no earlier rents it still writes
+the empty file, and `data:check` is unchanged.
+
+---
+
 ## 2026-12-31 — Nine Sydney suburbs had a namesake's figures
 
 **What:** Darlington, Enmore, Greendale, Kingswood, Lilli Pilli, Nelson,
