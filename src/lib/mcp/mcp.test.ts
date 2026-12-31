@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { MELBOURNE, SYDNEY } from "../../cities/index.ts";
+import { BRISBANE, MELBOURNE, SYDNEY } from "../../cities/index.ts";
 import type { Suburb } from "../suburb-types.ts";
 import { createMcpHandler, LATEST_PROTOCOL_VERSION } from "./protocol.ts";
 import { buildTools, normalise } from "./tools.ts";
@@ -30,6 +31,7 @@ function suburb(id: string, name: string, extra: Partial<Suburb> = {}): Suburb {
     transit: {
       rail: 0,
       metro: 0,
+      busway: 0,
       lightrail: 0,
       ferry: 0,
       total: 0,
@@ -111,6 +113,19 @@ const MELBOURNE_SUBURBS: Suburb[] = [
   suburb("footscray", "Footscray"),
 ];
 
+const BRISBANE_SUBURBS: Suburb[] = [
+  suburb("paddington", "Paddington"),
+  suburb("herston", "Herston", {
+    housing: {
+      source: "bonds",
+      mixed: true,
+      ranked: false,
+      period: "Sep 2026 quarter",
+      byType: [{ label: "2 bed flat", value: 550 }],
+    },
+  }),
+];
+
 const handle = createMcpHandler(
   { name: "uvicus", title: "Uvicus", version: "test" },
   buildTools({
@@ -118,6 +133,7 @@ const handle = createMcpHandler(
     cities: [
       { config: SYDNEY, suburbs: SUBURBS, datasets: [] },
       { config: MELBOURNE, suburbs: MELBOURNE_SUBURBS, datasets: [] },
+      { config: BRISBANE, suburbs: BRISBANE_SUBURBS, datasets: [] },
     ],
   }),
 );
@@ -285,6 +301,32 @@ test("calls without a city mean Sydney; the city argument reaches Melbourne", as
   assert.doesNotMatch(JSON.stringify(melb), /BOCSAR|DCJ|TfNSW/);
   const mixed = await call("compare_suburbs", { suburbs: ["bondi", "footscray"] });
   assert.equal(mixed.isError, true);
+});
+
+test("Brisbane says it has no crime figures and no domestic metric", async () => {
+  const p = (await call("get_suburb", { suburb: "paddington", city: "brisbane" }))
+    .structuredContent;
+  assert.equal(p.safety, null);
+  assert.match(p.safetyNote, /not available here yet/);
+  assert.match(p.safetyNote, /does not mean there is no crime/);
+  // The interface switch and the data marker are removed together.
+  const data = JSON.parse(readFileSync("src/data/brisbane/safety.json", "utf8"));
+  assert.equal(Boolean(data.pending), Boolean(BRISBANE.crimePending));
+  const domestic = await call("rank_suburbs", {
+    layer: "safety",
+    metric: "domestic",
+    city: "brisbane",
+  });
+  assert.equal(domestic.isError, true);
+});
+
+test("a suburb with rooms mixed in has figures by type and no median", async () => {
+  const { housing } = (await call("get_suburb", { suburb: "herston", city: "brisbane" }))
+    .structuredContent;
+  assert.equal(housing.medianWeeklyRentAud, null);
+  assert.equal(housing.rank, null);
+  assert.equal(housing.weeklyRentByDwellingAud.byDwelling[0].value, 550);
+  assert.match(housing.notes[0], /rented rooms/);
 });
 
 test("batch requests answer each request", async () => {

@@ -17,17 +17,29 @@ function check(label, ok, detail) {
 }
 
 const index = read("src/data/suburb-index.json");
+/** Cities whose safety.json may say `pending` instead of holding counts. */
+const MAY_PEND = ["brisbane"];
 
 for (const { id, name } of Object.values(CITIES)) {
   const dir = `src/data/${id}`;
   const ids = read(`${dir}/polygons.json`).features.map((f) => f.properties.id);
   const total = ids.length;
 
-  const safety = read(`${dir}/safety.json`).suburbs;
+  const { suburbs: safety, pending } = read(`${dir}/safety.json`);
   const withCounts = safety.filter((r) => r.last12Months && r.population != null).length;
-  check(`${name} crime rows`, withCounts >= total * 0.9, `${withCounts} of ${total} suburbs`);
-  const period = safety[0]?.period12 ?? "missing";
-  check(`${name} crime period`, /\d{4}/.test(period), period);
+  if (pending && MAY_PEND.includes(id)) {
+    // Published without police figures, on purpose. Half-loaded ones still fail.
+    console.error(`note ${name} crime pending: ${pending}`);
+    check(
+      `${name} crime pending`,
+      !withCounts && safety.length === total,
+      `${safety.length} of ${total} rows, ${withCounts} with counts`,
+    );
+  } else {
+    check(`${name} crime rows`, withCounts >= total * 0.9, `${withCounts} of ${total} suburbs`);
+    const period = safety[0]?.period12 ?? "missing";
+    check(`${name} crime period`, /\d{4}/.test(period), period);
+  }
 
   const census = read(`${dir}/census.json`).suburbs;
   check(
@@ -64,6 +76,13 @@ const dcj = read("src/data/sydney/rent.json");
 const vicRents = read("src/data/melbourne/rent.json").suburbs.map((r) => r.medianWeeklyRent);
 const vicOk = vicRents.length >= 150 && vicRents.every((v) => v >= 100 && v <= 5000);
 check("Homes Victoria rents", vicOk, `${vicRents.length} suburbs`);
+
+const rta = read("src/data/brisbane/rent.json");
+// Suburbs with rooms mixed in have figures by type only.
+const qldRents = rta.suburbs.filter((r) => !r.mixed).map((r) => r.medianWeeklyRent);
+const qldOk = qldRents.length >= 220 && qldRents.every((v) => v >= 100 && v <= 5000);
+check("RTA rents", qldOk, `${qldRents.length} suburbs`);
+check("RTA period", /quarter/i.test(rta.period ?? ""), rta.period ?? "missing");
 
 const polygons = read("src/data/sydney/polygons.json").features.length;
 const withRent = dcj.suburbs.filter((r) => r.medianWeeklyRent != null).length;

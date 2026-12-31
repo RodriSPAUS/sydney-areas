@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as BrisbaneIndexRouteImport } from './routes/brisbane.index'
 import { Route as MelbourneIndexRouteImport } from './routes/melbourne.index'
 import { Route as SuburbIdRouteImport } from './routes/suburb.$id'
 import { Route as SydneyIndexRouteImport } from './routes/sydney.index'
+import { Route as BrisbaneSuburbIdRouteImport } from './routes/brisbane.suburb.$id'
 import { Route as MelbourneSuburbIdRouteImport } from './routes/melbourne.suburb.$id'
 import { Route as SydneySuburbIdRouteImport } from './routes/sydney.suburb.$id'
 
@@ -33,6 +35,11 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrisbaneIndexRoute = BrisbaneIndexRouteImport.update({
+  id: '/brisbane/',
+  path: '/brisbane/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MelbourneIndexRoute = MelbourneIndexRouteImport.update({
   id: '/melbourne/',
   path: '/melbourne/',
@@ -46,6 +53,11 @@ const SuburbIdRoute = SuburbIdRouteImport.update({
 const SydneyIndexRoute = SydneyIndexRouteImport.update({
   id: '/sydney/',
   path: '/sydney/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrisbaneSuburbIdRoute = BrisbaneSuburbIdRouteImport.update({
+  id: '/brisbane/suburb/$id',
+  path: '/brisbane/suburb/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MelbourneSuburbIdRoute = MelbourneSuburbIdRouteImport.update({
@@ -64,8 +76,10 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/mcp': typeof McpRoute
   '/suburb/$id': typeof SuburbIdRoute
+  '/brisbane/': typeof BrisbaneIndexRoute
   '/melbourne/': typeof MelbourneIndexRoute
   '/sydney/': typeof SydneyIndexRoute
+  '/brisbane/suburb/$id': typeof BrisbaneSuburbIdRoute
   '/melbourne/suburb/$id': typeof MelbourneSuburbIdRoute
   '/sydney/suburb/$id': typeof SydneySuburbIdRoute
 }
@@ -74,8 +88,10 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/mcp': typeof McpRoute
   '/suburb/$id': typeof SuburbIdRoute
+  '/brisbane': typeof BrisbaneIndexRoute
   '/melbourne': typeof MelbourneIndexRoute
   '/sydney': typeof SydneyIndexRoute
+  '/brisbane/suburb/$id': typeof BrisbaneSuburbIdRoute
   '/melbourne/suburb/$id': typeof MelbourneSuburbIdRoute
   '/sydney/suburb/$id': typeof SydneySuburbIdRoute
 }
@@ -85,8 +101,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/mcp': typeof McpRoute
   '/suburb/$id': typeof SuburbIdRoute
+  '/brisbane/': typeof BrisbaneIndexRoute
   '/melbourne/': typeof MelbourneIndexRoute
   '/sydney/': typeof SydneyIndexRoute
+  '/brisbane/suburb/$id': typeof BrisbaneSuburbIdRoute
   '/melbourne/suburb/$id': typeof MelbourneSuburbIdRoute
   '/sydney/suburb/$id': typeof SydneySuburbIdRoute
 }
@@ -97,8 +115,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/mcp'
     | '/suburb/$id'
+    | '/brisbane/'
     | '/melbourne/'
     | '/sydney/'
+    | '/brisbane/suburb/$id'
     | '/melbourne/suburb/$id'
     | '/sydney/suburb/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -107,8 +127,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/mcp'
     | '/suburb/$id'
+    | '/brisbane'
     | '/melbourne'
     | '/sydney'
+    | '/brisbane/suburb/$id'
     | '/melbourne/suburb/$id'
     | '/sydney/suburb/$id'
   id:
@@ -117,8 +139,10 @@ export interface FileRouteTypes {
     | '/about'
     | '/mcp'
     | '/suburb/$id'
+    | '/brisbane/'
     | '/melbourne/'
     | '/sydney/'
+    | '/brisbane/suburb/$id'
     | '/melbourne/suburb/$id'
     | '/sydney/suburb/$id'
   fileRoutesById: FileRoutesById
@@ -128,8 +152,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   McpRoute: typeof McpRoute
   SuburbIdRoute: typeof SuburbIdRoute
+  BrisbaneIndexRoute: typeof BrisbaneIndexRoute
   MelbourneIndexRoute: typeof MelbourneIndexRoute
   SydneyIndexRoute: typeof SydneyIndexRoute
+  BrisbaneSuburbIdRoute: typeof BrisbaneSuburbIdRoute
   MelbourneSuburbIdRoute: typeof MelbourneSuburbIdRoute
   SydneySuburbIdRoute: typeof SydneySuburbIdRoute
 }
@@ -157,6 +183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brisbane/': {
+      id: '/brisbane/'
+      path: '/brisbane'
+      fullPath: '/brisbane/'
+      preLoaderRoute: typeof BrisbaneIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/melbourne/': {
       id: '/melbourne/'
       path: '/melbourne'
@@ -176,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/sydney'
       fullPath: '/sydney/'
       preLoaderRoute: typeof SydneyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brisbane/suburb/$id': {
+      id: '/brisbane/suburb/$id'
+      path: '/brisbane/suburb/$id'
+      fullPath: '/brisbane/suburb/$id'
+      preLoaderRoute: typeof BrisbaneSuburbIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/melbourne/suburb/$id': {
@@ -200,8 +240,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   McpRoute: McpRoute,
   SuburbIdRoute: SuburbIdRoute,
+  BrisbaneIndexRoute: BrisbaneIndexRoute,
   MelbourneIndexRoute: MelbourneIndexRoute,
   SydneyIndexRoute: SydneyIndexRoute,
+  BrisbaneSuburbIdRoute: BrisbaneSuburbIdRoute,
   MelbourneSuburbIdRoute: MelbourneSuburbIdRoute,
   SydneySuburbIdRoute: SydneySuburbIdRoute,
 }

@@ -1,4 +1,5 @@
 import { Globe2, Home, Shield, TrainFront } from "lucide-react";
+import { useCity } from "@/lib/city-context";
 import type { Choropleth, SafetyMetric } from "@/lib/map-store";
 import { useMapStore } from "@/lib/map-store";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,8 @@ export const METRICS: { id: SafetyMetric; label: string }[] = [
 ];
 
 export function LayerBar() {
+  const { noDomestic, crimePending } = useCity().config;
+  const metrics = noDomestic ? METRICS.filter(({ id }) => id !== "domestic") : METRICS;
   const choropleth = useMapStore((s) => s.choropleth);
   const setChoropleth = useMapStore((s) => s.setChoropleth);
   const safetyMetric = useMapStore((s) => s.safetyMetric);
@@ -52,13 +55,13 @@ export function LayerBar() {
           );
         })}
       </div>
-      {choropleth === "safety" ? (
+      {choropleth === "safety" && !crimePending ? (
         <div
           role="radiogroup"
           aria-label="Safety metric"
           className="flex rounded-2xl bg-surface/80 p-1 shadow-[var(--shadow-border)] backdrop-blur-md"
         >
-          {METRICS.map(({ id, label }) => {
+          {metrics.map(({ id, label }) => {
             const on = safetyMetric === id;
             return (
               <button

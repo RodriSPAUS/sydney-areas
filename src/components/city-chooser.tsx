@@ -9,6 +9,10 @@ import { cn } from "@/lib/utils";
 
 type Hit = { city: CityConfig; id: string; name: string };
 
+const CITY_NAMES = new Intl.ListFormat("en-AU", { type: "disjunction" }).format(
+  CITIES.map(({ name }) => name),
+);
+
 const ALL: Hit[] = CITIES.flatMap((city) =>
   suburbIndex[city.id].suburbs.map(([id, name]) => ({ city, id, name })),
 );
@@ -99,7 +103,7 @@ function SuburbFinder() {
             ))
           ) : (
             <li className="px-3.5 py-2.5 text-sm text-muted">
-              No suburb by that name in {CITIES.map(({ name }) => name).join(" or ")}
+              No suburb by that name in {CITY_NAMES}
             </li>
           )}
         </ul>
@@ -118,7 +122,8 @@ function CityCard({ city }: { city: CityConfig }) {
       <span>
         <span className="block text-xl font-semibold tracking-tight">{city.name}</span>
         <span className="mt-1 block text-sm text-muted">
-          {suburbs.length} suburbs · crime figures to {crimeTo}
+          {suburbs.length} suburbs ·{" "}
+          {crimeTo ? `crime figures to ${crimeTo}` : "crime figures not available yet"}
         </span>
       </span>
       <ArrowRight

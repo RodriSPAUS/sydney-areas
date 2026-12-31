@@ -3,12 +3,15 @@ import { ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { LAYERS } from "@/components/layer-bar";
 import { EmailSignup } from "@/components/email-signup";
+import { SafetyMissing } from "@/components/safety-missing";
 import { ShareButton } from "@/components/share-button";
 import { formatAud, SAFETY_FILL } from "@/lib/choropleth";
 import { useCity } from "@/lib/city-context";
 import {
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
+  RENT_MIXED,
+  RENT_MIXED_CENSUS,
   RENT_NOT_RANKED,
   NO_DATA_LABEL,
   SAFETY_DENOMINATOR_NOTE,
@@ -125,7 +128,7 @@ function SafetyBody({ suburb }: { suburb: Suburb }) {
   const sRank = rank(suburb.id, "safety", safetyMetric);
   const counts = suburb.safety?.last12Months;
 
-  if (!suburb.safety || !counts) return <p className="text-muted">{copy.safetyMissing}</p>;
+  if (!suburb.safety || !counts) return <SafetyMissing config={config} className="text-muted" />;
 
   const incidents = metricCount(counts, safetyMetric);
   const population = suburb.safety.population;
@@ -171,7 +174,9 @@ function SafetyBody({ suburb }: { suburb: Suburb }) {
         <Stat label="All / 1,000" value={rateLabel(suburb.safety.allPer1000)} />
         <Stat label="Violence / 1,000" value={rateLabel(suburb.safety.violencePer1000)} />
         <Stat label="Property / 1,000" value={rateLabel(suburb.safety.propertyPer1000)} />
-        <Stat label="Domestic / 1,000" value={rateLabel(suburb.safety.domesticPer1000)} />
+        {config.noDomestic ? null : (
+          <Stat label="Domestic / 1,000" value={rateLabel(suburb.safety.domesticPer1000)} />
+        )}
       </div>
       <details className="group mt-2">
         <summary className="flex h-11 cursor-pointer list-none items-center justify-between text-sm font-medium text-fg">
@@ -215,24 +220,33 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
 
   return (
     <>
+      {h?.mixed && h.medianWeeklyRent != null ? (
+        <p className="text-xs text-muted">{RENT_MIXED_CENSUS}</p>
+      ) : null}
       {h?.medianWeeklyRent != null ? (
         <p className="text-2xl font-semibold tracking-tight tabular-nums">
           {formatAud(h.medianWeeklyRent)}
           <span className="ml-1 text-sm font-medium text-muted">/ week</span>
         </p>
+      ) : h?.mixed ? (
+        <p>{RENT_MIXED}</p>
       ) : (
         <p className="text-muted">No rent figure for this suburb.</p>
       )}
-      {bonds && h ? (
+      {bonds && h && !h.mixed ? (
         <p className="text-sm text-muted">
           All dwellings{h.postcode ? ` · postcode ${h.postcode}` : ""}
           {h.area ? ` · ${h.area} together` : ""} · {h.period ?? ""}
         </p>
-      ) : h ? (
+      ) : h && !h.mixed ? (
         <p className="text-muted">ABS Census 2021</p>
       ) : null}
-      {h ? <p className="text-xs text-muted">{bonds ? bonds.note : HOUSING_CENSUS_NOTE}</p> : null}
-      {h?.ranked === false ? <p className="text-xs text-muted">{RENT_NOT_RANKED}</p> : null}
+      {h && !h.mixed ? (
+        <p className="text-xs text-muted">{bonds ? bonds.note : HOUSING_CENSUS_NOTE}</p>
+      ) : null}
+      {h?.ranked === false && !h.mixed ? (
+        <p className="text-xs text-muted">{RENT_NOT_RANKED}</p>
+      ) : null}
       {hRank ? <p className="text-xs text-muted">{rankSentence("housing", hRank)}</p> : null}
       {hh ? (
         <>
@@ -253,6 +267,9 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
           </div>
           <p className="text-xs text-muted">ABS Census 2021</p>
         </>
+      ) : null}
+      {h?.mixed && beds.length ? (
+        <p className="text-sm text-muted">By dwelling type, new bonds · {h.period}</p>
       ) : null}
       {beds.length ? (
         <div className="mt-1 grid grid-cols-3 gap-2">
@@ -283,7 +300,7 @@ function HousingBody({ suburb }: { suburb: Suburb }) {
           {bonds ? ` · ${bonds.agency} sales` : ""}
         </p>
       ) : null}
-      {bonds && h?.medianWeeklyRent2021 != null ? (
+      {bonds && !h?.mixed && h?.medianWeeklyRent2021 != null ? (
         <p className="text-muted">Census 2021 median rent {formatAud(h.medianWeeklyRent2021)}</p>
       ) : null}
       {bonds ? <p className="text-xs text-muted">{bonds.scope}</p> : null}

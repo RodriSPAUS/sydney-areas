@@ -40,7 +40,7 @@ export type CityCopy = {
 /** What differs from one city to the next. Figures live in src/data/<id>. */
 export type CityConfig = {
   /** URL segment: /<id> and /<id>/suburb/<suburb>. */
-  id: "sydney" | "melbourne";
+  id: "sydney" | "melbourne" | "brisbane";
   name: string;
   /** The area ranks compare, e.g. "Greater Sydney". */
   placeLine: string;
@@ -56,8 +56,16 @@ export type CityConfig = {
    * the CBD core on purpose: a longer list would be our opinion, not the data's.
    */
   visitorHubs: readonly string[];
-  /** What the crime agency counts. NSW counts incidents, Victoria offences. */
+  /** What the crime agency counts. NSW counts incidents, the others offences. */
   crimeUnit: "incidents" | "offences";
+  /** Set where police do not mark domestic assault: no Domestic chip or rate. */
+  noDomestic?: boolean;
+  /**
+   * Set while the police figures are still to come: the map opens on Housing,
+   * Safety shows copy.safetyMissing, and nothing promises crime figures.
+   * Remove it together with `pending` in the city's safety.json.
+   */
+  crimePending?: { url: string; linkLabel: string };
   agencies: {
     /** Short names, as they appear in a sentence. */
     crime: string;

@@ -39,3 +39,16 @@ test("oversized or empty suburb ids are dropped", () => {
   assert.equal(validateMapSearch({ s: "" }).s, undefined);
   assert.equal(validateMapSearch({ s: "x".repeat(80) }).s, undefined);
 });
+
+test("a city that opens on Housing writes Safety into the URL, and reads it back", () => {
+  const base = { selectedId: null, safetyMetric: "all" as const };
+  assert.deepEqual(searchFromState({ ...base, choropleth: "safety" }, "housing"), {
+    layer: "safety",
+  });
+  assert.deepEqual(searchFromState({ ...base, choropleth: "housing" }, "housing"), {});
+  assert.equal(layerFromSearch(validateMapSearch({}, "housing"), "housing"), "housing");
+  const shared = validateMapSearch({ layer: "safety", metric: "violence" }, "housing");
+  assert.equal(layerFromSearch(shared, "housing"), "safety");
+  assert.equal(metricFromSearch(shared), "violence");
+  assert.deepEqual(validateMapSearch({ layer: "safety" }), {});
+});

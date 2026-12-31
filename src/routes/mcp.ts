@@ -3,8 +3,11 @@
  * Add it as a custom connector in an AI client to read suburb data.
  */
 import { createFileRoute } from "@tanstack/react-router";
+import { brisbane } from "@/cities/brisbane-data";
 import { melbourne } from "@/cities/melbourne-data";
 import { sydney } from "@/cities/sydney-data";
+import brisbaneCensus from "@/data/brisbane/census.json";
+import brisbaneRent from "@/data/brisbane/rent.json";
 import melbourneCensus from "@/data/melbourne/census.json";
 import melbourneRent from "@/data/melbourne/rent.json";
 import melbourneSafety from "@/data/melbourne/safety.json";
@@ -40,8 +43,8 @@ const BOUNDARIES: DatasetMeta = {
 const handle = createMcpHandler(
   {
     name: "uvicus",
-    title: `${APP_NAME} — Sydney and Melbourne suburbs`,
-    version: "1.1.0",
+    title: `${APP_NAME} — Sydney, Melbourne and Brisbane suburbs`,
+    version: "1.2.0",
     websiteUrl: SITE_URL,
     instructions: SERVER_INSTRUCTIONS,
   },
@@ -81,6 +84,28 @@ const handle = createMcpHandler(
             attribution: "Transport Victoria, GTFS Schedule",
             licence: "CC BY 4.0",
             period: "Train and tram stops; no bus",
+          },
+          BOUNDARIES,
+        ],
+      },
+      {
+        config: brisbane.config,
+        suburbs: brisbane.suburbs,
+        datasets: [
+          {
+            name: "Safety",
+            attribution: "Queensland Police Service (no figures here yet)",
+            licence: "None: no figures published here",
+            period: "Crime figures not available yet. This is not a sign of low crime or safety.",
+            sourceUrl: brisbane.config.crimePending?.url,
+          },
+          dataset("Housing", brisbaneRent.period, brisbaneRent),
+          dataset("Households and backgrounds", "Census 2021", brisbaneCensus),
+          {
+            name: "Transit",
+            attribution: "Translink, SEQ GTFS",
+            licence: "CC BY 4.0",
+            period: "Train, busway station and ferry stops; no ordinary bus stops",
           },
           BOUNDARIES,
         ],

@@ -8,6 +8,13 @@ export const CITIES = {
     stateAbbr: "VIC",
     gccsa: "2GMEL",
   },
+  brisbane: {
+    id: "brisbane",
+    name: "Brisbane",
+    stateCode: "3",
+    stateAbbr: "QLD",
+    gccsa: "3GBRI",
+  },
 };
 
 /** `--city <id>`, Sydney when it is left out. */

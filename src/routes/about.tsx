@@ -53,7 +53,22 @@ function About() {
               {city.copy.sources.map((row) => (
                 <div key={row.name}>
                   <dt className="text-sm font-semibold text-fg">{row.name}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-muted">{row.detail}</dd>
+                  <dd className="mt-1 text-sm leading-relaxed text-muted">
+                    {row.detail}
+                    {row.name === "Safety" && city.crimePending ? (
+                      <>
+                        {" "}
+                        <a
+                          href={city.crimePending.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-medium text-primary underline underline-offset-2"
+                        >
+                          {city.crimePending.linkLabel}
+                        </a>
+                      </>
+                    ) : null}
+                  </dd>
                 </div>
               ))}
               <div>

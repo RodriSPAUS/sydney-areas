@@ -93,10 +93,12 @@ Exit to paid ads: ~1,000 visits/month or ~200 Domain clicks/month.
 
 ## Phase 3 — only if Phase 2 is not empty
 
-- [ ] Clone pipeline to Brisbane (new state crime source). Brought forward 2026-12-31, no longer waits for Phase 2 traffic. City URLs are in.
+- [ ] Clone pipeline to Brisbane (new state crime source). Brought forward 2026-12-31, no longer waits for Phase 2 traffic.
+  - [x] Map, suburb pages, RTA rents, Translink transit, Census 2021, city chooser, MCP (branch `brisbane`)
+  - [ ] Queensland Police Service crime by suburb. Brisbane publishes without it, with a visible note (2026-12-31). With it: load script, `safety.json` (remove `pending`), `crimePending` and the offence list in `src/cities/brisbane.ts`, and every "not available yet" sentence
 - [x] Melbourne: map, suburb pages, city chooser, MCP
 - [x] Melbourne: new-bond rents (Homes Victoria)
-- [ ] Melbourne, and nine Sydney suburbs: ancestry, language and families (ABS DataPack)
+- [ ] Melbourne, Brisbane and nine Sydney suburbs: ancestry, language and families (ABS DataPack)
 - [ ] More sheet partners: storage, contents insurance — never on the map
 - [ ] Optional one-page suburb PDF for an agent to host
 - [ ] Login only if a loose email list is no longer enough

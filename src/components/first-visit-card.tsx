@@ -4,12 +4,15 @@ import {
   FIRST_VISIT_BULLETS,
   FIRST_VISIT_CTA,
   FIRST_VISIT_KEY,
+  FIRST_VISIT_TAP_CRIME_PENDING,
   FIRST_VISIT_TITLE,
 } from "@/lib/copy";
 import { useCity } from "@/lib/city-context";
 
 export function FirstVisitCard() {
-  const { copy } = useCity().config;
+  const { copy, crimePending } = useCity().config;
+  const [tap, ...rest] = FIRST_VISIT_BULLETS;
+  const bullets = [crimePending ? FIRST_VISIT_TAP_CRIME_PENDING : tap, ...rest];
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -45,7 +48,7 @@ export function FirstVisitCard() {
           {FIRST_VISIT_TITLE}
         </h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-4 text-sm leading-snug text-fg">
-          {[...FIRST_VISIT_BULLETS, copy.firstVisitSources].map((line) => (
+          {[...bullets, copy.firstVisitSources].map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>

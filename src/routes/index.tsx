@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: shareMeta({
-      title: `${APP_NAME}: crime, rent and who lives in each suburb of Sydney and Melbourne`,
+      title: `${APP_NAME}: compare suburbs in Sydney, Melbourne and Brisbane`,
       description: APP_DESCRIPTION,
       url: `${SITE_URL}/`,
       type: "website",

@@ -11,7 +11,7 @@ export const MIN_POP = 1000;
 const sum = (c: SafetyCounts, keys: readonly (keyof SafetyCounts)[]) =>
   keys.reduce((total, key) => total + (c[key] ?? 0), 0);
 
-/** Offences against a person, except domestic assault. */
+/** Offences against a person, except domestic assault where police separate it. */
 export function violenceCount(c: SafetyCounts): number {
   return sum(c, [
     "homicide",
@@ -19,6 +19,7 @@ export function violenceCount(c: SafetyCounts): number {
     "otherSexual",
     "otherPerson",
     "assaultNonDv",
+    "assault",
     "assaultPolice",
     "robbery",
     "stealFromPerson",
@@ -29,6 +30,7 @@ export function violenceCount(c: SafetyCounts): number {
 export function propertyCount(c: SafetyCounts): number {
   return sum(c, [
     "breakEnterDwelling",
+    "unlawfulEntry",
     "stealFromDwelling",
     "stealFromVehicle",
     "motorVehicleTheft",

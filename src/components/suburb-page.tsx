@@ -2,12 +2,15 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { CityConfig } from "@/cities";
 import { EmailSignup } from "@/components/email-signup";
+import { SafetyMissing } from "@/components/safety-missing";
 import { formatAud } from "@/lib/choropleth";
 import { CityProvider, useCity } from "@/lib/city-context";
 import type { City } from "@/lib/city-model";
 import {
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
+  RENT_MIXED,
+  RENT_MIXED_CENSUS,
   RENT_NOT_RANKED,
   SAFETY_DENOMINATOR_NOTE,
   SAFETY_TOO_FEW,
@@ -27,7 +30,10 @@ export function pageDescription(suburb: Suburb, city: CityConfig): string {
   if (rate != null)
     parts.push(`${rate} recorded violence and property ${city.crimeUnit} per 1,000 residents`);
   const rent = suburb.housing?.medianWeeklyRent;
-  if (rent != null) parts.push(`median rent ${formatAud(rent)} a week`);
+  if (rent != null) {
+    const what = suburb.housing?.mixed ? "Census 2021 median rent" : "median rent";
+    parts.push(`${what} ${formatAud(rent)} a week`);
+  }
   const born = suburb.backgrounds?.pctBornAustralia;
   if (born != null) parts.push(`${born}% born in Australia`);
   const lead = parts.length
@@ -56,7 +62,7 @@ function Note({ children }: { children: ReactNode }) {
 function SafetySection({ suburb }: { suburb: Suburb }) {
   const { config, rank: rankOf } = useCity();
   const s = suburb.safety;
-  if (!s?.last12Months) return <p className="text-muted">{config.copy.safetyMissing}</p>;
+  if (!s?.last12Months) return <SafetyMissing config={config} className="text-muted" />;
   const incidents = allCount(s.last12Months);
   const rank = rankOf(suburb.id, "safety");
   return (
@@ -86,8 +92,9 @@ function SafetySection({ suburb }: { suburb: Suburb }) {
       )}
       {s.violencePer1000 != null ? (
         <p>
-          Violence {s.violencePer1000} · Property {s.propertyPer1000 ?? "—"} · Domestic assault{" "}
-          {s.domesticPer1000 ?? "—"} per 1,000 residents.
+          Violence {s.violencePer1000} · Property {s.propertyPer1000 ?? "—"}
+          {config.noDomestic ? "" : ` · Domestic assault ${s.domesticPer1000 ?? "—"}`} per 1,000
+          residents.
         </p>
       ) : null}
       {config.visitorHubs.includes(suburb.id) ? <p>{SAFETY_VISITOR_NOTE}</p> : null}
@@ -125,6 +132,7 @@ function HousingSection({ suburb }: { suburb: Suburb }) {
           <span className="ml-1 text-sm font-medium text-muted">median weekly rent</span>
         </Big>
       ) : null}
+      {h?.mixed ? <p>{h.medianWeeklyRent != null ? RENT_MIXED_CENSUS : RENT_MIXED}</p> : null}
       {rank ? <p className="font-medium">{rankSentence("housing", rank)}.</p> : null}
       {beds.length ? (
         <p>{beds.map(([label, value]) => `${label} ${formatAud(value)}`).join(" · ")}</p>
@@ -137,10 +145,14 @@ function HousingSection({ suburb }: { suburb: Suburb }) {
       {hh ? <p>{householdLine(hh)}</p> : null}
       {h ? (
         <Note>
-          {bonds
-            ? `${bonds.note} ${h.area ? `Covers ${h.area}. ` : ""}${h.postcode ? `Postcode ${h.postcode}, ` : ""}${h.period ?? ""}.`
-            : HOUSING_CENSUS_NOTE}
-          {h.ranked === false ? ` ${RENT_NOT_RANKED}` : ""}
+          {h.mixed && h.medianWeeklyRent == null
+            ? `New bonds, ${h.period}. ${bonds?.credit}`
+            : bonds
+              ? `${bonds.note} ${h.area ? `Covers ${h.area}. ` : ""}${h.postcode ? `Postcode ${h.postcode}, ` : ""}${h.period ?? ""}.`
+              : h.mixed
+                ? "Australian Bureau of Statistics, Census 2021. CC BY 4.0."
+                : HOUSING_CENSUS_NOTE}
+          {h.ranked === false && !h.mixed ? ` ${RENT_NOT_RANKED}` : ""}
         </Note>
       ) : null}
     </>
@@ -231,8 +243,8 @@ export function SuburbPage({ city, id }: { city: City; id: string }) {
           </p>
           <h1 className="mt-4 text-2xl font-semibold tracking-tight">{suburb.name}</h1>
           <p className="mt-1 text-sm text-muted">
-            {config.placeLine} · crime, rent, transit and who lives there, ranked against other
-            suburbs.
+            {config.placeLine} · {config.crimePending ? "" : "crime, "}rent, transit and who lives
+            there, ranked against other suburbs.
           </p>
           <p className="mt-4">
             <Link

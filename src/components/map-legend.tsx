@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { SafetyMissing } from "@/components/safety-missing";
 import {
   BORN_AU_FILL,
   HOUSING_FILL,
@@ -61,6 +62,10 @@ function LegendBody({ layer, metric }: { layer: Choropleth; metric: SafetyMetric
   const { copy } = config;
   if (layer === "safety") {
     const safetyPeriod = suburbs.find((s) => s.safety?.period12)?.safety?.period12;
+    // A city whose police figures are not in yet has nothing to colour.
+    if (!suburbs.some((s) => s.safety?.last12Months)) {
+      return <SafetyMissing config={config} className="text-[10px] leading-snug text-fg" />;
+    }
     return (
       <div>
         <p className="mb-1.5 text-[11px] font-medium text-fg">
@@ -151,6 +156,9 @@ export function MapLegend() {
   const layer = useMapStore((s) => s.choropleth);
   const metric = useMapStore((s) => s.safetyMetric);
   const [open, setOpen] = useState(false);
+  const { suburbs } = useCity();
+  // With nothing to colour, the note must show without opening the legend.
+  const noCrime = layer === "safety" && !suburbs.some((s) => s.safety?.last12Months);
   const mini =
     layer === "safety"
       ? SAFETY_FILL
@@ -163,30 +171,36 @@ export function MapLegend() {
 
   return (
     <div className="pointer-events-auto w-[196px] rounded-xl bg-surface/80 px-3 py-2 shadow-[var(--shadow-border)] backdrop-blur-md">
-      <button
-        type="button"
-        className="flex h-8 w-full items-center justify-between text-[11px] font-medium text-fg md:hidden"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-      >
-        Legend
-        <ChevronDown
-          className={cn(
-            "size-4 text-muted transition-transform duration-150",
-            open && "rotate-180",
-          )}
-          strokeWidth={2}
-          aria-hidden
-        />
-      </button>
-      {!open ? (
-        <div className="md:hidden">
-          <DiscreteRamp fills={mini} order={miniOrder} />
-        </div>
-      ) : null}
-      <div className={cn(open ? "mt-2 block" : "hidden md:block")}>
+      {noCrime ? (
         <LegendBody layer={layer} metric={metric} />
-      </div>
+      ) : (
+        <>
+          <button
+            type="button"
+            className="flex h-8 w-full items-center justify-between text-[11px] font-medium text-fg md:hidden"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            Legend
+            <ChevronDown
+              className={cn(
+                "size-4 text-muted transition-transform duration-150",
+                open && "rotate-180",
+              )}
+              strokeWidth={2}
+              aria-hidden
+            />
+          </button>
+          {!open ? (
+            <div className="md:hidden">
+              <DiscreteRamp fills={mini} order={miniOrder} />
+            </div>
+          ) : null}
+          <div className={cn(open ? "mt-2 block" : "hidden md:block")}>
+            <LegendBody layer={layer} metric={metric} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { SYDNEY } from "@/cities";
 import { track } from "@/lib/analytics";
-import { SIGNUP_BLURB, SIGNUP_PRIVACY } from "@/lib/copy";
+import { SIGNUP_BLURB, SIGNUP_BLURB_CRIME_PENDING, SIGNUP_PRIVACY } from "@/lib/copy";
 import { useCity } from "@/lib/city-context";
 import { signupEndpoint } from "@/lib/signup";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,8 @@ export function EmailSignup({
   suburbName: string;
   className?: string;
 }) {
-  const city = useCity().config.id;
+  const { id: city, crimePending } = useCity().config;
+  const blurb = crimePending ? SIGNUP_BLURB_CRIME_PENDING : SIGNUP_BLURB;
   const endpoint = signupEndpoint();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
@@ -55,7 +56,7 @@ export function EmailSignup({
   return (
     <form onSubmit={onSubmit} className={cn("rounded-xl bg-bg px-3 py-3", className)}>
       <label htmlFor={`signup-${suburbId}`} className="text-sm font-medium text-fg">
-        {SIGNUP_BLURB.replace("{suburb}", suburbName)}
+        {blurb.replace("{suburb}", suburbName)}
       </label>
       <div className="mt-2 flex gap-2">
         <input

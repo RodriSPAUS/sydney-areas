@@ -1,6 +1,7 @@
 name: Refresh data
 
-# BOCSAR, DCJ and CSA (Victoria) all publish quarterly, on no fixed day. Checking monthly
+# BOCSAR, DCJ, CSA (Victoria) and RTA (Queensland: January, April, July, October) all
+# publish quarterly. Checking monthly
 # catches a new cut within a few weeks; a month with nothing new opens no PR.
 on:
   schedule:
@@ -41,6 +42,11 @@ jobs:
       - name: CSA recorded offences (Melbourne)
         run: npm run data:csa -- --fresh
 
+      # If the RTA fails, the script keeps the committed rent.json and sets rent_kept.
+      - name: RTA rents (Brisbane)
+        id: rta
+        run: npm run data:rent:qld
+
       - name: Sitemap and suburb index
         run: npm run data:sitemap
 
@@ -56,13 +62,18 @@ jobs:
         id: summary
         env:
           RENT_KEPT: ${{ steps.dcj.outputs.rent_kept }}
+          QLD_RENT_KEPT: ${{ steps.rta.outputs.rent_kept }}
         run: |
           {
             echo 'body<<EOF'
-            echo 'Automated monthly refresh from BOCSAR, NSW DCJ and CSA Victoria.'
+            echo 'Automated monthly refresh from BOCSAR, NSW DCJ, CSA Victoria and the Queensland RTA.'
             echo
             if [ -n "$RENT_KEPT" ]; then
               echo "**NSW rents were not updated:** the DCJ refresh failed. The rents kept are from the $RENT_KEPT. See the DCJ step log."
+              echo
+            fi
+            if [ -n "$QLD_RENT_KEPT" ]; then
+              echo "**Brisbane rents were not updated:** the RTA refresh failed. The rents kept are from the $QLD_RENT_KEPT. See the RTA step log."
               echo
             fi
             echo '```'
@@ -86,6 +97,7 @@ jobs:
             src/data/sydney/safety.json
             src/data/sydney/rent.json
             src/data/melbourne/safety.json
+            src/data/brisbane/rent.json
             src/data/suburb-index.json
             public/sitemap.xml
           commit-message: "Refresh crime and rent data"
