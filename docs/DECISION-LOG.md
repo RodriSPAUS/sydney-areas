@@ -5,6 +5,59 @@ Whoever continues (human or agent) reads this; chat is not enough.
 
 ---
 
+## 2026-12-31 — Brisbane publishes without crime, and says so
+
+**What:** Replaces "held back" below. Safety stays on the Brisbane map and shows
+a note with a link to the QPS page: the figures are not available yet, and grey
+does not mean no crime or safe. `/brisbane` opens on Housing, so `layer=safety`
+is written in its links; Sydney and Melbourne URLs are unchanged. Titles and
+sign-up text no longer promise Brisbane crime. `safety.json` is marked
+`pending`, so `data:check` notes it and the monthly Action is not stopped.
+Mixed-rent suburbs with no figure by type show the Census 2021 rent, unranked.
+
+**Why:** Rodrigo asked to publish on 31 Dec. The QPS files could not be
+downloaded; QPS says some links are temporarily unavailable for security
+updates, which may or may not be the cause. No date is promised.
+
+**Not changed:** `public/og.jpg`, shared by all cities, still reads "Crime,
+rent, and who lives there."
+
+---
+
+## 2026-12-31 — Brisbane, without crime, held back
+
+**What:** `/brisbane` with 646 suburbs on branch `brisbane`: RTA rents (297
+suburbs, 40 of them by dwelling type only, Sep 2026 quarter), Translink trains, busway stations and ferries,
+Census 2021. No crime figures: police refused the download. `data:check`
+fails on Brisbane crime so the branch cannot be published without them.
+
+**Rents:** latest quarter, all dwellings. A suburb gets only the row under its
+own name. Where Queensland uses a name twice, a reviewed list says which row
+is Brisbane's, because the RTA's "Mount Pleasant" is Mackay's and its "White
+Rock" is Cairns's. Its "Brisbane" row is Brisbane City: with Spring Hill and
+Petrie Terrace its new bonds add up to postcode 4000, type by type.
+
+**Rooms:** "All dwellings" includes rooming accommodation: statewide, general
+tenancies plus rooming add up to it (sheets 10 to 12). By suburb rooms are not
+listed, so it read low where students rent rooms (South Brisbane $549 against
+$700 for a one-bedroom flat). Where more than a third of the new bonds are in
+none of the eight house, flat and townhouse rows (statewide: under a fifth), the
+suburb gets no single median, colour or rank, only the figures by type and a
+note. "Below every type median" was tried and dropped: it marked 40 suburbs a
+few dollars under and missed Meadowbrook, which has no type median. The share
+also counts unlisted sizes, such as five-bedroom houses, so a few dear suburbs
+are marked too.
+
+**Transit:** a new mode, busway, for stations only. The feed does not mark
+them, so the script lists them. Springwood station is left out: it is on the
+motorway, not the busway. No Gold Coast tram.
+
+**Crime, when it comes:** police leave sexual offences and domestic-violence
+order breaches out by suburb and do not mark domestic assault, so Brisbane has
+no Domestic chip. The offence list in `src/cities/brisbane.ts` is provisional.
+
+---
+
 ## 2026-12-31 — A DCJ failure keeps the last rents
 
 **What:** DCJ answered 403 to the refresh Action. The script wrote an empty

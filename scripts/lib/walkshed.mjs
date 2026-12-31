@@ -3,7 +3,7 @@
  * grid. Run at build time: with Melbourne's tram stops it is too slow to do on
  * every page load.
  */
-const MODE_ORDER = { metro: 0, rail: 1, lightrail: 2, ferry: 3 };
+const MODE_ORDER = { metro: 0, rail: 1, busway: 2, lightrail: 3, ferry: 4 };
 const LAT_STEP = 0.0018;
 const WALK_M = 800;
 const M_PER_DEG = 111_320;

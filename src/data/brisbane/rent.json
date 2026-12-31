@@ -1,0 +1,5141 @@
+{
+ "source": "Residential Tenancies Authority (Queensland), bond statistics",
+ "sourceUrl": "https://www.rta.qld.gov.au/sites/default/files/2023-04/rta-bond-statistics.xlsx",
+ "licence": "CC BY 3.0 AU",
+ "attribution": "Residential Tenancies Authority (Queensland), bond statistics",
+ "period": "Sep 2026 quarter",
+ "extractedAt": "2026-12-31T01:58:04.954Z",
+ "suburbs": [
+  {
+   "id": "acacia-ridge",
+   "name": "Acacia Ridge",
+   "mixed": true,
+   "bonds": 157,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 410
+    },
+    {
+     "label": "3 bed house",
+     "value": 620
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "albany-creek",
+   "name": "Albany Creek",
+   "mixed": true,
+   "bonds": 88,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 725
+    },
+    {
+     "label": "4 bed house",
+     "value": 835
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 760
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "albion-brisbane",
+   "name": "Albion (Brisbane)",
+   "medianWeeklyRent": 700,
+   "bonds": 92,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 630
+    },
+    {
+     "label": "2 bed flat",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "alderley",
+   "name": "Alderley",
+   "medianWeeklyRent": 650,
+   "bonds": 91,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 550
+    },
+    {
+     "label": "2 bed flat",
+     "value": 630
+    },
+    {
+     "label": "3 bed house",
+     "value": 790
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 875
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "alexandra-hills",
+   "name": "Alexandra Hills",
+   "medianWeeklyRent": 670,
+   "bonds": 86,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 680
+    },
+    {
+     "label": "4 bed house",
+     "value": 845
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "algester",
+   "name": "Algester",
+   "medianWeeklyRent": 680,
+   "bonds": 71,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "annerley",
+   "name": "Annerley",
+   "mixed": true,
+   "bonds": 279,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 450
+    },
+    {
+     "label": "2 bed flat",
+     "value": 580
+    },
+    {
+     "label": "3 bed house",
+     "value": 800
+    },
+    {
+     "label": "4 bed house",
+     "value": 970
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 875
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "arana-hills",
+   "name": "Arana Hills",
+   "medianWeeklyRent": 795,
+   "bonds": 35,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ascot-brisbane",
+   "name": "Ascot (Brisbane)",
+   "medianWeeklyRent": 730,
+   "bonds": 100,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 670
+    },
+    {
+     "label": "3 bed flat",
+     "value": 940
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ashgrove",
+   "name": "Ashgrove",
+   "mixed": true,
+   "bonds": 138,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 650
+    },
+    {
+     "label": "3 bed house",
+     "value": 815
+    },
+    {
+     "label": "4 bed house",
+     "value": 1200
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "aspley",
+   "name": "Aspley",
+   "medianWeeklyRent": 660,
+   "bonds": 116,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 520
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 850
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "auchenflower",
+   "name": "Auchenflower",
+   "medianWeeklyRent": 680,
+   "bonds": 101,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 500
+    },
+    {
+     "label": "2 bed flat",
+     "value": 680
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "augustine-heights",
+   "name": "Augustine Heights",
+   "medianWeeklyRent": 680,
+   "bonds": 57,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 720
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bahrs-scrub",
+   "name": "Bahrs Scrub",
+   "medianWeeklyRent": 720,
+   "bonds": 96,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bald-hills",
+   "name": "Bald Hills",
+   "medianWeeklyRent": 655,
+   "bonds": 58,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 785
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "balmoral",
+   "name": "Balmoral",
+   "medianWeeklyRent": 780,
+   "bonds": 48,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "banksia-beach",
+   "name": "Banksia Beach",
+   "medianWeeklyRent": 750,
+   "bonds": 32,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 875
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "banyo",
+   "name": "Banyo",
+   "medianWeeklyRent": 660,
+   "bonds": 50,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 660
+    },
+    {
+     "label": "4 bed house",
+     "value": 840
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bardon",
+   "name": "Bardon",
+   "medianWeeklyRent": 750,
+   "bonds": 78,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 470
+    },
+    {
+     "label": "3 bed house",
+     "value": 850
+    },
+    {
+     "label": "4 bed house",
+     "value": 1050
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "beachmere",
+   "name": "Beachmere",
+   "medianWeeklyRent": 600,
+   "bonds": 34,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "beaudesert",
+   "name": "Beaudesert",
+   "medianWeeklyRent": 530,
+   "bonds": 63,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 450
+    },
+    {
+     "label": "3 bed house",
+     "value": 530
+    },
+    {
+     "label": "4 bed house",
+     "value": 695
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 530
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "beenleigh",
+   "name": "Beenleigh",
+   "medianWeeklyRent": 540,
+   "bonds": 122,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 450
+    },
+    {
+     "label": "2 bed flat",
+     "value": 530
+    },
+    {
+     "label": "3 bed house",
+     "value": 620
+    },
+    {
+     "label": "4 bed house",
+     "value": 690
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bellara",
+   "name": "Bellara",
+   "medianWeeklyRent": 620,
+   "bonds": 17,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bellbird-park",
+   "name": "Bellbird Park",
+   "medianWeeklyRent": 600,
+   "bonds": 143,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 430
+    },
+    {
+     "label": "3 bed house",
+     "value": 580
+    },
+    {
+     "label": "4 bed house",
+     "value": 685
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bellbowrie",
+   "name": "Bellbowrie",
+   "medianWeeklyRent": 790,
+   "bonds": 15,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 790
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bellmere",
+   "name": "Bellmere",
+   "medianWeeklyRent": 620,
+   "bonds": 55,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 570
+    },
+    {
+     "label": "4 bed house",
+     "value": 675
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "berrinba",
+   "name": "Berrinba",
+   "medianWeeklyRent": 650,
+   "bonds": 15,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bethania",
+   "name": "Bethania",
+   "medianWeeklyRent": 570,
+   "bonds": 57,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 300
+    },
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "birkdale",
+   "name": "Birkdale",
+   "medianWeeklyRent": 850,
+   "bonds": 82,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 880
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bongaree",
+   "name": "Bongaree",
+   "medianWeeklyRent": 600,
+   "bonds": 38,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 480
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "boondall",
+   "name": "Boondall",
+   "mixed": true,
+   "bonds": 91,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 690
+    },
+    {
+     "label": "4 bed house",
+     "value": 800
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 720
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "booval",
+   "name": "Booval",
+   "medianWeeklyRent": 460,
+   "bonds": 45,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 570
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "boronia-heights",
+   "name": "Boronia Heights",
+   "medianWeeklyRent": 600,
+   "bonds": 62,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 690
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bowen-hills",
+   "name": "Bowen Hills",
+   "medianWeeklyRent": 735,
+   "bonds": 272,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 700
+    },
+    {
+     "label": "2 bed flat",
+     "value": 780
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1000
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bracken-ridge",
+   "name": "Bracken Ridge",
+   "medianWeeklyRent": 700,
+   "bonds": 110,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 690
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 730
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "brassall",
+   "name": "Brassall",
+   "medianWeeklyRent": 540,
+   "bonds": 134,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 400
+    },
+    {
+     "label": "3 bed flat",
+     "value": 520
+    },
+    {
+     "label": "3 bed house",
+     "value": 550
+    },
+    {
+     "label": "4 bed house",
+     "value": 620
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bray-park",
+   "name": "Bray Park",
+   "medianWeeklyRent": 700,
+   "bonds": 57,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 645
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "brendale",
+   "name": "Brendale",
+   "medianWeeklyRent": 650,
+   "bonds": 34,
+   "byType": [
+    {
+     "label": "3 bed townhouse",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bridgeman-downs",
+   "name": "Bridgeman Downs",
+   "medianWeeklyRent": 900,
+   "bonds": 72,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 950
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "medianWeeklyRent": 650,
+   "bonds": 55,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 825
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "brisbane-city",
+   "name": "Brisbane City",
+   "mixed": true,
+   "bonds": 1879,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 649
+    },
+    {
+     "label": "2 bed flat",
+     "value": 900
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1300
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "brookwater",
+   "name": "Brookwater",
+   "medianWeeklyRent": 900,
+   "bonds": 25,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "browns-plains",
+   "name": "Browns Plains",
+   "medianWeeklyRent": 650,
+   "bonds": 78,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 610
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bulimba",
+   "name": "Bulimba",
+   "medianWeeklyRent": 850,
+   "bonds": 107,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 800
+    },
+    {
+     "label": "4 bed house",
+     "value": 1700
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "bundamba",
+   "name": "Bundamba",
+   "medianWeeklyRent": 575,
+   "bonds": 93,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 575
+    },
+    {
+     "label": "4 bed house",
+     "value": 615
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 575
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "burpengary",
+   "name": "Burpengary",
+   "medianWeeklyRent": 625,
+   "bonds": 165,
+   "byType": [
+    {
+     "label": "3 bed flat",
+     "value": 550
+    },
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 480
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "burpengary-east",
+   "name": "Burpengary East",
+   "medianWeeklyRent": 690,
+   "bonds": 128,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 685
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 590
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "caboolture",
+   "name": "Caboolture",
+   "medianWeeklyRent": 560,
+   "bonds": 369,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 330
+    },
+    {
+     "label": "2 bed flat",
+     "value": 470
+    },
+    {
+     "label": "3 bed flat",
+     "value": 545
+    },
+    {
+     "label": "2 bed house",
+     "value": 480
+    },
+    {
+     "label": "3 bed house",
+     "value": 580
+    },
+    {
+     "label": "4 bed house",
+     "value": 680
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 460
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "caboolture-south",
+   "name": "Caboolture South",
+   "medianWeeklyRent": 600,
+   "bonds": 79,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 550
+    },
+    {
+     "label": "4 bed house",
+     "value": 680
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "calamvale",
+   "name": "Calamvale",
+   "medianWeeklyRent": 720,
+   "bonds": 171,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 860
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 680
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "camira",
+   "name": "Camira",
+   "mixed": true,
+   "bonds": 25,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "camp-hill",
+   "name": "Camp Hill",
+   "medianWeeklyRent": 825,
+   "bonds": 103,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 800
+    },
+    {
+     "label": "4 bed house",
+     "value": 1350
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 810
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "cannon-hill",
+   "name": "Cannon Hill",
+   "medianWeeklyRent": 750,
+   "bonds": 66,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 695
+    },
+    {
+     "label": "3 bed house",
+     "value": 770
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "capalaba",
+   "name": "Capalaba",
+   "medianWeeklyRent": 690,
+   "bonds": 115,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 450
+    },
+    {
+     "label": "2 bed flat",
+     "value": 550
+    },
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "carina",
+   "name": "Carina",
+   "medianWeeklyRent": 795,
+   "bonds": 122,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 720
+    },
+    {
+     "label": "3 bed house",
+     "value": 795
+    },
+    {
+     "label": "4 bed house",
+     "value": 1050
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 820
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "carina-heights",
+   "name": "Carina Heights",
+   "medianWeeklyRent": 780,
+   "bonds": 82,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 950
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 720
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "carindale",
+   "name": "Carindale",
+   "mixed": true,
+   "bonds": 66,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 755
+    },
+    {
+     "label": "4 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "carseldine",
+   "name": "Carseldine",
+   "medianWeeklyRent": 735,
+   "bonds": 56,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 850
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 690
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "chambers-flat",
+   "name": "Chambers Flat",
+   "medianWeeklyRent": 500,
+   "bonds": 32,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 353
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "chapel-hill",
+   "name": "Chapel Hill",
+   "mixed": true,
+   "bonds": 38,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 1050
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "chelmer",
+   "name": "Chelmer",
+   "medianWeeklyRent": 880,
+   "bonds": 18,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "chermside",
+   "name": "Chermside",
+   "medianWeeklyRent": 650,
+   "bonds": 251,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 550
+    },
+    {
+     "label": "2 bed flat",
+     "value": 650
+    },
+    {
+     "label": "3 bed flat",
+     "value": 770
+    },
+    {
+     "label": "3 bed house",
+     "value": 670
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "chermside-west",
+   "name": "Chermside West",
+   "medianWeeklyRent": 760,
+   "bonds": 55,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 735
+    },
+    {
+     "label": "4 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "churchill",
+   "name": "Churchill",
+   "medianWeeklyRent": 500,
+   "bonds": 22,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "clayfield",
+   "name": "Clayfield",
+   "medianWeeklyRent": 610,
+   "bonds": 180,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 445
+    },
+    {
+     "label": "2 bed flat",
+     "value": 600
+    },
+    {
+     "label": "3 bed flat",
+     "value": 725
+    },
+    {
+     "label": "3 bed house",
+     "value": 950
+    },
+    {
+     "label": "4 bed house",
+     "value": 1175
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland",
+   "medianWeeklyRent": 750,
+   "bonds": 126,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 600
+    },
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 870
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "clontarf-moreton-bay",
+   "name": "Clontarf (Moreton Bay)",
+   "medianWeeklyRent": 580,
+   "bonds": 69,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 490
+    },
+    {
+     "label": "3 bed house",
+     "value": 670
+    },
+    {
+     "label": "4 bed house",
+     "value": 860
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "collingwood-park",
+   "name": "Collingwood Park",
+   "medianWeeklyRent": 650,
+   "bonds": 116,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 610
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "coopers-plains",
+   "name": "Coopers Plains",
+   "mixed": true,
+   "bonds": 110,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 460
+    },
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 720
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "coorparoo",
+   "name": "Coorparoo",
+   "medianWeeklyRent": 670,
+   "bonds": 258,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 530
+    },
+    {
+     "label": "2 bed flat",
+     "value": 660
+    },
+    {
+     "label": "3 bed flat",
+     "value": 780
+    },
+    {
+     "label": "3 bed house",
+     "value": 820
+    },
+    {
+     "label": "4 bed house",
+     "value": 1150
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "corinda",
+   "name": "Corinda",
+   "medianWeeklyRent": 750,
+   "bonds": 40,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "cornubia",
+   "name": "Cornubia",
+   "medianWeeklyRent": 750,
+   "bonds": 25,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "crestmead",
+   "name": "Crestmead",
+   "medianWeeklyRent": 600,
+   "bonds": 118,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 590
+    },
+    {
+     "label": "4 bed house",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "daisy-hill",
+   "name": "Daisy Hill",
+   "medianWeeklyRent": 650,
+   "bonds": 48,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 660
+    },
+    {
+     "label": "4 bed house",
+     "value": 840
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "dakabin",
+   "name": "Dakabin",
+   "medianWeeklyRent": 600,
+   "bonds": 62,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 700
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "darra",
+   "name": "Darra",
+   "mixed": true,
+   "bonds": 99,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "deagon",
+   "name": "Deagon",
+   "mixed": true,
+   "bonds": 53,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "deception-bay",
+   "name": "Deception Bay",
+   "medianWeeklyRent": 550,
+   "bonds": 225,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 276
+    },
+    {
+     "label": "2 bed flat",
+     "value": 424
+    },
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 575
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "deebing-heights",
+   "name": "Deebing Heights",
+   "medianWeeklyRent": 650,
+   "bonds": 57,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "dinmore",
+   "name": "Dinmore",
+   "medianWeeklyRent": 550,
+   "bonds": 12,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "donnybrook",
+   "name": "Donnybrook",
+   "medianWeeklyRent": 480,
+   "bonds": 18,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "doolandella",
+   "name": "Doolandella",
+   "medianWeeklyRent": 700,
+   "bonds": 74,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 620
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "drewvale",
+   "name": "Drewvale",
+   "medianWeeklyRent": 780,
+   "bonds": 24,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "durack",
+   "name": "Durack",
+   "medianWeeklyRent": 560,
+   "bonds": 69,
+   "byType": [
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "dutton-park",
+   "name": "Dutton Park",
+   "medianWeeklyRent": 590,
+   "bonds": 53,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 570
+    },
+    {
+     "label": "2 bed flat",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "eagleby",
+   "name": "Eagleby",
+   "medianWeeklyRent": 580,
+   "bonds": 148,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 500
+    },
+    {
+     "label": "3 bed flat",
+     "value": 580
+    },
+    {
+     "label": "3 bed house",
+     "value": 590
+    },
+    {
+     "label": "4 bed house",
+     "value": 695
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "east-brisbane",
+   "name": "East Brisbane",
+   "medianWeeklyRent": 625,
+   "bonds": 223,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 475
+    },
+    {
+     "label": "2 bed flat",
+     "value": 700
+    },
+    {
+     "label": "3 bed flat",
+     "value": 780
+    },
+    {
+     "label": "3 bed house",
+     "value": 870
+    },
+    {
+     "label": "4 bed house",
+     "value": 950
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "east-ipswich",
+   "name": "East Ipswich",
+   "medianWeeklyRent": 570,
+   "bonds": 20,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "eastern-heights",
+   "name": "Eastern Heights",
+   "medianWeeklyRent": 580,
+   "bonds": 41,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "edens-landing",
+   "name": "Edens Landing",
+   "medianWeeklyRent": 650,
+   "bonds": 30,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 725
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "eight-mile-plains",
+   "name": "Eight Mile Plains",
+   "medianWeeklyRent": 700,
+   "bonds": 129,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 349
+    },
+    {
+     "label": "2 bed flat",
+     "value": 509
+    },
+    {
+     "label": "4 bed house",
+     "value": 875
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 710
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "elimbah",
+   "name": "Elimbah",
+   "medianWeeklyRent": 950,
+   "bonds": 10,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ellen-grove",
+   "name": "Ellen Grove",
+   "medianWeeklyRent": 560,
+   "bonds": 27,
+   "byType": [
+    {
+     "label": "3 bed townhouse",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "enoggera",
+   "name": "Enoggera",
+   "medianWeeklyRent": 680,
+   "bonds": 45,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "everton-hills",
+   "name": "Everton Hills",
+   "medianWeeklyRent": 735,
+   "bonds": 68,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 695
+    },
+    {
+     "label": "4 bed house",
+     "value": 870
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 730
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "everton-park",
+   "name": "Everton Park",
+   "medianWeeklyRent": 710,
+   "bonds": 152,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 600
+    },
+    {
+     "label": "3 bed house",
+     "value": 725
+    },
+    {
+     "label": "4 bed house",
+     "value": 850
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 770
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "fairfield",
+   "name": "Fairfield",
+   "mixed": true,
+   "bonds": 60,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 530
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "fernvale",
+   "name": "Fernvale",
+   "medianWeeklyRent": 600,
+   "bonds": 16,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 660
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ferny-grove",
+   "name": "Ferny Grove",
+   "medianWeeklyRent": 780,
+   "bonds": 31,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 780
+    },
+    {
+     "label": "4 bed house",
+     "value": 925
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ferny-hills",
+   "name": "Ferny Hills",
+   "medianWeeklyRent": 720,
+   "bonds": 29,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "fig-tree-pocket",
+   "name": "Fig Tree Pocket",
+   "mixed": true,
+   "bonds": 11,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "fitzgibbon",
+   "name": "Fitzgibbon",
+   "medianWeeklyRent": 650,
+   "bonds": 53,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "flagstone",
+   "name": "Flagstone",
+   "medianWeeklyRent": 640,
+   "bonds": 130,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 590
+    },
+    {
+     "label": "4 bed house",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "flinders-view",
+   "name": "Flinders View",
+   "medianWeeklyRent": 650,
+   "bonds": 119,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 675
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 635
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "forest-lake",
+   "name": "Forest Lake",
+   "medianWeeklyRent": 700,
+   "bonds": 144,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "fortitude-valley",
+   "name": "Fortitude Valley",
+   "medianWeeklyRent": 690,
+   "bonds": 553,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 640
+    },
+    {
+     "label": "2 bed flat",
+     "value": 795
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1000
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "gailes",
+   "name": "Gailes",
+   "medianWeeklyRent": 550,
+   "bonds": 15,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "gaythorne",
+   "name": "Gaythorne",
+   "medianWeeklyRent": 680,
+   "bonds": 41,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "geebung",
+   "name": "Geebung",
+   "mixed": true,
+   "bonds": 59,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "gleneagle",
+   "name": "Gleneagle",
+   "medianWeeklyRent": 620,
+   "bonds": 42,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 630
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "goodna",
+   "name": "Goodna",
+   "medianWeeklyRent": 570,
+   "bonds": 95,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 540
+    },
+    {
+     "label": "4 bed house",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "gordon-park",
+   "name": "Gordon Park",
+   "medianWeeklyRent": 650,
+   "bonds": 43,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 625
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "graceville",
+   "name": "Graceville",
+   "medianWeeklyRent": 950,
+   "bonds": 29,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 1250
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "grange",
+   "name": "Grange",
+   "medianWeeklyRent": 650,
+   "bonds": 37,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "greenbank",
+   "name": "Greenbank",
+   "medianWeeklyRent": 700,
+   "bonds": 201,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "greenslopes",
+   "name": "Greenslopes",
+   "medianWeeklyRent": 625,
+   "bonds": 134,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 460
+    },
+    {
+     "label": "2 bed flat",
+     "value": 625
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "griffin",
+   "name": "Griffin",
+   "medianWeeklyRent": 670,
+   "bonds": 181,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 720
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 630
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "hamilton",
+   "name": "Hamilton",
+   "medianWeeklyRent": 725,
+   "bonds": 236,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 650
+    },
+    {
+     "label": "2 bed flat",
+     "value": 780
+    },
+    {
+     "label": "3 bed flat",
+     "value": 870
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "hawthorne",
+   "name": "Hawthorne",
+   "medianWeeklyRent": 785,
+   "bonds": 74,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 620
+    },
+    {
+     "label": "4 bed house",
+     "value": 1050
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "heathwood",
+   "name": "Heathwood",
+   "medianWeeklyRent": 750,
+   "bonds": 27,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 770
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "hemmant",
+   "name": "Hemmant",
+   "medianWeeklyRent": 740,
+   "bonds": 25,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "hendra",
+   "name": "Hendra",
+   "medianWeeklyRent": 700,
+   "bonds": 38,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 790
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "heritage-park",
+   "name": "Heritage Park",
+   "medianWeeklyRent": 720,
+   "bonds": 15,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "herston",
+   "name": "Herston",
+   "mixed": true,
+   "bonds": 205,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 550
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "highgate-hill",
+   "name": "Highgate Hill",
+   "medianWeeklyRent": 550,
+   "bonds": 131,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 460
+    },
+    {
+     "label": "2 bed flat",
+     "value": 640
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "hillcrest",
+   "name": "Hillcrest",
+   "medianWeeklyRent": 600,
+   "bonds": 66,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "holland-park",
+   "name": "Holland Park",
+   "medianWeeklyRent": 790,
+   "bonds": 60,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 920
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "holland-park-west",
+   "name": "Holland Park West",
+   "medianWeeklyRent": 700,
+   "bonds": 54,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 610
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "holmview",
+   "name": "Holmview",
+   "medianWeeklyRent": 610,
+   "bonds": 98,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 680
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "inala",
+   "name": "Inala",
+   "mixed": true,
+   "bonds": 84,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 580
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "indooroopilly",
+   "name": "Indooroopilly",
+   "medianWeeklyRent": 740,
+   "bonds": 250,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 510
+    },
+    {
+     "label": "2 bed flat",
+     "value": 740
+    },
+    {
+     "label": "3 bed flat",
+     "value": 880
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 1150
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ipswich",
+   "name": "Ipswich",
+   "mixed": true,
+   "bonds": 51,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "jamboree-heights",
+   "name": "Jamboree Heights",
+   "medianWeeklyRent": 700,
+   "bonds": 27,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "jimboomba",
+   "name": "Jimboomba",
+   "medianWeeklyRent": 600,
+   "bonds": 89,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 380
+    },
+    {
+     "label": "3 bed house",
+     "value": 575
+    },
+    {
+     "label": "4 bed house",
+     "value": 690
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "jindalee",
+   "name": "Jindalee",
+   "mixed": true,
+   "bonds": 28,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "joyner",
+   "name": "Joyner",
+   "medianWeeklyRent": 505,
+   "bonds": 77,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 330
+    },
+    {
+     "label": "3 bed flat",
+     "value": 500
+    },
+    {
+     "label": "3 bed house",
+     "value": 535
+    },
+    {
+     "label": "4 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kalinga",
+   "name": "Kalinga",
+   "medianWeeklyRent": 620,
+   "bonds": 11,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kallangur",
+   "name": "Kallangur",
+   "medianWeeklyRent": 610,
+   "bonds": 228,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 350
+    },
+    {
+     "label": "2 bed flat",
+     "value": 495
+    },
+    {
+     "label": "3 bed house",
+     "value": 620
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 620
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kangaroo-point",
+   "name": "Kangaroo Point",
+   "medianWeeklyRent": 730,
+   "bonds": 386,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 600
+    },
+    {
+     "label": "2 bed flat",
+     "value": 830
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1250
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "karalee",
+   "name": "Karalee",
+   "medianWeeklyRent": 650,
+   "bonds": 22,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kedron",
+   "name": "Kedron",
+   "medianWeeklyRent": 680,
+   "bonds": 120,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 475
+    },
+    {
+     "label": "2 bed flat",
+     "value": 650
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 1100
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 825
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kelvin-grove",
+   "name": "Kelvin Grove",
+   "mixed": true,
+   "bonds": 263,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 550
+    },
+    {
+     "label": "2 bed flat",
+     "value": 730
+    },
+    {
+     "label": "3 bed flat",
+     "value": 850
+    },
+    {
+     "label": "3 bed house",
+     "value": 880
+    },
+    {
+     "label": "4 bed house",
+     "value": 1200
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kenmore",
+   "name": "Kenmore",
+   "mixed": true,
+   "bonds": 57,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 850
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "keperra",
+   "name": "Keperra",
+   "medianWeeklyRent": 690,
+   "bonds": 50,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kilcoy",
+   "name": "Kilcoy",
+   "medianWeeklyRent": 610,
+   "bonds": 13,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "medianWeeklyRent": 580,
+   "bonds": 114,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 500
+    },
+    {
+     "label": "3 bed house",
+     "value": 590
+    },
+    {
+     "label": "4 bed house",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kippa-ring",
+   "name": "Kippa-Ring",
+   "medianWeeklyRent": 630,
+   "bonds": 53,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kooralbyn",
+   "name": "Kooralbyn",
+   "medianWeeklyRent": 420,
+   "bonds": 10,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "kuraby",
+   "name": "Kuraby",
+   "mixed": true,
+   "bonds": 52,
+   "byType": [
+    {
+     "label": "3 bed townhouse",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "laidley",
+   "name": "Laidley",
+   "medianWeeklyRent": 540,
+   "bonds": 28,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 550
+    },
+    {
+     "label": "4 bed house",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "laidley-north",
+   "name": "Laidley North",
+   "medianWeeklyRent": 580,
+   "bonds": 14,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 580
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "lawnton",
+   "name": "Lawnton",
+   "medianWeeklyRent": 640,
+   "bonds": 80,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 645
+    },
+    {
+     "label": "4 bed house",
+     "value": 740
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 640
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "leichhardt",
+   "name": "Leichhardt",
+   "medianWeeklyRent": 520,
+   "bonds": 73,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 520
+    },
+    {
+     "label": "4 bed house",
+     "value": 580
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "logan-central",
+   "name": "Logan Central",
+   "medianWeeklyRent": 520,
+   "bonds": 71,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 480
+    },
+    {
+     "label": "3 bed house",
+     "value": 580
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "logan-reserve",
+   "name": "Logan Reserve",
+   "medianWeeklyRent": 600,
+   "bonds": 353,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 315
+    },
+    {
+     "label": "2 bed flat",
+     "value": 480
+    },
+    {
+     "label": "3 bed flat",
+     "value": 550
+    },
+    {
+     "label": "2 bed house",
+     "value": 480
+    },
+    {
+     "label": "3 bed house",
+     "value": 570
+    },
+    {
+     "label": "4 bed house",
+     "value": 695
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 480
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 580
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "loganholme",
+   "name": "Loganholme",
+   "medianWeeklyRent": 700,
+   "bonds": 61,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 640
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "loganlea",
+   "name": "Loganlea",
+   "medianWeeklyRent": 575,
+   "bonds": 108,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 580
+    },
+    {
+     "label": "4 bed house",
+     "value": 720
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 495
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "lota",
+   "name": "Lota",
+   "mixed": true,
+   "bonds": 18,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "lowood",
+   "name": "Lowood",
+   "medianWeeklyRent": 580,
+   "bonds": 20,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "lutwyche",
+   "name": "Lutwyche",
+   "medianWeeklyRent": 650,
+   "bonds": 83,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 540
+    },
+    {
+     "label": "2 bed flat",
+     "value": 695
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "macgregor",
+   "name": "Macgregor",
+   "mixed": true,
+   "bonds": 83,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 800
+    },
+    {
+     "label": "4 bed house",
+     "value": 860
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mackenzie-brisbane",
+   "name": "Mackenzie (Brisbane)",
+   "medianWeeklyRent": 890,
+   "bonds": 12,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "macleay-island",
+   "name": "Macleay Island",
+   "medianWeeklyRent": 495,
+   "bonds": 27,
+   "byType": [
+    {
+     "label": "2 bed house",
+     "value": 470
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mango-hill",
+   "name": "Mango Hill",
+   "medianWeeklyRent": 680,
+   "bonds": 255,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 570
+    },
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 735
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "manly",
+   "name": "Manly",
+   "medianWeeklyRent": 690,
+   "bonds": 40,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "manly-west",
+   "name": "Manly West",
+   "medianWeeklyRent": 790,
+   "bonds": 80,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 730
+    },
+    {
+     "label": "4 bed house",
+     "value": 860
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 725
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mansfield",
+   "name": "Mansfield",
+   "medianWeeklyRent": 760,
+   "bonds": 56,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 720
+    },
+    {
+     "label": "4 bed house",
+     "value": 865
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "medianWeeklyRent": 630,
+   "bonds": 75,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 550
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "marsden",
+   "name": "Marsden",
+   "medianWeeklyRent": 600,
+   "bonds": 162,
+   "byType": [
+    {
+     "label": "2 bed house",
+     "value": 480
+    },
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 690
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 580
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mcdowall",
+   "name": "McDowall",
+   "medianWeeklyRent": 800,
+   "bonds": 40,
+   "byType": [
+    {
+     "label": "3 bed townhouse",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "meadowbrook",
+   "name": "Meadowbrook",
+   "mixed": true,
+   "bonds": 36,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "middle-park",
+   "name": "Middle Park",
+   "medianWeeklyRent": 795,
+   "bonds": 13,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "milton",
+   "name": "Milton",
+   "medianWeeklyRent": 730,
+   "bonds": 106,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 645
+    },
+    {
+     "label": "2 bed flat",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mitchelton",
+   "name": "Mitchelton",
+   "medianWeeklyRent": 700,
+   "bonds": 87,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 297
+    },
+    {
+     "label": "2 bed flat",
+     "value": 690
+    },
+    {
+     "label": "3 bed house",
+     "value": 735
+    },
+    {
+     "label": "4 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "moggill",
+   "name": "Moggill",
+   "medianWeeklyRent": 750,
+   "bonds": 18,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 775
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "moorooka",
+   "name": "Moorooka",
+   "medianWeeklyRent": 625,
+   "bonds": 114,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 400
+    },
+    {
+     "label": "2 bed flat",
+     "value": 560
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "morayfield",
+   "name": "Morayfield",
+   "medianWeeklyRent": 630,
+   "bonds": 598,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 465
+    },
+    {
+     "label": "3 bed flat",
+     "value": 560
+    },
+    {
+     "label": "2 bed house",
+     "value": 490
+    },
+    {
+     "label": "3 bed house",
+     "value": 590
+    },
+    {
+     "label": "4 bed house",
+     "value": 695
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 480
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "morningside",
+   "name": "Morningside",
+   "medianWeeklyRent": 750,
+   "bonds": 164,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 460
+    },
+    {
+     "label": "2 bed flat",
+     "value": 680
+    },
+    {
+     "label": "3 bed flat",
+     "value": 850
+    },
+    {
+     "label": "3 bed house",
+     "value": 775
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 820
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mount-cotton",
+   "name": "Mount Cotton",
+   "medianWeeklyRent": 760,
+   "bonds": 22,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mount-gravatt",
+   "name": "Mount Gravatt",
+   "medianWeeklyRent": 640,
+   "bonds": 36,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 640
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mount-gravatt-east",
+   "name": "Mount Gravatt East",
+   "medianWeeklyRent": 660,
+   "bonds": 158,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 560
+    },
+    {
+     "label": "2 bed flat",
+     "value": 680
+    },
+    {
+     "label": "3 bed house",
+     "value": 690
+    },
+    {
+     "label": "4 bed house",
+     "value": 950
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "mount-warren-park",
+   "name": "Mount Warren Park",
+   "medianWeeklyRent": 670,
+   "bonds": 33,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "murarrie",
+   "name": "Murarrie",
+   "medianWeeklyRent": 750,
+   "bonds": 37,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "murrumba-downs",
+   "name": "Murrumba Downs",
+   "medianWeeklyRent": 670,
+   "bonds": 77,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 620
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "narangba",
+   "name": "Narangba",
+   "medianWeeklyRent": 690,
+   "bonds": 179,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 630
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "new-farm",
+   "name": "New Farm",
+   "medianWeeklyRent": 700,
+   "bonds": 302,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 580
+    },
+    {
+     "label": "2 bed flat",
+     "value": 750
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1100
+    },
+    {
+     "label": "3 bed house",
+     "value": 1150
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "newmarket",
+   "name": "Newmarket",
+   "medianWeeklyRent": 670,
+   "bonds": 77,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 660
+    },
+    {
+     "label": "3 bed house",
+     "value": 770
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "newport",
+   "name": "Newport",
+   "medianWeeklyRent": 820,
+   "bonds": 62,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "newstead",
+   "name": "Newstead",
+   "medianWeeklyRent": 830,
+   "bonds": 386,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 700
+    },
+    {
+     "label": "2 bed flat",
+     "value": 875
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1250
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "newtown-ipswich",
+   "name": "Newtown (Ipswich)",
+   "medianWeeklyRent": 550,
+   "bonds": 11,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ningi",
+   "name": "Ningi",
+   "medianWeeklyRent": 650,
+   "bonds": 23,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "norman-park",
+   "name": "Norman Park",
+   "medianWeeklyRent": 760,
+   "bonds": 84,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 675
+    },
+    {
+     "label": "3 bed house",
+     "value": 790
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "north-booval",
+   "name": "North Booval",
+   "medianWeeklyRent": 550,
+   "bonds": 28,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 520
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "north-ipswich",
+   "name": "North Ipswich",
+   "medianWeeklyRent": 570,
+   "bonds": 66,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 630
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 570
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "north-lakes",
+   "name": "North Lakes",
+   "medianWeeklyRent": 700,
+   "bonds": 200,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 675
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "northgate",
+   "name": "Northgate",
+   "medianWeeklyRent": 625,
+   "bonds": 57,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 550
+    },
+    {
+     "label": "3 bed house",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "nudgee",
+   "name": "Nudgee",
+   "medianWeeklyRent": 800,
+   "bonds": 44,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 725
+    },
+    {
+     "label": "4 bed house",
+     "value": 900
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "nundah",
+   "name": "Nundah",
+   "medianWeeklyRent": 650,
+   "bonds": 260,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 500
+    },
+    {
+     "label": "2 bed flat",
+     "value": 650
+    },
+    {
+     "label": "3 bed flat",
+     "value": 770
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 795
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "one-mile",
+   "name": "One Mile",
+   "medianWeeklyRent": 510,
+   "bonds": 13,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ormiston",
+   "name": "Ormiston",
+   "medianWeeklyRent": 820,
+   "bonds": 45,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 855
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 720
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "oxley",
+   "name": "Oxley",
+   "medianWeeklyRent": 660,
+   "bonds": 92,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 450
+    },
+    {
+     "label": "3 bed house",
+     "value": 685
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 660
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington",
+   "medianWeeklyRent": 750,
+   "bonds": 114,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 470
+    },
+    {
+     "label": "2 bed flat",
+     "value": 600
+    },
+    {
+     "label": "3 bed house",
+     "value": 900
+    },
+    {
+     "label": "4 bed house",
+     "value": 1300
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "pallara",
+   "name": "Pallara",
+   "medianWeeklyRent": 760,
+   "bonds": 73,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 760
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "park-ridge",
+   "name": "Park Ridge",
+   "medianWeeklyRent": 650,
+   "bonds": 345,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 480
+    },
+    {
+     "label": "3 bed flat",
+     "value": 580
+    },
+    {
+     "label": "2 bed house",
+     "value": 480
+    },
+    {
+     "label": "3 bed house",
+     "value": 590
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 470
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 595
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "parkinson",
+   "name": "Parkinson",
+   "mixed": true,
+   "bonds": 69,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 810
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "petrie",
+   "name": "Petrie",
+   "medianWeeklyRent": 610,
+   "bonds": 47,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 620
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "petrie-terrace",
+   "name": "Petrie Terrace",
+   "medianWeeklyRent": 690,
+   "bonds": 32,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 850
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "plainland",
+   "name": "Plainland",
+   "medianWeeklyRent": 680,
+   "bonds": 42,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 690
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "raceview",
+   "name": "Raceview",
+   "medianWeeklyRent": 595,
+   "bonds": 115,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 580
+    },
+    {
+     "label": "4 bed house",
+     "value": 630
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "red-hill-brisbane",
+   "name": "Red Hill (Brisbane)",
+   "medianWeeklyRent": 650,
+   "bonds": 70,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 395
+    },
+    {
+     "label": "2 bed flat",
+     "value": 650
+    },
+    {
+     "label": "3 bed house",
+     "value": 830
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "redbank",
+   "name": "Redbank",
+   "medianWeeklyRent": 600,
+   "bonds": 41,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 630
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "redbank-plains",
+   "name": "Redbank Plains",
+   "medianWeeklyRent": 590,
+   "bonds": 455,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 320
+    },
+    {
+     "label": "2 bed flat",
+     "value": 420
+    },
+    {
+     "label": "3 bed flat",
+     "value": 550
+    },
+    {
+     "label": "3 bed house",
+     "value": 580
+    },
+    {
+     "label": "4 bed house",
+     "value": 650
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 580
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "redcliffe",
+   "name": "Redcliffe",
+   "medianWeeklyRent": 640,
+   "bonds": 119,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 350
+    },
+    {
+     "label": "2 bed flat",
+     "value": 550
+    },
+    {
+     "label": "3 bed flat",
+     "value": 780
+    },
+    {
+     "label": "3 bed house",
+     "value": 640
+    },
+    {
+     "label": "4 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "redland-bay",
+   "name": "Redland Bay",
+   "medianWeeklyRent": 800,
+   "bonds": 149,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 680
+    },
+    {
+     "label": "4 bed house",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "regency-downs",
+   "name": "Regency Downs",
+   "medianWeeklyRent": 650,
+   "bonds": 13,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "regents-park",
+   "name": "Regents Park",
+   "medianWeeklyRent": 700,
+   "bonds": 79,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "richlands",
+   "name": "Richlands",
+   "medianWeeklyRent": 650,
+   "bonds": 110,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 625
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 640
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "ripley",
+   "name": "Ripley",
+   "medianWeeklyRent": 650,
+   "bonds": 208,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 580
+    },
+    {
+     "label": "4 bed house",
+     "value": 660
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "riverhills",
+   "name": "Riverhills",
+   "medianWeeklyRent": 685,
+   "bonds": 30,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "riverview",
+   "name": "Riverview",
+   "medianWeeklyRent": 520,
+   "bonds": 23,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 500
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "robertson",
+   "name": "Robertson",
+   "mixed": true,
+   "bonds": 69,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "rochedale",
+   "name": "Rochedale",
+   "mixed": true,
+   "bonds": 91,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 1000
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "rochedale-south",
+   "name": "Rochedale South",
+   "medianWeeklyRent": 720,
+   "bonds": 103,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 710
+    },
+    {
+     "label": "4 bed house",
+     "value": 770
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "rocklea",
+   "name": "Rocklea",
+   "mixed": true,
+   "bonds": 40,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "rosewood",
+   "name": "Rosewood",
+   "medianWeeklyRent": 520,
+   "bonds": 50,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 520
+    },
+    {
+     "label": "4 bed house",
+     "value": 630
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "rothwell",
+   "name": "Rothwell",
+   "medianWeeklyRent": 680,
+   "bonds": 58,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 660
+    },
+    {
+     "label": "4 bed house",
+     "value": 720
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "runcorn",
+   "name": "Runcorn",
+   "medianWeeklyRent": 685,
+   "bonds": 152,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 670
+    },
+    {
+     "label": "4 bed house",
+     "value": 780
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 685
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "russell-island",
+   "name": "Russell Island",
+   "medianWeeklyRent": 470,
+   "bonds": 49,
+   "byType": [
+    {
+     "label": "2 bed house",
+     "value": 450
+    },
+    {
+     "label": "3 bed house",
+     "value": 480
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "mixed": true,
+   "bonds": 84,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "sandgate",
+   "name": "Sandgate",
+   "medianWeeklyRent": 650,
+   "bonds": 34,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "sandstone-point",
+   "name": "Sandstone Point",
+   "medianWeeklyRent": 750,
+   "bonds": 12,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "medianWeeklyRent": 675,
+   "bonds": 67,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 640
+    },
+    {
+     "label": "3 bed flat",
+     "value": 795
+    },
+    {
+     "label": "3 bed house",
+     "value": 675
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "seven-hills",
+   "name": "Seven Hills",
+   "medianWeeklyRent": 900,
+   "bonds": 14,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "shailer-park",
+   "name": "Shailer Park",
+   "medianWeeklyRent": 680,
+   "bonds": 53,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 680
+    },
+    {
+     "label": "4 bed house",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "sherwood",
+   "name": "Sherwood",
+   "medianWeeklyRent": 665,
+   "bonds": 64,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 450
+    },
+    {
+     "label": "2 bed flat",
+     "value": 625
+    },
+    {
+     "label": "4 bed house",
+     "value": 1245
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "silkstone",
+   "name": "Silkstone",
+   "medianWeeklyRent": 520,
+   "bonds": 58,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 575
+    },
+    {
+     "label": "4 bed house",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "sinnamon-park",
+   "name": "Sinnamon Park",
+   "medianWeeklyRent": 795,
+   "bonds": 30,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 950
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "slacks-creek",
+   "name": "Slacks Creek",
+   "medianWeeklyRent": 580,
+   "bonds": 121,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 249
+    },
+    {
+     "label": "2 bed flat",
+     "value": 420
+    },
+    {
+     "label": "3 bed house",
+     "value": 630
+    },
+    {
+     "label": "4 bed house",
+     "value": 680
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 560
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "south-brisbane",
+   "name": "South Brisbane",
+   "mixed": true,
+   "bonds": 1493,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 700
+    },
+    {
+     "label": "2 bed flat",
+     "value": 900
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1400
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "south-maclean",
+   "name": "South Maclean",
+   "medianWeeklyRent": 650,
+   "bonds": 56,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 660
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "south-ripley",
+   "name": "South Ripley",
+   "medianWeeklyRent": 650,
+   "bonds": 85,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 620
+    },
+    {
+     "label": "4 bed house",
+     "value": 675
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "spring-hill",
+   "name": "Spring Hill",
+   "medianWeeklyRent": 600,
+   "bonds": 266,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 565
+    },
+    {
+     "label": "2 bed flat",
+     "value": 750
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "spring-mountain",
+   "name": "Spring Mountain",
+   "medianWeeklyRent": 730,
+   "bonds": 108,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 740
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "springfield-ipswich",
+   "name": "Springfield (Ipswich)",
+   "medianWeeklyRent": 660,
+   "bonds": 68,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 700
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 630
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "springfield-lakes",
+   "name": "Springfield Lakes",
+   "medianWeeklyRent": 680,
+   "bonds": 214,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 720
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 650
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "springwood",
+   "name": "Springwood",
+   "medianWeeklyRent": 680,
+   "bonds": 60,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 690
+    },
+    {
+     "label": "4 bed house",
+     "value": 870
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "st-lucia",
+   "name": "St Lucia",
+   "mixed": true,
+   "bonds": 325,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 460
+    },
+    {
+     "label": "2 bed flat",
+     "value": 650
+    },
+    {
+     "label": "3 bed flat",
+     "value": 820
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "stafford",
+   "name": "Stafford",
+   "medianWeeklyRent": 650,
+   "bonds": 102,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 460
+    },
+    {
+     "label": "2 bed flat",
+     "value": 625
+    },
+    {
+     "label": "3 bed house",
+     "value": 695
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "stafford-heights",
+   "name": "Stafford Heights",
+   "medianWeeklyRent": 725,
+   "bonds": 56,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "stones-corner",
+   "name": "Stones Corner",
+   "medianWeeklyRent": 660,
+   "bonds": 65,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 620
+    },
+    {
+     "label": "2 bed flat",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "strathpine",
+   "name": "Strathpine",
+   "medianWeeklyRent": 650,
+   "bonds": 90,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 720
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 630
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "stretton",
+   "name": "Stretton",
+   "mixed": true,
+   "bonds": 22,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "sunnybank",
+   "name": "Sunnybank",
+   "mixed": true,
+   "bonds": 170,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 415
+    },
+    {
+     "label": "3 bed house",
+     "value": 650
+    },
+    {
+     "label": "4 bed house",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "sunnybank-hills",
+   "name": "Sunnybank Hills",
+   "mixed": true,
+   "bonds": 155,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 660
+    },
+    {
+     "label": "4 bed house",
+     "value": 800
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "taigum",
+   "name": "Taigum",
+   "medianWeeklyRent": 720,
+   "bonds": 74,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 680
+    },
+    {
+     "label": "4 bed house",
+     "value": 790
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 720
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "tanah-merah",
+   "name": "Tanah Merah",
+   "mixed": true,
+   "bonds": 39,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "taringa",
+   "name": "Taringa",
+   "medianWeeklyRent": 650,
+   "bonds": 166,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 500
+    },
+    {
+     "label": "2 bed flat",
+     "value": 665
+    },
+    {
+     "label": "3 bed flat",
+     "value": 850
+    },
+    {
+     "label": "3 bed house",
+     "value": 850
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "tarragindi",
+   "name": "Tarragindi",
+   "medianWeeklyRent": 770,
+   "bonds": 60,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 825
+    },
+    {
+     "label": "4 bed house",
+     "value": 895
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "teneriffe",
+   "name": "Teneriffe",
+   "medianWeeklyRent": 820,
+   "bonds": 155,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 675
+    },
+    {
+     "label": "2 bed flat",
+     "value": 850
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1150
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "the-gap-brisbane",
+   "name": "The Gap (Brisbane)",
+   "medianWeeklyRent": 800,
+   "bonds": 59,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 940
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "thorneside",
+   "name": "Thorneside",
+   "medianWeeklyRent": 670,
+   "bonds": 22,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "thornlands",
+   "name": "Thornlands",
+   "medianWeeklyRent": 750,
+   "bonds": 120,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 790
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 670
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "tingalpa",
+   "name": "Tingalpa",
+   "medianWeeklyRent": 725,
+   "bonds": 63,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 725
+    },
+    {
+     "label": "4 bed house",
+     "value": 875
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "toowong",
+   "name": "Toowong",
+   "mixed": true,
+   "bonds": 870,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 600
+    },
+    {
+     "label": "2 bed flat",
+     "value": 760
+    },
+    {
+     "label": "3 bed flat",
+     "value": 995
+    },
+    {
+     "label": "3 bed house",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "underwood",
+   "name": "Underwood",
+   "medianWeeklyRent": 700,
+   "bonds": 60,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 680
+    },
+    {
+     "label": "4 bed house",
+     "value": 820
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "upper-caboolture",
+   "name": "Upper Caboolture",
+   "medianWeeklyRent": 670,
+   "bonds": 27,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 680
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "upper-kedron",
+   "name": "Upper Kedron",
+   "medianWeeklyRent": 880,
+   "bonds": 21,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 850
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "upper-mount-gravatt",
+   "name": "Upper Mount Gravatt",
+   "mixed": true,
+   "bonds": 264,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 700
+    },
+    {
+     "label": "3 bed flat",
+     "value": 780
+    },
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "victoria-point",
+   "name": "Victoria Point",
+   "medianWeeklyRent": 795,
+   "bonds": 108,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 720
+    },
+    {
+     "label": "4 bed house",
+     "value": 820
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "virginia",
+   "name": "Virginia",
+   "medianWeeklyRent": 690,
+   "bonds": 17,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wakerley",
+   "name": "Wakerley",
+   "medianWeeklyRent": 830,
+   "bonds": 33,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 900
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 765
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "walloon",
+   "name": "Walloon",
+   "medianWeeklyRent": 625,
+   "bonds": 60,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 640
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "warner",
+   "name": "Warner",
+   "medianWeeklyRent": 755,
+   "bonds": 73,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 780
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "waterford",
+   "name": "Waterford",
+   "medianWeeklyRent": 650,
+   "bonds": 58,
+   "byType": [
+    {
+     "label": "4 bed house",
+     "value": 730
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "waterford-west",
+   "name": "Waterford West",
+   "medianWeeklyRent": 510,
+   "bonds": 93,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 249
+    },
+    {
+     "label": "2 bed flat",
+     "value": 344
+    },
+    {
+     "label": "3 bed house",
+     "value": 600
+    },
+    {
+     "label": "4 bed house",
+     "value": 670
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 550
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wavell-heights",
+   "name": "Wavell Heights",
+   "medianWeeklyRent": 740,
+   "bonds": 83,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 740
+    },
+    {
+     "label": "4 bed house",
+     "value": 895
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wellington-point",
+   "name": "Wellington Point",
+   "medianWeeklyRent": 850,
+   "bonds": 64,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "west-end-brisbane",
+   "name": "West End (Brisbane)",
+   "medianWeeklyRent": 715,
+   "bonds": 494,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 650
+    },
+    {
+     "label": "2 bed flat",
+     "value": 850
+    },
+    {
+     "label": "3 bed flat",
+     "value": 1250
+    },
+    {
+     "label": "3 bed house",
+     "value": 900
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "westlake",
+   "name": "Westlake",
+   "mixed": true,
+   "bonds": 10,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wilston",
+   "name": "Wilston",
+   "medianWeeklyRent": 700,
+   "bonds": 32,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 680
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "windaroo",
+   "name": "Windaroo",
+   "medianWeeklyRent": 860,
+   "bonds": 11,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "medianWeeklyRent": 650,
+   "bonds": 120,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 570
+    },
+    {
+     "label": "2 bed flat",
+     "value": 680
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wishart",
+   "name": "Wishart",
+   "medianWeeklyRent": 800,
+   "bonds": 70,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 890
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 720
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "woodford",
+   "name": "Woodford",
+   "medianWeeklyRent": 720,
+   "bonds": 17,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "woodridge",
+   "name": "Woodridge",
+   "medianWeeklyRent": 520,
+   "bonds": 173,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 470
+    },
+    {
+     "label": "3 bed flat",
+     "value": 480
+    },
+    {
+     "label": "3 bed house",
+     "value": 580
+    },
+    {
+     "label": "4 bed house",
+     "value": 660
+    },
+    {
+     "label": "2 bed townhouse",
+     "value": 480
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "woody-point",
+   "name": "Woody Point",
+   "medianWeeklyRent": 570,
+   "bonds": 50,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 570
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "woolloongabba",
+   "name": "Woolloongabba",
+   "mixed": true,
+   "bonds": 797,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 569
+    },
+    {
+     "label": "2 bed flat",
+     "value": 800
+    },
+    {
+     "label": "3 bed flat",
+     "value": 980
+    },
+    {
+     "label": "3 bed house",
+     "value": 770
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wooloowin",
+   "name": "Wooloowin",
+   "medianWeeklyRent": 600,
+   "bonds": 51,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 450
+    },
+    {
+     "label": "2 bed flat",
+     "value": 600
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "woorim",
+   "name": "Woorim",
+   "medianWeeklyRent": 685,
+   "bonds": 21,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wulkuraka",
+   "name": "Wulkuraka",
+   "medianWeeklyRent": 620,
+   "bonds": 11,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wynnum",
+   "name": "Wynnum",
+   "medianWeeklyRent": 600,
+   "bonds": 202,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 400
+    },
+    {
+     "label": "2 bed flat",
+     "value": 388
+    },
+    {
+     "label": "3 bed house",
+     "value": 750
+    },
+    {
+     "label": "4 bed house",
+     "value": 950
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 730
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "wynnum-west",
+   "name": "Wynnum West",
+   "medianWeeklyRent": 680,
+   "bonds": 106,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 420
+    },
+    {
+     "label": "3 bed house",
+     "value": 700
+    },
+    {
+     "label": "4 bed house",
+     "value": 875
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 740
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "yamanto",
+   "name": "Yamanto",
+   "medianWeeklyRent": 610,
+   "bonds": 18,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "yarrabilba",
+   "name": "Yarrabilba",
+   "medianWeeklyRent": 650,
+   "bonds": 254,
+   "byType": [
+    {
+     "label": "3 bed house",
+     "value": 575
+    },
+    {
+     "label": "4 bed house",
+     "value": 660
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 570
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "yeerongpilly",
+   "name": "Yeerongpilly",
+   "medianWeeklyRent": 660,
+   "bonds": 15,
+   "byType": [],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "yeronga",
+   "name": "Yeronga",
+   "medianWeeklyRent": 590,
+   "bonds": 108,
+   "byType": [
+    {
+     "label": "1 bed flat",
+     "value": 450
+    },
+    {
+     "label": "2 bed flat",
+     "value": 600
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 800
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  },
+  {
+   "id": "zillmere",
+   "name": "Zillmere",
+   "medianWeeklyRent": 590,
+   "bonds": 155,
+   "byType": [
+    {
+     "label": "2 bed flat",
+     "value": 600
+    },
+    {
+     "label": "3 bed house",
+     "value": 660
+    },
+    {
+     "label": "3 bed townhouse",
+     "value": 700
+    }
+   ],
+   "period": "Sep 2026 quarter"
+  }
+ ]
+}

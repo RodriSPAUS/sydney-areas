@@ -144,6 +144,7 @@ export function buildBands(suburbs: readonly Suburb[]): Bands {
 export const TRANSIT_MODE_COLOR: Record<TransitMode, string> = {
   rail: "#1C1917",
   metro: "#DB2777",
+  busway: "#15803D",
   lightrail: "#C2410C",
   ferry: "#0369A1",
 };

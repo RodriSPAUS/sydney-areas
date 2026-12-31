@@ -125,6 +125,8 @@ function transitPaint(): ExpressionSpecification {
     TRANSIT_MODE_COLOR.rail,
     "metro",
     TRANSIT_MODE_COLOR.metro,
+    "busway",
+    TRANSIT_MODE_COLOR.busway,
     "lightrail",
     TRANSIT_MODE_COLOR.lightrail,
     "ferry",

@@ -1,0 +1,3888 @@
+{
+ "source": "Queensland Police Service recorded offences by suburb: not added yet",
+ "sourceUrl": "https://www.police.qld.gov.au/maps-and-statistics",
+ "licence": null,
+ "attribution": "Queensland Police Service (QPS)",
+ "populationSource": "Australian Bureau of Statistics, Census of Population and Housing 2021, usual resident population by SAL",
+ "extractedAt": "2026-12-31T00:48:46.545Z",
+ "latestMonthInFile": null,
+ "pending": "QPS open data files cannot be downloaded yet. Remove this when the counts are loaded.",
+ "suburbs": [
+  {
+   "id": "acacia-ridge",
+   "name": "Acacia Ridge",
+   "population": 7486,
+   "populationYear": "2021"
+  },
+  {
+   "id": "albany-creek",
+   "name": "Albany Creek",
+   "population": 16385,
+   "populationYear": "2021"
+  },
+  {
+   "id": "albion-brisbane",
+   "name": "Albion (Brisbane)",
+   "population": 3446,
+   "populationYear": "2021"
+  },
+  {
+   "id": "alderley",
+   "name": "Alderley",
+   "population": 6748,
+   "populationYear": "2021"
+  },
+  {
+   "id": "alexandra-hills",
+   "name": "Alexandra Hills",
+   "population": 16472,
+   "populationYear": "2021"
+  },
+  {
+   "id": "algester",
+   "name": "Algester",
+   "population": 9020,
+   "populationYear": "2021"
+  },
+  {
+   "id": "allandale",
+   "name": "Allandale",
+   "population": 69,
+   "populationYear": "2021"
+  },
+  {
+   "id": "allenview",
+   "name": "Allenview",
+   "population": 209,
+   "populationYear": "2021"
+  },
+  {
+   "id": "amberley",
+   "name": "Amberley",
+   "population": 619,
+   "populationYear": "2021"
+  },
+  {
+   "id": "amity",
+   "name": "Amity",
+   "population": 453,
+   "populationYear": "2021"
+  },
+  {
+   "id": "annerley",
+   "name": "Annerley",
+   "population": 11891,
+   "populationYear": "2021"
+  },
+  {
+   "id": "anstead",
+   "name": "Anstead",
+   "population": 1522,
+   "populationYear": "2021"
+  },
+  {
+   "id": "anthony",
+   "name": "Anthony",
+   "population": 133,
+   "populationYear": "2021"
+  },
+  {
+   "id": "arana-hills",
+   "name": "Arana Hills",
+   "population": 6971,
+   "populationYear": "2021"
+  },
+  {
+   "id": "aratula",
+   "name": "Aratula",
+   "population": 609,
+   "populationYear": "2021"
+  },
+  {
+   "id": "archerfield",
+   "name": "Archerfield",
+   "population": 533,
+   "populationYear": "2021"
+  },
+  {
+   "id": "armstrong-creek",
+   "name": "Armstrong Creek",
+   "population": 328,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ascot-brisbane",
+   "name": "Ascot (Brisbane)",
+   "population": 6531,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ashgrove",
+   "name": "Ashgrove",
+   "population": 13450,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ashwell",
+   "name": "Ashwell",
+   "population": 97,
+   "populationYear": "2021"
+  },
+  {
+   "id": "aspley",
+   "name": "Aspley",
+   "population": 12871,
+   "populationYear": "2021"
+  },
+  {
+   "id": "atkinsons-dam",
+   "name": "Atkinsons Dam",
+   "population": 191,
+   "populationYear": "2021"
+  },
+  {
+   "id": "auchenflower",
+   "name": "Auchenflower",
+   "population": 6053,
+   "populationYear": "2021"
+  },
+  {
+   "id": "augustine-heights",
+   "name": "Augustine Heights",
+   "population": 6088,
+   "populationYear": "2021"
+  },
+  {
+   "id": "avoca-vale",
+   "name": "Avoca Vale",
+   "population": 20,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bahrs-scrub",
+   "name": "Bahrs Scrub",
+   "population": 4508,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bald-hills",
+   "name": "Bald Hills",
+   "population": 7000,
+   "populationYear": "2021"
+  },
+  {
+   "id": "balmoral",
+   "name": "Balmoral",
+   "population": 4173,
+   "populationYear": "2021"
+  },
+  {
+   "id": "banks-creek",
+   "name": "Banks Creek",
+   "population": 11,
+   "populationYear": "2021"
+  },
+  {
+   "id": "banksia-beach",
+   "name": "Banksia Beach",
+   "population": 7180,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bannockburn",
+   "name": "Bannockburn",
+   "population": 960,
+   "populationYear": "2021"
+  },
+  {
+   "id": "banyo",
+   "name": "Banyo",
+   "population": 6105,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bardon",
+   "name": "Bardon",
+   "population": 10153,
+   "populationYear": "2021"
+  },
+  {
+   "id": "barellan-point",
+   "name": "Barellan Point",
+   "population": 1173,
+   "populationYear": "2021"
+  },
+  {
+   "id": "barney-view",
+   "name": "Barney View",
+   "population": 38,
+   "populationYear": "2021"
+  },
+  {
+   "id": "basin-pocket",
+   "name": "Basin Pocket",
+   "population": 931,
+   "populationYear": "2021"
+  },
+  {
+   "id": "beachmere",
+   "name": "Beachmere",
+   "population": 4782,
+   "populationYear": "2021"
+  },
+  {
+   "id": "beaudesert",
+   "name": "Beaudesert",
+   "population": 6752,
+   "populationYear": "2021"
+  },
+  {
+   "id": "beenleigh",
+   "name": "Beenleigh",
+   "population": 8425,
+   "populationYear": "2021"
+  },
+  {
+   "id": "belivah",
+   "name": "Belivah",
+   "population": 515,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bellara",
+   "name": "Bellara",
+   "population": 3278,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bellbird-park",
+   "name": "Bellbird Park",
+   "population": 9191,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bellbowrie",
+   "name": "Bellbowrie",
+   "population": 5495,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bellmere",
+   "name": "Bellmere",
+   "population": 6588,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bellthorpe",
+   "name": "Bellthorpe",
+   "population": 108,
+   "populationYear": "2021"
+  },
+  {
+   "id": "belmont",
+   "name": "Belmont",
+   "population": 4498,
+   "populationYear": "2021"
+  },
+  {
+   "id": "berrinba",
+   "name": "Berrinba",
+   "population": 2615,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bethania",
+   "name": "Bethania",
+   "population": 6333,
+   "populationYear": "2021"
+  },
+  {
+   "id": "biarra",
+   "name": "Biarra",
+   "population": 270,
+   "populationYear": "2021"
+  },
+  {
+   "id": "biddaddaba",
+   "name": "Biddaddaba",
+   "population": 171,
+   "populationYear": "2021"
+  },
+  {
+   "id": "birkdale",
+   "name": "Birkdale",
+   "population": 14816,
+   "populationYear": "2021"
+  },
+  {
+   "id": "birnam-scenic-rim",
+   "name": "Birnam (Scenic Rim)",
+   "population": 109,
+   "populationYear": "2021"
+  },
+  {
+   "id": "blacksoil",
+   "name": "Blacksoil",
+   "population": 106,
+   "populationYear": "2021"
+  },
+  {
+   "id": "blackstone",
+   "name": "Blackstone",
+   "population": 1144,
+   "populationYear": "2021"
+  },
+  {
+   "id": "blantyre",
+   "name": "Blantyre",
+   "population": 54,
+   "populationYear": "2021"
+  },
+  {
+   "id": "blenheim",
+   "name": "Blenheim",
+   "population": 264,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bongaree",
+   "name": "Bongaree",
+   "population": 8162,
+   "populationYear": "2021"
+  },
+  {
+   "id": "boonah",
+   "name": "Boonah",
+   "population": 2557,
+   "populationYear": "2021"
+  },
+  {
+   "id": "boondall",
+   "name": "Boondall",
+   "population": 9603,
+   "populationYear": "2021"
+  },
+  {
+   "id": "booval",
+   "name": "Booval",
+   "population": 2723,
+   "populationYear": "2021"
+  },
+  {
+   "id": "borallon",
+   "name": "Borallon",
+   "population": 90,
+   "populationYear": "2021"
+  },
+  {
+   "id": "boronia-heights",
+   "name": "Boronia Heights",
+   "population": 8175,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bowen-hills",
+   "name": "Bowen Hills",
+   "population": 4898,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bracalba",
+   "name": "Bracalba",
+   "population": 97,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bracken-ridge",
+   "name": "Bracken Ridge",
+   "population": 17488,
+   "populationYear": "2021"
+  },
+  {
+   "id": "braemore",
+   "name": "Braemore",
+   "population": 131,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brassall",
+   "name": "Brassall",
+   "population": 12115,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bray-park",
+   "name": "Bray Park",
+   "population": 10271,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brendale",
+   "name": "Brendale",
+   "population": 3100,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bribie-island-north",
+   "name": "Bribie Island North",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bridgeman-downs",
+   "name": "Bridgeman Downs",
+   "population": 10938,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brighton",
+   "name": "Brighton",
+   "population": 9664,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brightview",
+   "name": "Brightview",
+   "population": 911,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brisbane-airport",
+   "name": "Brisbane Airport",
+   "population": 22,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brisbane-city",
+   "name": "Brisbane City",
+   "population": 12587,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bromelton",
+   "name": "Bromelton",
+   "population": 129,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brookfield",
+   "name": "Brookfield",
+   "population": 3640,
+   "populationYear": "2021"
+  },
+  {
+   "id": "brookwater",
+   "name": "Brookwater",
+   "population": 2902,
+   "populationYear": "2021"
+  },
+  {
+   "id": "browns-plains",
+   "name": "Browns Plains",
+   "population": 6632,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bryden",
+   "name": "Bryden",
+   "population": 22,
+   "populationYear": "2021"
+  },
+  {
+   "id": "buaraba",
+   "name": "Buaraba",
+   "population": 170,
+   "populationYear": "2021"
+  },
+  {
+   "id": "buccan",
+   "name": "Buccan",
+   "population": 2134,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bulimba",
+   "name": "Bulimba",
+   "population": 7623,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bulwer",
+   "name": "Bulwer",
+   "population": 59,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bunburra",
+   "name": "Bunburra",
+   "population": 93,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bundamba",
+   "name": "Bundamba",
+   "population": 6542,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bunjurgen",
+   "name": "Bunjurgen",
+   "population": 107,
+   "populationYear": "2021"
+  },
+  {
+   "id": "bunya",
+   "name": "Bunya",
+   "population": 1968,
+   "populationYear": "2021"
+  },
+  {
+   "id": "burbank",
+   "name": "Burbank",
+   "population": 1051,
+   "populationYear": "2021"
+  },
+  {
+   "id": "burnett-creek",
+   "name": "Burnett Creek",
+   "population": 16,
+   "populationYear": "2021"
+  },
+  {
+   "id": "burpengary",
+   "name": "Burpengary",
+   "population": 16488,
+   "populationYear": "2021"
+  },
+  {
+   "id": "burpengary-east",
+   "name": "Burpengary East",
+   "population": 9654,
+   "populationYear": "2021"
+  },
+  {
+   "id": "caboolture",
+   "name": "Caboolture",
+   "population": 29534,
+   "populationYear": "2021"
+  },
+  {
+   "id": "caboolture-south",
+   "name": "Caboolture South",
+   "population": 7539,
+   "populationYear": "2021"
+  },
+  {
+   "id": "caboonbah",
+   "name": "Caboonbah",
+   "population": 13,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cainbable",
+   "name": "Cainbable",
+   "population": 85,
+   "populationYear": "2021"
+  },
+  {
+   "id": "calamvale",
+   "name": "Calamvale",
+   "population": 17994,
+   "populationYear": "2021"
+  },
+  {
+   "id": "calvert",
+   "name": "Calvert",
+   "population": 374,
+   "populationYear": "2021"
+  },
+  {
+   "id": "camira",
+   "name": "Camira",
+   "population": 7415,
+   "populationYear": "2021"
+  },
+  {
+   "id": "camp-hill",
+   "name": "Camp Hill",
+   "population": 12254,
+   "populationYear": "2021"
+  },
+  {
+   "id": "camp-mountain",
+   "name": "Camp Mountain",
+   "population": 1447,
+   "populationYear": "2021"
+  },
+  {
+   "id": "campbells-pocket",
+   "name": "Campbells Pocket",
+   "population": 77,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cannon-creek-scenic-rim",
+   "name": "Cannon Creek (Scenic Rim)",
+   "population": 75,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cannon-hill",
+   "name": "Cannon Hill",
+   "population": 6701,
+   "populationYear": "2021"
+  },
+  {
+   "id": "capalaba",
+   "name": "Capalaba",
+   "population": 18002,
+   "populationYear": "2021"
+  },
+  {
+   "id": "carbrook",
+   "name": "Carbrook",
+   "population": 1330,
+   "populationYear": "2021"
+  },
+  {
+   "id": "carina",
+   "name": "Carina",
+   "population": 11678,
+   "populationYear": "2021"
+  },
+  {
+   "id": "carina-heights",
+   "name": "Carina Heights",
+   "population": 7103,
+   "populationYear": "2021"
+  },
+  {
+   "id": "carindale",
+   "name": "Carindale",
+   "population": 16535,
+   "populationYear": "2021"
+  },
+  {
+   "id": "carneys-creek",
+   "name": "Carneys Creek",
+   "population": 71,
+   "populationYear": "2021"
+  },
+  {
+   "id": "carole-park",
+   "name": "Carole Park",
+   "population": 8,
+   "populationYear": "2021"
+  },
+  {
+   "id": "carseldine",
+   "name": "Carseldine",
+   "population": 10093,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cashmere",
+   "name": "Cashmere",
+   "population": 4970,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cedar-creek-moreton-bay",
+   "name": "Cedar Creek (Moreton Bay)",
+   "population": 831,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cedar-grove",
+   "name": "Cedar Grove",
+   "population": 1992,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cedar-vale",
+   "name": "Cedar Vale",
+   "population": 2856,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cedarton",
+   "name": "Cedarton",
+   "population": 129,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chambers-flat",
+   "name": "Chambers Flat",
+   "population": 2718,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chandler",
+   "name": "Chandler",
+   "population": 1475,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chapel-hill",
+   "name": "Chapel Hill",
+   "population": 10511,
+   "populationYear": "2021"
+  },
+  {
+   "id": "charlwood",
+   "name": "Charlwood",
+   "population": 146,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chelmer",
+   "name": "Chelmer",
+   "population": 3325,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chermside",
+   "name": "Chermside",
+   "population": 11426,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chermside-west",
+   "name": "Chermside West",
+   "population": 6965,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chinghee-creek",
+   "name": "Chinghee Creek",
+   "population": 35,
+   "populationYear": "2021"
+  },
+  {
+   "id": "christmas-creek",
+   "name": "Christmas Creek",
+   "population": 88,
+   "populationYear": "2021"
+  },
+  {
+   "id": "churchable",
+   "name": "Churchable",
+   "population": 256,
+   "populationYear": "2021"
+  },
+  {
+   "id": "churchill",
+   "name": "Churchill",
+   "population": 1842,
+   "populationYear": "2021"
+  },
+  {
+   "id": "chuwar",
+   "name": "Chuwar",
+   "population": 2178,
+   "populationYear": "2021"
+  },
+  {
+   "id": "clarendon",
+   "name": "Clarendon",
+   "population": 232,
+   "populationYear": "2021"
+  },
+  {
+   "id": "clayfield",
+   "name": "Clayfield",
+   "population": 10897,
+   "populationYear": "2021"
+  },
+  {
+   "id": "clear-mountain",
+   "name": "Clear Mountain",
+   "population": 807,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cleveland",
+   "name": "Cleveland",
+   "population": 15850,
+   "populationYear": "2021"
+  },
+  {
+   "id": "clontarf-moreton-bay",
+   "name": "Clontarf (Moreton Bay)",
+   "population": 8446,
+   "populationYear": "2021"
+  },
+  {
+   "id": "closeburn",
+   "name": "Closeburn",
+   "population": 562,
+   "populationYear": "2021"
+  },
+  {
+   "id": "clumber",
+   "name": "Clumber",
+   "population": 91,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coal-creek",
+   "name": "Coal Creek",
+   "population": 50,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coalfalls",
+   "name": "Coalfalls",
+   "population": 898,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coleyville",
+   "name": "Coleyville",
+   "population": 192,
+   "populationYear": "2021"
+  },
+  {
+   "id": "colinton",
+   "name": "Colinton",
+   "population": 60,
+   "populationYear": "2021"
+  },
+  {
+   "id": "college-view",
+   "name": "College View",
+   "population": 72,
+   "populationYear": "2021"
+  },
+  {
+   "id": "collingwood-park",
+   "name": "Collingwood Park",
+   "population": 9246,
+   "populationYear": "2021"
+  },
+  {
+   "id": "commissioners-flat",
+   "name": "Commissioners Flat",
+   "population": 23,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coochiemudlo-island",
+   "name": "Coochiemudlo Island",
+   "population": 850,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coochin",
+   "name": "Coochin",
+   "population": 115,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cooeeimbardi",
+   "name": "Cooeeimbardi",
+   "population": 9,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coolana",
+   "name": "Coolana",
+   "population": 175,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coominya",
+   "name": "Coominya",
+   "population": 1029,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coopers-plains",
+   "name": "Coopers Plains",
+   "population": 5675,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coorparoo",
+   "name": "Coorparoo",
+   "population": 18132,
+   "populationYear": "2021"
+  },
+  {
+   "id": "corinda",
+   "name": "Corinda",
+   "population": 5555,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cornubia",
+   "name": "Cornubia",
+   "population": 7810,
+   "populationYear": "2021"
+  },
+  {
+   "id": "coulson",
+   "name": "Coulson",
+   "population": 168,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cowan-cowan",
+   "name": "Cowan Cowan",
+   "population": 27,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cressbrook",
+   "name": "Cressbrook",
+   "population": 121,
+   "populationYear": "2021"
+  },
+  {
+   "id": "crestmead",
+   "name": "Crestmead",
+   "population": 12271,
+   "populationYear": "2021"
+  },
+  {
+   "id": "croftby",
+   "name": "Croftby",
+   "population": 129,
+   "populationYear": "2021"
+  },
+  {
+   "id": "crossdale",
+   "name": "Crossdale",
+   "population": 68,
+   "populationYear": "2021"
+  },
+  {
+   "id": "crowley-vale",
+   "name": "Crowley Vale",
+   "population": 106,
+   "populationYear": "2021"
+  },
+  {
+   "id": "cryna",
+   "name": "Cryna",
+   "population": 134,
+   "populationYear": "2021"
+  },
+  {
+   "id": "daguilar",
+   "name": "D'Aguilar",
+   "population": 1474,
+   "populationYear": "2021"
+  },
+  {
+   "id": "daisy-hill",
+   "name": "Daisy Hill",
+   "population": 6925,
+   "populationYear": "2021"
+  },
+  {
+   "id": "dakabin",
+   "name": "Dakabin",
+   "population": 5275,
+   "populationYear": "2021"
+  },
+  {
+   "id": "darlington",
+   "name": "Darlington",
+   "population": 98,
+   "populationYear": "2021"
+  },
+  {
+   "id": "darra",
+   "name": "Darra",
+   "population": 4098,
+   "populationYear": "2021"
+  },
+  {
+   "id": "dayboro",
+   "name": "Dayboro",
+   "population": 2376,
+   "populationYear": "2021"
+  },
+  {
+   "id": "deagon",
+   "name": "Deagon",
+   "population": 3773,
+   "populationYear": "2021"
+  },
+  {
+   "id": "deception-bay",
+   "name": "Deception Bay",
+   "population": 19573,
+   "populationYear": "2021"
+  },
+  {
+   "id": "deebing-heights",
+   "name": "Deebing Heights",
+   "population": 3960,
+   "populationYear": "2021"
+  },
+  {
+   "id": "delaneys-creek",
+   "name": "Delaneys Creek",
+   "population": 1366,
+   "populationYear": "2021"
+  },
+  {
+   "id": "dinmore",
+   "name": "Dinmore",
+   "population": 1109,
+   "populationYear": "2021"
+  },
+  {
+   "id": "donnybrook",
+   "name": "Donnybrook",
+   "population": 664,
+   "populationYear": "2021"
+  },
+  {
+   "id": "doolandella",
+   "name": "Doolandella",
+   "population": 7123,
+   "populationYear": "2021"
+  },
+  {
+   "id": "draper",
+   "name": "Draper",
+   "population": 695,
+   "populationYear": "2021"
+  },
+  {
+   "id": "drewvale",
+   "name": "Drewvale",
+   "population": 4779,
+   "populationYear": "2021"
+  },
+  {
+   "id": "dugandan",
+   "name": "Dugandan",
+   "population": 602,
+   "populationYear": "2021"
+  },
+  {
+   "id": "dundas",
+   "name": "Dundas",
+   "population": 58,
+   "populationYear": "2021"
+  },
+  {
+   "id": "dunwich",
+   "name": "Dunwich",
+   "population": 737,
+   "populationYear": "2021"
+  },
+  {
+   "id": "durack",
+   "name": "Durack",
+   "population": 7788,
+   "populationYear": "2021"
+  },
+  {
+   "id": "dutton-park",
+   "name": "Dutton Park",
+   "population": 2134,
+   "populationYear": "2021"
+  },
+  {
+   "id": "eagle-farm",
+   "name": "Eagle Farm",
+   "population": 11,
+   "populationYear": "2021"
+  },
+  {
+   "id": "eagleby",
+   "name": "Eagleby",
+   "population": 13594,
+   "populationYear": "2021"
+  },
+  {
+   "id": "east-brisbane",
+   "name": "East Brisbane",
+   "population": 6186,
+   "populationYear": "2021"
+  },
+  {
+   "id": "east-ipswich",
+   "name": "East Ipswich",
+   "population": 2321,
+   "populationYear": "2021"
+  },
+  {
+   "id": "eastern-heights",
+   "name": "Eastern Heights",
+   "population": 3631,
+   "populationYear": "2021"
+  },
+  {
+   "id": "eatons-hill",
+   "name": "Eatons Hill",
+   "population": 7822,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ebbw-vale",
+   "name": "Ebbw Vale",
+   "population": 540,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ebenezer",
+   "name": "Ebenezer",
+   "population": 301,
+   "populationYear": "2021"
+  },
+  {
+   "id": "edens-landing",
+   "name": "Edens Landing",
+   "population": 5094,
+   "populationYear": "2021"
+  },
+  {
+   "id": "eight-mile-plains",
+   "name": "Eight Mile Plains",
+   "population": 15326,
+   "populationYear": "2021"
+  },
+  {
+   "id": "elimbah",
+   "name": "Elimbah",
+   "population": 4290,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ellen-grove",
+   "name": "Ellen Grove",
+   "population": 3586,
+   "populationYear": "2021"
+  },
+  {
+   "id": "england-creek",
+   "name": "England Creek",
+   "population": 39,
+   "populationYear": "2021"
+  },
+  {
+   "id": "enoggera",
+   "name": "Enoggera",
+   "population": 5849,
+   "populationYear": "2021"
+  },
+  {
+   "id": "enoggera-reservoir",
+   "name": "Enoggera Reservoir",
+   "population": 33,
+   "populationYear": "2021"
+  },
+  {
+   "id": "esk",
+   "name": "Esk",
+   "population": 1641,
+   "populationYear": "2021"
+  },
+  {
+   "id": "eskdale",
+   "name": "Eskdale",
+   "population": 34,
+   "populationYear": "2021"
+  },
+  {
+   "id": "everton-hills",
+   "name": "Everton Hills",
+   "population": 6673,
+   "populationYear": "2021"
+  },
+  {
+   "id": "everton-park",
+   "name": "Everton Park",
+   "population": 10111,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fairfield",
+   "name": "Fairfield",
+   "population": 3106,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fairney-view",
+   "name": "Fairney View",
+   "population": 221,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fassifern",
+   "name": "Fassifern",
+   "population": 18,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fassifern-valley",
+   "name": "Fassifern Valley",
+   "population": 112,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fernvale",
+   "name": "Fernvale",
+   "population": 3629,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ferny-grove",
+   "name": "Ferny Grove",
+   "population": 5871,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ferny-hills",
+   "name": "Ferny Hills",
+   "population": 8726,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fig-tree-pocket",
+   "name": "Fig Tree Pocket",
+   "population": 4345,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fitzgibbon",
+   "name": "Fitzgibbon",
+   "population": 6296,
+   "populationYear": "2021"
+  },
+  {
+   "id": "flagstone",
+   "name": "Flagstone",
+   "population": 7087,
+   "populationYear": "2021"
+  },
+  {
+   "id": "flinders-view",
+   "name": "Flinders View",
+   "population": 5816,
+   "populationYear": "2021"
+  },
+  {
+   "id": "forest-hill",
+   "name": "Forest Hill",
+   "population": 935,
+   "populationYear": "2021"
+  },
+  {
+   "id": "forest-lake",
+   "name": "Forest Lake",
+   "population": 22676,
+   "populationYear": "2021"
+  },
+  {
+   "id": "forestdale",
+   "name": "Forestdale",
+   "population": 2560,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fortitude-valley",
+   "name": "Fortitude Valley",
+   "population": 9708,
+   "populationYear": "2021"
+  },
+  {
+   "id": "frazerview",
+   "name": "Frazerview",
+   "population": 36,
+   "populationYear": "2021"
+  },
+  {
+   "id": "frenches-creek",
+   "name": "Frenches Creek",
+   "population": 91,
+   "populationYear": "2021"
+  },
+  {
+   "id": "fulham",
+   "name": "Fulham",
+   "population": 53,
+   "populationYear": "2021"
+  },
+  {
+   "id": "gailes",
+   "name": "Gailes",
+   "population": 1831,
+   "populationYear": "2021"
+  },
+  {
+   "id": "gaythorne",
+   "name": "Gaythorne",
+   "population": 3158,
+   "populationYear": "2021"
+  },
+  {
+   "id": "geebung",
+   "name": "Geebung",
+   "population": 4850,
+   "populationYear": "2021"
+  },
+  {
+   "id": "glamorgan-vale",
+   "name": "Glamorgan Vale",
+   "population": 384,
+   "populationYear": "2021"
+  },
+  {
+   "id": "glen-cairn",
+   "name": "Glen Cairn",
+   "population": 141,
+   "populationYear": "2021"
+  },
+  {
+   "id": "glen-esk",
+   "name": "Glen Esk",
+   "population": 55,
+   "populationYear": "2021"
+  },
+  {
+   "id": "gleneagle",
+   "name": "Gleneagle",
+   "population": 2106,
+   "populationYear": "2021"
+  },
+  {
+   "id": "glenfern",
+   "name": "Glenfern",
+   "population": 11,
+   "populationYear": "2021"
+  },
+  {
+   "id": "glenlogan",
+   "name": "Glenlogan",
+   "population": 1122,
+   "populationYear": "2021"
+  },
+  {
+   "id": "glenore-grove",
+   "name": "Glenore Grove",
+   "population": 953,
+   "populationYear": "2021"
+  },
+  {
+   "id": "godwin-beach",
+   "name": "Godwin Beach",
+   "population": 487,
+   "populationYear": "2021"
+  },
+  {
+   "id": "goodna",
+   "name": "Goodna",
+   "population": 10391,
+   "populationYear": "2021"
+  },
+  {
+   "id": "goolman",
+   "name": "Goolman",
+   "population": 47,
+   "populationYear": "2021"
+  },
+  {
+   "id": "gordon-park",
+   "name": "Gordon Park",
+   "population": 4390,
+   "populationYear": "2021"
+  },
+  {
+   "id": "graceville",
+   "name": "Graceville",
+   "population": 4764,
+   "populationYear": "2021"
+  },
+  {
+   "id": "grandchester",
+   "name": "Grandchester",
+   "population": 467,
+   "populationYear": "2021"
+  },
+  {
+   "id": "grange",
+   "name": "Grange",
+   "population": 4615,
+   "populationYear": "2021"
+  },
+  {
+   "id": "greenbank",
+   "name": "Greenbank",
+   "population": 9587,
+   "populationYear": "2021"
+  },
+  {
+   "id": "greenslopes",
+   "name": "Greenslopes",
+   "population": 7941,
+   "populationYear": "2021"
+  },
+  {
+   "id": "gregors-creek",
+   "name": "Gregors Creek",
+   "population": 87,
+   "populationYear": "2021"
+  },
+  {
+   "id": "griffin",
+   "name": "Griffin",
+   "population": 12295,
+   "populationYear": "2021"
+  },
+  {
+   "id": "gumdale",
+   "name": "Gumdale",
+   "population": 2298,
+   "populationYear": "2021"
+  },
+  {
+   "id": "haigslea",
+   "name": "Haigslea",
+   "population": 507,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hamilton",
+   "name": "Hamilton",
+   "population": 8922,
+   "populationYear": "2021"
+  },
+  {
+   "id": "harlin",
+   "name": "Harlin",
+   "population": 211,
+   "populationYear": "2021"
+  },
+  {
+   "id": "harrisville",
+   "name": "Harrisville",
+   "population": 667,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hatton-vale",
+   "name": "Hatton Vale",
+   "population": 1555,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hawthorne",
+   "name": "Hawthorne",
+   "population": 5090,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hazeldean",
+   "name": "Hazeldean",
+   "population": 326,
+   "populationYear": "2021"
+  },
+  {
+   "id": "heathwood",
+   "name": "Heathwood",
+   "population": 4944,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hemmant",
+   "name": "Hemmant",
+   "population": 2886,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hendra",
+   "name": "Hendra",
+   "population": 4914,
+   "populationYear": "2021"
+  },
+  {
+   "id": "heritage-park",
+   "name": "Heritage Park",
+   "population": 4930,
+   "populationYear": "2021"
+  },
+  {
+   "id": "herston",
+   "name": "Herston",
+   "population": 2311,
+   "populationYear": "2021"
+  },
+  {
+   "id": "highgate-hill",
+   "name": "Highgate Hill",
+   "population": 6229,
+   "populationYear": "2021"
+  },
+  {
+   "id": "highvale",
+   "name": "Highvale",
+   "population": 1979,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hillcrest",
+   "name": "Hillcrest",
+   "population": 6268,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hillview",
+   "name": "Hillview",
+   "population": 76,
+   "populationYear": "2021"
+  },
+  {
+   "id": "holland-park",
+   "name": "Holland Park",
+   "population": 8671,
+   "populationYear": "2021"
+  },
+  {
+   "id": "holland-park-west",
+   "name": "Holland Park West",
+   "population": 6468,
+   "populationYear": "2021"
+  },
+  {
+   "id": "holmview",
+   "name": "Holmview",
+   "population": 4455,
+   "populationYear": "2021"
+  },
+  {
+   "id": "hoya",
+   "name": "Hoya",
+   "population": 251,
+   "populationYear": "2021"
+  },
+  {
+   "id": "inala",
+   "name": "Inala",
+   "population": 15273,
+   "populationYear": "2021"
+  },
+  {
+   "id": "indooroopilly",
+   "name": "Indooroopilly",
+   "population": 13622,
+   "populationYear": "2021"
+  },
+  {
+   "id": "innisplain",
+   "name": "Innisplain",
+   "population": 79,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ipswich",
+   "name": "Ipswich",
+   "population": 2468,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ironbark",
+   "name": "Ironbark",
+   "population": 1173,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ivory-creek",
+   "name": "Ivory Creek",
+   "population": 49,
+   "populationYear": "2021"
+  },
+  {
+   "id": "jamboree-heights",
+   "name": "Jamboree Heights",
+   "population": 3141,
+   "populationYear": "2021"
+  },
+  {
+   "id": "jeebropilly",
+   "name": "Jeebropilly",
+   "population": 3,
+   "populationYear": "2021"
+  },
+  {
+   "id": "jimboomba",
+   "name": "Jimboomba",
+   "population": 7423,
+   "populationYear": "2021"
+  },
+  {
+   "id": "jimna",
+   "name": "Jimna",
+   "population": 70,
+   "populationYear": "2021"
+  },
+  {
+   "id": "jindalee",
+   "name": "Jindalee",
+   "population": 5320,
+   "populationYear": "2021"
+  },
+  {
+   "id": "jollys-lookout",
+   "name": "Jollys Lookout",
+   "population": 73,
+   "populationYear": "2021"
+  },
+  {
+   "id": "josephville",
+   "name": "Josephville",
+   "population": 172,
+   "populationYear": "2021"
+  },
+  {
+   "id": "joyner",
+   "name": "Joyner",
+   "population": 3600,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kagaru",
+   "name": "Kagaru",
+   "population": 19,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kairabah",
+   "name": "Kairabah",
+   "population": 4,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kalbar",
+   "name": "Kalbar",
+   "population": 1246,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kalinga",
+   "name": "Kalinga",
+   "population": 2144,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kallangur",
+   "name": "Kallangur",
+   "population": 21761,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kangaroo-point",
+   "name": "Kangaroo Point",
+   "population": 9689,
+   "populationYear": "2021"
+  },
+  {
+   "id": "karalee",
+   "name": "Karalee",
+   "population": 5521,
+   "populationYear": "2021"
+  },
+  {
+   "id": "karana-downs",
+   "name": "Karana Downs",
+   "population": 3800,
+   "populationYear": "2021"
+  },
+  {
+   "id": "karawatha",
+   "name": "Karawatha",
+   "population": 337,
+   "populationYear": "2021"
+  },
+  {
+   "id": "karrabin",
+   "name": "Karrabin",
+   "population": 416,
+   "populationYear": "2021"
+  },
+  {
+   "id": "karragarra-island",
+   "name": "Karragarra Island",
+   "population": 240,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kedron",
+   "name": "Kedron",
+   "population": 9907,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kelvin-grove",
+   "name": "Kelvin Grove",
+   "population": 7909,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kenmore",
+   "name": "Kenmore",
+   "population": 9675,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kenmore-hills",
+   "name": "Kenmore Hills",
+   "population": 2448,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kensington-grove",
+   "name": "Kensington Grove",
+   "population": 2050,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kents-lagoon",
+   "name": "Kents Lagoon",
+   "population": 60,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kents-pocket",
+   "name": "Kents Pocket",
+   "population": 21,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kentville",
+   "name": "Kentville",
+   "population": 108,
+   "populationYear": "2021"
+  },
+  {
+   "id": "keperra",
+   "name": "Keperra",
+   "population": 7014,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kerry",
+   "name": "Kerry",
+   "population": 306,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kholo",
+   "name": "Kholo",
+   "population": 374,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kilcoy",
+   "name": "Kilcoy",
+   "population": 1996,
+   "populationYear": "2021"
+  },
+  {
+   "id": "king-scrub",
+   "name": "King Scrub",
+   "population": 363,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kingaham",
+   "name": "Kingaham",
+   "population": 21,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kingston",
+   "name": "Kingston",
+   "population": 10506,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kippa-ring",
+   "name": "Kippa-Ring",
+   "population": 9745,
+   "populationYear": "2021"
+  },
+  {
+   "id": "knapp-creek",
+   "name": "Knapp Creek",
+   "population": 59,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kobble-creek",
+   "name": "Kobble Creek",
+   "population": 654,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kooralbyn",
+   "name": "Kooralbyn",
+   "population": 1697,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kooringal",
+   "name": "Kooringal",
+   "population": 43,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kulgun",
+   "name": "Kulgun",
+   "population": 104,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kuraby",
+   "name": "Kuraby",
+   "population": 8737,
+   "populationYear": "2021"
+  },
+  {
+   "id": "kurwongbah",
+   "name": "Kurwongbah",
+   "population": 1552,
+   "populationYear": "2021"
+  },
+  {
+   "id": "laceys-creek",
+   "name": "Laceys Creek",
+   "population": 280,
+   "populationYear": "2021"
+  },
+  {
+   "id": "laidley",
+   "name": "Laidley",
+   "population": 3809,
+   "populationYear": "2021"
+  },
+  {
+   "id": "laidley-creek-west",
+   "name": "Laidley Creek West",
+   "population": 143,
+   "populationYear": "2021"
+  },
+  {
+   "id": "laidley-heights",
+   "name": "Laidley Heights",
+   "population": 1429,
+   "populationYear": "2021"
+  },
+  {
+   "id": "laidley-north",
+   "name": "Laidley North",
+   "population": 593,
+   "populationYear": "2021"
+  },
+  {
+   "id": "laidley-south",
+   "name": "Laidley South",
+   "population": 293,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lake-clarendon",
+   "name": "Lake Clarendon",
+   "population": 294,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lake-manchester",
+   "name": "Lake Manchester",
+   "population": 17,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lake-wivenhoe",
+   "name": "Lake Wivenhoe",
+   "population": 5,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lamb-island",
+   "name": "Lamb Island",
+   "population": 504,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lamington",
+   "name": "Lamington",
+   "population": 89,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lanefield",
+   "name": "Lanefield",
+   "population": 97,
+   "populationYear": "2021"
+  },
+  {
+   "id": "larapinta",
+   "name": "Larapinta",
+   "population": 6,
+   "populationYear": "2021"
+  },
+  {
+   "id": "laravale",
+   "name": "Laravale",
+   "population": 185,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lark-hill",
+   "name": "Lark Hill",
+   "population": 69,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lawnton",
+   "name": "Lawnton",
+   "population": 5905,
+   "populationYear": "2021"
+  },
+  {
+   "id": "leichhardt",
+   "name": "Leichhardt",
+   "population": 4471,
+   "populationYear": "2021"
+  },
+  {
+   "id": "limestone-ridges",
+   "name": "Limestone Ridges",
+   "population": 135,
+   "populationYear": "2021"
+  },
+  {
+   "id": "linville",
+   "name": "Linville",
+   "population": 133,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lockrose",
+   "name": "Lockrose",
+   "population": 564,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lockyer-waters",
+   "name": "Lockyer Waters",
+   "population": 538,
+   "populationYear": "2021"
+  },
+  {
+   "id": "logan-central",
+   "name": "Logan Central",
+   "population": 6210,
+   "populationYear": "2021"
+  },
+  {
+   "id": "logan-reserve",
+   "name": "Logan Reserve",
+   "population": 7016,
+   "populationYear": "2021"
+  },
+  {
+   "id": "logan-village",
+   "name": "Logan Village",
+   "population": 5316,
+   "populationYear": "2021"
+  },
+  {
+   "id": "loganholme",
+   "name": "Loganholme",
+   "population": 6764,
+   "populationYear": "2021"
+  },
+  {
+   "id": "loganlea",
+   "name": "Loganlea",
+   "population": 8716,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lota",
+   "name": "Lota",
+   "population": 3518,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lower-cressbrook",
+   "name": "Lower Cressbrook",
+   "population": 21,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lower-mount-walker",
+   "name": "Lower Mount Walker",
+   "population": 192,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lowood",
+   "name": "Lowood",
+   "population": 4082,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lutwyche",
+   "name": "Lutwyche",
+   "population": 4610,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lyons",
+   "name": "Lyons",
+   "population": 39,
+   "populationYear": "2021"
+  },
+  {
+   "id": "lytton",
+   "name": "Lytton",
+   "population": 3,
+   "populationYear": "2021"
+  },
+  {
+   "id": "macgregor",
+   "name": "Macgregor",
+   "population": 5980,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mackenzie-brisbane",
+   "name": "Mackenzie (Brisbane)",
+   "population": 2336,
+   "populationYear": "2021"
+  },
+  {
+   "id": "macleay-island",
+   "name": "Macleay Island",
+   "population": 3193,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mango-hill",
+   "name": "Mango Hill",
+   "population": 14921,
+   "populationYear": "2021"
+  },
+  {
+   "id": "manly",
+   "name": "Manly",
+   "population": 4273,
+   "populationYear": "2021"
+  },
+  {
+   "id": "manly-west",
+   "name": "Manly West",
+   "population": 12436,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mansfield",
+   "name": "Mansfield",
+   "population": 8851,
+   "populationYear": "2021"
+  },
+  {
+   "id": "marburg",
+   "name": "Marburg",
+   "population": 1013,
+   "populationYear": "2021"
+  },
+  {
+   "id": "margate",
+   "name": "Margate",
+   "population": 7575,
+   "populationYear": "2021"
+  },
+  {
+   "id": "maroon",
+   "name": "Maroon",
+   "population": 152,
+   "populationYear": "2021"
+  },
+  {
+   "id": "marsden",
+   "name": "Marsden",
+   "population": 14795,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mcdowall",
+   "name": "McDowall",
+   "population": 7612,
+   "populationYear": "2021"
+  },
+  {
+   "id": "meadowbrook",
+   "name": "Meadowbrook",
+   "population": 3069,
+   "populationYear": "2021"
+  },
+  {
+   "id": "meldale",
+   "name": "Meldale",
+   "population": 230,
+   "populationYear": "2021"
+  },
+  {
+   "id": "merryvale",
+   "name": "Merryvale",
+   "population": 32,
+   "populationYear": "2021"
+  },
+  {
+   "id": "middle-park",
+   "name": "Middle Park",
+   "population": 3845,
+   "populationYear": "2021"
+  },
+  {
+   "id": "milbong",
+   "name": "Milbong",
+   "population": 190,
+   "populationYear": "2021"
+  },
+  {
+   "id": "milford",
+   "name": "Milford",
+   "population": 190,
+   "populationYear": "2021"
+  },
+  {
+   "id": "milora",
+   "name": "Milora",
+   "population": 136,
+   "populationYear": "2021"
+  },
+  {
+   "id": "milton",
+   "name": "Milton",
+   "population": 3144,
+   "populationYear": "2021"
+  },
+  {
+   "id": "minden",
+   "name": "Minden",
+   "population": 1227,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mitchelton",
+   "name": "Mitchelton",
+   "population": 9244,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moggill",
+   "name": "Moggill",
+   "population": 5029,
+   "populationYear": "2021"
+  },
+  {
+   "id": "monarch-glen",
+   "name": "Monarch Glen",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "monsildale",
+   "name": "Monsildale",
+   "population": 18,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moodlu",
+   "name": "Moodlu",
+   "population": 285,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moogerah",
+   "name": "Moogerah",
+   "population": 242,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moombra",
+   "name": "Moombra",
+   "population": 9,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moorang",
+   "name": "Moorang",
+   "population": 47,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moore",
+   "name": "Moore",
+   "population": 286,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moores-pocket",
+   "name": "Moores Pocket",
+   "population": 772,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moorina",
+   "name": "Moorina",
+   "population": 403,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moorooka",
+   "name": "Moorooka",
+   "population": 10783,
+   "populationYear": "2021"
+  },
+  {
+   "id": "morayfield",
+   "name": "Morayfield",
+   "population": 24898,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moreton-bay",
+   "name": "Moreton Bay",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "moreton-island",
+   "name": "Moreton Island",
+   "population": 180,
+   "populationYear": "2021"
+  },
+  {
+   "id": "morningside",
+   "name": "Morningside",
+   "population": 11755,
+   "populationYear": "2021"
+  },
+  {
+   "id": "morton-vale",
+   "name": "Morton Vale",
+   "population": 114,
+   "populationYear": "2021"
+  },
+  {
+   "id": "morwincha",
+   "name": "Morwincha",
+   "population": 35,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-alford",
+   "name": "Mount Alford",
+   "population": 294,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-archer-somerset",
+   "name": "Mount Archer (Somerset)",
+   "population": 331,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-barney",
+   "name": "Mount Barney",
+   "population": 46,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-beppo",
+   "name": "Mount Beppo",
+   "population": 251,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-berryman",
+   "name": "Mount Berryman",
+   "population": 96,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-byron",
+   "name": "Mount Byron",
+   "population": 21,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-coot-tha",
+   "name": "Mount Coot-tha",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-cotton",
+   "name": "Mount Cotton",
+   "population": 7302,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-crosby",
+   "name": "Mount Crosby",
+   "population": 1860,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-delaney",
+   "name": "Mount Delaney",
+   "population": 80,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-edwards",
+   "name": "Mount Edwards",
+   "population": 60,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-forbes",
+   "name": "Mount Forbes",
+   "population": 262,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-french",
+   "name": "Mount French",
+   "population": 105,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-gipps",
+   "name": "Mount Gipps",
+   "population": 12,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-glorious",
+   "name": "Mount Glorious",
+   "population": 343,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-gravatt",
+   "name": "Mount Gravatt",
+   "population": 3733,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-gravatt-east",
+   "name": "Mount Gravatt East",
+   "population": 12428,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-hallen",
+   "name": "Mount Hallen",
+   "population": 457,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-kilcoy",
+   "name": "Mount Kilcoy",
+   "population": 277,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-lindesay",
+   "name": "Mount Lindesay",
+   "population": 14,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-marrow",
+   "name": "Mount Marrow",
+   "population": 182,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-mee",
+   "name": "Mount Mee",
+   "population": 519,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-mort",
+   "name": "Mount Mort",
+   "population": 78,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-nebo",
+   "name": "Mount Nebo",
+   "population": 430,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-ommaney",
+   "name": "Mount Ommaney",
+   "population": 2503,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-pleasant-moreton-bay",
+   "name": "Mount Pleasant (Moreton Bay)",
+   "population": 390,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-samson",
+   "name": "Mount Samson",
+   "population": 625,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-stanley",
+   "name": "Mount Stanley",
+   "population": 11,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-tarampa",
+   "name": "Mount Tarampa",
+   "population": 501,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-walker",
+   "name": "Mount Walker",
+   "population": 129,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-walker-west",
+   "name": "Mount Walker West",
+   "population": 31,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mount-warren-park",
+   "name": "Mount Warren Park",
+   "population": 5736,
+   "populationYear": "2021"
+  },
+  {
+   "id": "muirlea",
+   "name": "Muirlea",
+   "population": 174,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mulgowie",
+   "name": "Mulgowie",
+   "population": 166,
+   "populationYear": "2021"
+  },
+  {
+   "id": "munbilla",
+   "name": "Munbilla",
+   "population": 93,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mundoolun",
+   "name": "Mundoolun",
+   "population": 1836,
+   "populationYear": "2021"
+  },
+  {
+   "id": "munruben",
+   "name": "Munruben",
+   "population": 2753,
+   "populationYear": "2021"
+  },
+  {
+   "id": "murarrie",
+   "name": "Murarrie",
+   "population": 4946,
+   "populationYear": "2021"
+  },
+  {
+   "id": "murrumba",
+   "name": "Murrumba",
+   "population": 11,
+   "populationYear": "2021"
+  },
+  {
+   "id": "murrumba-downs",
+   "name": "Murrumba Downs",
+   "population": 10795,
+   "populationYear": "2021"
+  },
+  {
+   "id": "mutdapilly",
+   "name": "Mutdapilly",
+   "population": 308,
+   "populationYear": "2021"
+  },
+  {
+   "id": "narangba",
+   "name": "Narangba",
+   "population": 20910,
+   "populationYear": "2021"
+  },
+  {
+   "id": "nathan",
+   "name": "Nathan",
+   "population": 1085,
+   "populationYear": "2021"
+  },
+  {
+   "id": "neurum",
+   "name": "Neurum",
+   "population": 178,
+   "populationYear": "2021"
+  },
+  {
+   "id": "new-beith",
+   "name": "New Beith",
+   "population": 5642,
+   "populationYear": "2021"
+  },
+  {
+   "id": "new-chum",
+   "name": "New Chum",
+   "population": 3,
+   "populationYear": "2021"
+  },
+  {
+   "id": "new-farm",
+   "name": "New Farm",
+   "population": 12197,
+   "populationYear": "2021"
+  },
+  {
+   "id": "newmarket",
+   "name": "Newmarket",
+   "population": 5083,
+   "populationYear": "2021"
+  },
+  {
+   "id": "newport",
+   "name": "Newport",
+   "population": 5964,
+   "populationYear": "2021"
+  },
+  {
+   "id": "newstead",
+   "name": "Newstead",
+   "population": 7496,
+   "populationYear": "2021"
+  },
+  {
+   "id": "newtown-ipswich",
+   "name": "Newtown (Ipswich)",
+   "population": 1498,
+   "populationYear": "2021"
+  },
+  {
+   "id": "nindooinbah",
+   "name": "Nindooinbah",
+   "population": 95,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ningi",
+   "name": "Ningi",
+   "population": 5349,
+   "populationYear": "2021"
+  },
+  {
+   "id": "norman-park",
+   "name": "Norman Park",
+   "population": 6842,
+   "populationYear": "2021"
+  },
+  {
+   "id": "north-booval",
+   "name": "North Booval",
+   "population": 3041,
+   "populationYear": "2021"
+  },
+  {
+   "id": "north-ipswich",
+   "name": "North Ipswich",
+   "population": 4527,
+   "populationYear": "2021"
+  },
+  {
+   "id": "north-lakes",
+   "name": "North Lakes",
+   "population": 23030,
+   "populationYear": "2021"
+  },
+  {
+   "id": "north-maclean",
+   "name": "North Maclean",
+   "population": 1581,
+   "populationYear": "2021"
+  },
+  {
+   "id": "north-stradbroke-island",
+   "name": "North Stradbroke Island",
+   "population": 181,
+   "populationYear": "2021"
+  },
+  {
+   "id": "north-tivoli",
+   "name": "North Tivoli",
+   "population": 84,
+   "populationYear": "2021"
+  },
+  {
+   "id": "northgate",
+   "name": "Northgate",
+   "population": 4876,
+   "populationYear": "2021"
+  },
+  {
+   "id": "nudgee",
+   "name": "Nudgee",
+   "population": 4377,
+   "populationYear": "2021"
+  },
+  {
+   "id": "nudgee-beach",
+   "name": "Nudgee Beach",
+   "population": 308,
+   "populationYear": "2021"
+  },
+  {
+   "id": "nundah",
+   "name": "Nundah",
+   "population": 13098,
+   "populationYear": "2021"
+  },
+  {
+   "id": "oaky-creek",
+   "name": "Oaky Creek",
+   "population": 96,
+   "populationYear": "2021"
+  },
+  {
+   "id": "obum-obum",
+   "name": "Obum Obum",
+   "population": 129,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ocean-view",
+   "name": "Ocean View",
+   "population": 1022,
+   "populationYear": "2021"
+  },
+  {
+   "id": "one-mile",
+   "name": "One Mile",
+   "population": 2038,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ormiston",
+   "name": "Ormiston",
+   "population": 6379,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ottaba",
+   "name": "Ottaba",
+   "population": 52,
+   "populationYear": "2021"
+  },
+  {
+   "id": "oxley",
+   "name": "Oxley",
+   "population": 9100,
+   "populationYear": "2021"
+  },
+  {
+   "id": "paddington",
+   "name": "Paddington",
+   "population": 9063,
+   "populationYear": "2021"
+  },
+  {
+   "id": "palen-creek",
+   "name": "Palen Creek",
+   "population": 368,
+   "populationYear": "2021"
+  },
+  {
+   "id": "pallara",
+   "name": "Pallara",
+   "population": 3861,
+   "populationYear": "2021"
+  },
+  {
+   "id": "park-ridge",
+   "name": "Park Ridge",
+   "population": 8455,
+   "populationYear": "2021"
+  },
+  {
+   "id": "park-ridge-south",
+   "name": "Park Ridge South",
+   "population": 1680,
+   "populationYear": "2021"
+  },
+  {
+   "id": "parkinson",
+   "name": "Parkinson",
+   "population": 11148,
+   "populationYear": "2021"
+  },
+  {
+   "id": "patrick-estate",
+   "name": "Patrick Estate",
+   "population": 181,
+   "populationYear": "2021"
+  },
+  {
+   "id": "peak-crossing",
+   "name": "Peak Crossing",
+   "population": 1016,
+   "populationYear": "2021"
+  },
+  {
+   "id": "peel-island",
+   "name": "Peel Island",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "petrie",
+   "name": "Petrie",
+   "population": 8722,
+   "populationYear": "2021"
+  },
+  {
+   "id": "petrie-terrace",
+   "name": "Petrie Terrace",
+   "population": 1168,
+   "populationYear": "2021"
+  },
+  {
+   "id": "pine-mountain",
+   "name": "Pine Mountain",
+   "population": 1695,
+   "populationYear": "2021"
+  },
+  {
+   "id": "pinjarra-hills",
+   "name": "Pinjarra Hills",
+   "population": 771,
+   "populationYear": "2021"
+  },
+  {
+   "id": "pinkenba",
+   "name": "Pinkenba",
+   "population": 350,
+   "populationYear": "2021"
+  },
+  {
+   "id": "plainland",
+   "name": "Plainland",
+   "population": 1930,
+   "populationYear": "2021"
+  },
+  {
+   "id": "point-lookout",
+   "name": "Point Lookout",
+   "population": 785,
+   "populationYear": "2021"
+  },
+  {
+   "id": "port-of-brisbane",
+   "name": "Port Of Brisbane",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "prenzlau",
+   "name": "Prenzlau",
+   "population": 408,
+   "populationYear": "2021"
+  },
+  {
+   "id": "priestdale",
+   "name": "Priestdale",
+   "population": 160,
+   "populationYear": "2021"
+  },
+  {
+   "id": "pullenvale",
+   "name": "Pullenvale",
+   "population": 3276,
+   "populationYear": "2021"
+  },
+  {
+   "id": "purga",
+   "name": "Purga",
+   "population": 561,
+   "populationYear": "2021"
+  },
+  {
+   "id": "raceview",
+   "name": "Raceview",
+   "population": 9699,
+   "populationYear": "2021"
+  },
+  {
+   "id": "radford",
+   "name": "Radford",
+   "population": 31,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ransome",
+   "name": "Ransome",
+   "population": 429,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rathdowney",
+   "name": "Rathdowney",
+   "population": 320,
+   "populationYear": "2021"
+  },
+  {
+   "id": "red-hill-brisbane",
+   "name": "Red Hill (Brisbane)",
+   "population": 5834,
+   "populationYear": "2021"
+  },
+  {
+   "id": "redbank",
+   "name": "Redbank",
+   "population": 2931,
+   "populationYear": "2021"
+  },
+  {
+   "id": "redbank-creek",
+   "name": "Redbank Creek",
+   "population": 124,
+   "populationYear": "2021"
+  },
+  {
+   "id": "redbank-plains",
+   "name": "Redbank Plains",
+   "population": 24349,
+   "populationYear": "2021"
+  },
+  {
+   "id": "redcliffe",
+   "name": "Redcliffe",
+   "population": 10460,
+   "populationYear": "2021"
+  },
+  {
+   "id": "redland-bay",
+   "name": "Redland Bay",
+   "population": 17056,
+   "populationYear": "2021"
+  },
+  {
+   "id": "regency-downs",
+   "name": "Regency Downs",
+   "population": 2623,
+   "populationYear": "2021"
+  },
+  {
+   "id": "regents-park",
+   "name": "Regents Park",
+   "population": 11103,
+   "populationYear": "2021"
+  },
+  {
+   "id": "richlands",
+   "name": "Richlands",
+   "population": 5621,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rifle-range",
+   "name": "Rifle Range",
+   "population": 197,
+   "populationYear": "2021"
+  },
+  {
+   "id": "ripley",
+   "name": "Ripley",
+   "population": 4288,
+   "populationYear": "2021"
+  },
+  {
+   "id": "riverbend",
+   "name": "Riverbend",
+   "population": 661,
+   "populationYear": "2021"
+  },
+  {
+   "id": "riverhills",
+   "name": "Riverhills",
+   "population": 4121,
+   "populationYear": "2021"
+  },
+  {
+   "id": "riverview",
+   "name": "Riverview",
+   "population": 3067,
+   "populationYear": "2021"
+  },
+  {
+   "id": "roadvale",
+   "name": "Roadvale",
+   "population": 303,
+   "populationYear": "2021"
+  },
+  {
+   "id": "robertson",
+   "name": "Robertson",
+   "population": 4749,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rochedale",
+   "name": "Rochedale",
+   "population": 7633,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rochedale-south",
+   "name": "Rochedale South",
+   "population": 15228,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rocklea",
+   "name": "Rocklea",
+   "population": 1672,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rocksberg",
+   "name": "Rocksberg",
+   "population": 277,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rosevale",
+   "name": "Rosevale",
+   "population": 212,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rosewood",
+   "name": "Rosewood",
+   "population": 3263,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rothwell",
+   "name": "Rothwell",
+   "population": 7538,
+   "populationYear": "2021"
+  },
+  {
+   "id": "royston",
+   "name": "Royston",
+   "population": 346,
+   "populationYear": "2021"
+  },
+  {
+   "id": "runcorn",
+   "name": "Runcorn",
+   "population": 14199,
+   "populationYear": "2021"
+  },
+  {
+   "id": "running-creek",
+   "name": "Running Creek",
+   "population": 146,
+   "populationYear": "2021"
+  },
+  {
+   "id": "rush-creek",
+   "name": "Rush Creek",
+   "population": 152,
+   "populationYear": "2021"
+  },
+  {
+   "id": "russell-island",
+   "name": "Russell Island",
+   "population": 3698,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sadliers-crossing",
+   "name": "Sadliers Crossing",
+   "population": 1358,
+   "populationYear": "2021"
+  },
+  {
+   "id": "salisbury",
+   "name": "Salisbury",
+   "population": 6790,
+   "populationYear": "2021"
+  },
+  {
+   "id": "samford-valley",
+   "name": "Samford Valley",
+   "population": 3208,
+   "populationYear": "2021"
+  },
+  {
+   "id": "samford-village",
+   "name": "Samford Village",
+   "population": 819,
+   "populationYear": "2021"
+  },
+  {
+   "id": "samsonvale",
+   "name": "Samsonvale",
+   "population": 674,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sandgate",
+   "name": "Sandgate",
+   "population": 4926,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sandstone-point",
+   "name": "Sandstone Point",
+   "population": 4094,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sandy-creek",
+   "name": "Sandy Creek",
+   "population": 593,
+   "populationYear": "2021"
+  },
+  {
+   "id": "scarborough",
+   "name": "Scarborough",
+   "population": 9178,
+   "populationYear": "2021"
+  },
+  {
+   "id": "scrub-creek",
+   "name": "Scrub Creek",
+   "population": 33,
+   "populationYear": "2021"
+  },
+  {
+   "id": "seven-hills",
+   "name": "Seven Hills",
+   "population": 2732,
+   "populationYear": "2021"
+  },
+  {
+   "id": "seventeen-mile-rocks",
+   "name": "Seventeen Mile Rocks",
+   "population": 2699,
+   "populationYear": "2021"
+  },
+  {
+   "id": "shailer-park",
+   "name": "Shailer Park",
+   "population": 12182,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sheep-station-creek",
+   "name": "Sheep Station Creek",
+   "population": 116,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sheldon",
+   "name": "Sheldon",
+   "population": 1762,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sherwood",
+   "name": "Sherwood",
+   "population": 6082,
+   "populationYear": "2021"
+  },
+  {
+   "id": "shorncliffe",
+   "name": "Shorncliffe",
+   "population": 1907,
+   "populationYear": "2021"
+  },
+  {
+   "id": "silkstone",
+   "name": "Silkstone",
+   "population": 3830,
+   "populationYear": "2021"
+  },
+  {
+   "id": "silverbark-ridge",
+   "name": "Silverbark Ridge",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "silverdale",
+   "name": "Silverdale",
+   "population": 112,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sinnamon-park",
+   "name": "Sinnamon Park",
+   "population": 6590,
+   "populationYear": "2021"
+  },
+  {
+   "id": "slacks-creek",
+   "name": "Slacks Creek",
+   "population": 10408,
+   "populationYear": "2021"
+  },
+  {
+   "id": "somerset-dam",
+   "name": "Somerset Dam",
+   "population": 78,
+   "populationYear": "2021"
+  },
+  {
+   "id": "south-brisbane",
+   "name": "South Brisbane",
+   "population": 14292,
+   "populationYear": "2021"
+  },
+  {
+   "id": "south-maclean",
+   "name": "South Maclean",
+   "population": 2232,
+   "populationYear": "2021"
+  },
+  {
+   "id": "south-ripley",
+   "name": "South Ripley",
+   "population": 4069,
+   "populationYear": "2021"
+  },
+  {
+   "id": "split-yard-creek",
+   "name": "Split Yard Creek",
+   "population": 31,
+   "populationYear": "2021"
+  },
+  {
+   "id": "spring-creek-lockyer-valley",
+   "name": "Spring Creek (Lockyer Valley)",
+   "population": 494,
+   "populationYear": "2021"
+  },
+  {
+   "id": "spring-hill",
+   "name": "Spring Hill",
+   "population": 6593,
+   "populationYear": "2021"
+  },
+  {
+   "id": "spring-mountain",
+   "name": "Spring Mountain",
+   "population": 6085,
+   "populationYear": "2021"
+  },
+  {
+   "id": "springfield-ipswich",
+   "name": "Springfield (Ipswich)",
+   "population": 7322,
+   "populationYear": "2021"
+  },
+  {
+   "id": "springfield-central",
+   "name": "Springfield Central",
+   "population": 234,
+   "populationYear": "2021"
+  },
+  {
+   "id": "springfield-lakes",
+   "name": "Springfield Lakes",
+   "population": 17211,
+   "populationYear": "2021"
+  },
+  {
+   "id": "springwood",
+   "name": "Springwood",
+   "population": 9710,
+   "populationYear": "2021"
+  },
+  {
+   "id": "st-lucia",
+   "name": "St Lucia",
+   "population": 12220,
+   "populationYear": "2021"
+  },
+  {
+   "id": "stafford",
+   "name": "Stafford",
+   "population": 6978,
+   "populationYear": "2021"
+  },
+  {
+   "id": "stafford-heights",
+   "name": "Stafford Heights",
+   "population": 6992,
+   "populationYear": "2021"
+  },
+  {
+   "id": "stanmore",
+   "name": "Stanmore",
+   "population": 454,
+   "populationYear": "2021"
+  },
+  {
+   "id": "stockleigh",
+   "name": "Stockleigh",
+   "population": 1152,
+   "populationYear": "2021"
+  },
+  {
+   "id": "stones-corner",
+   "name": "Stones Corner",
+   "population": 2336,
+   "populationYear": "2021"
+  },
+  {
+   "id": "stony-creek",
+   "name": "Stony Creek",
+   "population": 245,
+   "populationYear": "2021"
+  },
+  {
+   "id": "strathpine",
+   "name": "Strathpine",
+   "population": 10647,
+   "populationYear": "2021"
+  },
+  {
+   "id": "stretton",
+   "name": "Stretton",
+   "population": 4686,
+   "populationYear": "2021"
+  },
+  {
+   "id": "summerholm",
+   "name": "Summerholm",
+   "population": 646,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sumner",
+   "name": "Sumner",
+   "population": 603,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sunnybank",
+   "name": "Sunnybank",
+   "population": 8892,
+   "populationYear": "2021"
+  },
+  {
+   "id": "sunnybank-hills",
+   "name": "Sunnybank Hills",
+   "population": 18085,
+   "populationYear": "2021"
+  },
+  {
+   "id": "swanbank",
+   "name": "Swanbank",
+   "population": 4,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tabooba",
+   "name": "Tabooba",
+   "population": 57,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tabragalba",
+   "name": "Tabragalba",
+   "population": 48,
+   "populationYear": "2021"
+  },
+  {
+   "id": "taigum",
+   "name": "Taigum",
+   "population": 7801,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tallegalla",
+   "name": "Tallegalla",
+   "population": 351,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tamrookum",
+   "name": "Tamrookum",
+   "population": 94,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tamrookum-creek",
+   "name": "Tamrookum Creek",
+   "population": 35,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tanah-merah",
+   "name": "Tanah Merah",
+   "population": 4754,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tarampa",
+   "name": "Tarampa",
+   "population": 287,
+   "populationYear": "2021"
+  },
+  {
+   "id": "taringa",
+   "name": "Taringa",
+   "population": 8732,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tarome",
+   "name": "Tarome",
+   "population": 135,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tarragindi",
+   "name": "Tarragindi",
+   "population": 11035,
+   "populationYear": "2021"
+  },
+  {
+   "id": "templin",
+   "name": "Templin",
+   "population": 89,
+   "populationYear": "2021"
+  },
+  {
+   "id": "teneriffe",
+   "name": "Teneriffe",
+   "population": 5520,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tennyson",
+   "name": "Tennyson",
+   "population": 1109,
+   "populationYear": "2021"
+  },
+  {
+   "id": "teviotville",
+   "name": "Teviotville",
+   "population": 114,
+   "populationYear": "2021"
+  },
+  {
+   "id": "thagoona",
+   "name": "Thagoona",
+   "population": 1077,
+   "populationYear": "2021"
+  },
+  {
+   "id": "the-bluff-ipswich",
+   "name": "The Bluff (Ipswich)",
+   "population": 53,
+   "populationYear": "2021"
+  },
+  {
+   "id": "the-gap-brisbane",
+   "name": "The Gap (Brisbane)",
+   "population": 17318,
+   "populationYear": "2021"
+  },
+  {
+   "id": "thorneside",
+   "name": "Thorneside",
+   "population": 3877,
+   "populationYear": "2021"
+  },
+  {
+   "id": "thornlands",
+   "name": "Thornlands",
+   "population": 19263,
+   "populationYear": "2021"
+  },
+  {
+   "id": "thornton",
+   "name": "Thornton",
+   "population": 214,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tingalpa",
+   "name": "Tingalpa",
+   "population": 8461,
+   "populationYear": "2021"
+  },
+  {
+   "id": "tivoli",
+   "name": "Tivoli",
+   "population": 1460,
+   "populationYear": "2021"
+  },
+  {
+   "id": "toogoolawah",
+   "name": "Toogoolawah",
+   "population": 1200,
+   "populationYear": "2021"
+  },
+  {
+   "id": "toorbul",
+   "name": "Toorbul",
+   "population": 958,
+   "populationYear": "2021"
+  },
+  {
+   "id": "toowong",
+   "name": "Toowong",
+   "population": 12556,
+   "populationYear": "2021"
+  },
+  {
+   "id": "townson",
+   "name": "Townson",
+   "population": 52,
+   "populationYear": "2021"
+  },
+  {
+   "id": "underwood",
+   "name": "Underwood",
+   "population": 6809,
+   "populationYear": "2021"
+  },
+  {
+   "id": "undullah",
+   "name": "Undullah",
+   "population": 24,
+   "populationYear": "2021"
+  },
+  {
+   "id": "upper-brookfield",
+   "name": "Upper Brookfield",
+   "population": 857,
+   "populationYear": "2021"
+  },
+  {
+   "id": "upper-caboolture",
+   "name": "Upper Caboolture",
+   "population": 5087,
+   "populationYear": "2021"
+  },
+  {
+   "id": "upper-kedron",
+   "name": "Upper Kedron",
+   "population": 5800,
+   "populationYear": "2021"
+  },
+  {
+   "id": "upper-mount-gravatt",
+   "name": "Upper Mount Gravatt",
+   "population": 10800,
+   "populationYear": "2021"
+  },
+  {
+   "id": "veresdale",
+   "name": "Veresdale",
+   "population": 414,
+   "populationYear": "2021"
+  },
+  {
+   "id": "veresdale-scrub",
+   "name": "Veresdale Scrub",
+   "population": 548,
+   "populationYear": "2021"
+  },
+  {
+   "id": "vernor",
+   "name": "Vernor",
+   "population": 235,
+   "populationYear": "2021"
+  },
+  {
+   "id": "victoria-point",
+   "name": "Victoria Point",
+   "population": 15140,
+   "populationYear": "2021"
+  },
+  {
+   "id": "villeneuve",
+   "name": "Villeneuve",
+   "population": 193,
+   "populationYear": "2021"
+  },
+  {
+   "id": "virginia",
+   "name": "Virginia",
+   "population": 2395,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wacol",
+   "name": "Wacol",
+   "population": 4253,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wakerley",
+   "name": "Wakerley",
+   "population": 8718,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wallaces-creek",
+   "name": "Wallaces Creek",
+   "population": 74,
+   "populationYear": "2021"
+  },
+  {
+   "id": "walloon",
+   "name": "Walloon",
+   "population": 2305,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wamuran",
+   "name": "Wamuran",
+   "population": 3374,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wamuran-basin",
+   "name": "Wamuran Basin",
+   "population": 199,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wanora",
+   "name": "Wanora",
+   "population": 262,
+   "populationYear": "2021"
+  },
+  {
+   "id": "warner",
+   "name": "Warner",
+   "population": 12264,
+   "populationYear": "2021"
+  },
+  {
+   "id": "warrill-view",
+   "name": "Warrill View",
+   "population": 203,
+   "populationYear": "2021"
+  },
+  {
+   "id": "washpool",
+   "name": "Washpool",
+   "population": 101,
+   "populationYear": "2021"
+  },
+  {
+   "id": "waterford",
+   "name": "Waterford",
+   "population": 5796,
+   "populationYear": "2021"
+  },
+  {
+   "id": "waterford-west",
+   "name": "Waterford West",
+   "population": 6942,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wavell-heights",
+   "name": "Wavell Heights",
+   "population": 10336,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wellington-point",
+   "name": "Wellington Point",
+   "population": 12661,
+   "populationYear": "2021"
+  },
+  {
+   "id": "welsby",
+   "name": "Welsby",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "west-end-brisbane",
+   "name": "West End (Brisbane)",
+   "population": 14730,
+   "populationYear": "2021"
+  },
+  {
+   "id": "west-ipswich",
+   "name": "West Ipswich",
+   "population": 512,
+   "populationYear": "2021"
+  },
+  {
+   "id": "westlake",
+   "name": "Westlake",
+   "population": 4547,
+   "populationYear": "2021"
+  },
+  {
+   "id": "westvale",
+   "name": "Westvale",
+   "population": 0,
+   "populationYear": "2021"
+  },
+  {
+   "id": "white-patch",
+   "name": "White Patch",
+   "population": 150,
+   "populationYear": "2021"
+  },
+  {
+   "id": "white-rock-ipswich",
+   "name": "White Rock (Ipswich)",
+   "population": 3,
+   "populationYear": "2021"
+  },
+  {
+   "id": "whiteside",
+   "name": "Whiteside",
+   "population": 810,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wights-mountain",
+   "name": "Wights Mountain",
+   "population": 767,
+   "populationYear": "2021"
+  },
+  {
+   "id": "willawong",
+   "name": "Willawong",
+   "population": 145,
+   "populationYear": "2021"
+  },
+  {
+   "id": "willowbank",
+   "name": "Willowbank",
+   "population": 1351,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wilsons-plains",
+   "name": "Wilsons Plains",
+   "population": 62,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wilston",
+   "name": "Wilston",
+   "population": 4110,
+   "populationYear": "2021"
+  },
+  {
+   "id": "windaroo",
+   "name": "Windaroo",
+   "population": 2771,
+   "populationYear": "2021"
+  },
+  {
+   "id": "windsor",
+   "name": "Windsor",
+   "population": 7811,
+   "populationYear": "2021"
+  },
+  {
+   "id": "winya",
+   "name": "Winya",
+   "population": 127,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wishart",
+   "name": "Wishart",
+   "population": 11333,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wivenhoe-hill",
+   "name": "Wivenhoe Hill",
+   "population": 13,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wivenhoe-pocket",
+   "name": "Wivenhoe Pocket",
+   "population": 417,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wolffdene",
+   "name": "Wolffdene",
+   "population": 266,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woodend",
+   "name": "Woodend",
+   "population": 1483,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woodford",
+   "name": "Woodford",
+   "population": 4022,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woodhill",
+   "name": "Woodhill",
+   "population": 1231,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woodridge",
+   "name": "Woodridge",
+   "population": 12982,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woody-point",
+   "name": "Woody Point",
+   "population": 4548,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woolloongabba",
+   "name": "Woolloongabba",
+   "population": 8687,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woolmar",
+   "name": "Woolmar",
+   "population": 565,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woolooman",
+   "name": "Woolooman",
+   "population": 33,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wooloowin",
+   "name": "Wooloowin",
+   "population": 4029,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woolshed",
+   "name": "Woolshed",
+   "population": 8,
+   "populationYear": "2021"
+  },
+  {
+   "id": "woorim",
+   "name": "Woorim",
+   "population": 1843,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wulkuraka",
+   "name": "Wulkuraka",
+   "population": 1325,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wyaralong",
+   "name": "Wyaralong",
+   "population": 18,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wynnum",
+   "name": "Wynnum",
+   "population": 14036,
+   "populationYear": "2021"
+  },
+  {
+   "id": "wynnum-west",
+   "name": "Wynnum West",
+   "population": 12790,
+   "populationYear": "2021"
+  },
+  {
+   "id": "yamanto",
+   "name": "Yamanto",
+   "population": 4971,
+   "populationYear": "2021"
+  },
+  {
+   "id": "yarrabilba",
+   "name": "Yarrabilba",
+   "population": 10240,
+   "populationYear": "2021"
+  },
+  {
+   "id": "yeerongpilly",
+   "name": "Yeerongpilly",
+   "population": 2033,
+   "populationYear": "2021"
+  },
+  {
+   "id": "yeronga",
+   "name": "Yeronga",
+   "population": 7062,
+   "populationYear": "2021"
+  },
+  {
+   "id": "yimbun",
+   "name": "Yimbun",
+   "population": 30,
+   "populationYear": "2021"
+  },
+  {
+   "id": "yugar",
+   "name": "Yugar",
+   "population": 406,
+   "populationYear": "2021"
+  },
+  {
+   "id": "zillmere",
+   "name": "Zillmere",
+   "population": 9323,
+   "populationYear": "2021"
+  }
+ ]
+}

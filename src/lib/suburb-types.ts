@@ -20,11 +20,15 @@ export type SafetyCounts = Partial<
     /** Victoria: homicide, sexual offences, abduction and blackmail in one count. */
     | "otherPerson"
     | "assaultNonDv"
+    /** Queensland: all assault, domestic included. */
+    | "assault"
     | "assaultPolice"
     | "assaultDv"
     | "robbery"
     | "stealFromPerson"
     | "breakEnterDwelling"
+    /** Queensland: homes and other premises together. */
+    | "unlawfulEntry"
     | "stealFromDwelling"
     | "stealFromVehicle"
     | "motorVehicleTheft"
@@ -34,11 +38,12 @@ export type SafetyCounts = Partial<
   >
 >;
 
-export type TransitMode = "rail" | "metro" | "lightrail" | "ferry";
+export type TransitMode = "rail" | "metro" | "busway" | "lightrail" | "ferry";
 
 export type SuburbTransit = {
   rail: number;
   metro: number;
+  busway: number;
   lightrail: number;
   ferry: number;
   total: number;
@@ -82,6 +87,8 @@ export type Suburb = {
     byType?: { label: string; value: number }[];
     /** False for a Census rent shown beside newer bond rents: too old to rank with them. */
     ranked?: boolean;
+    /** Rooms are mixed into the all-dwellings figure, so there is none: by type only. */
+    mixed?: boolean;
   };
   households?: {
     medianAge: number;

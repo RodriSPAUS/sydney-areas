@@ -33,11 +33,15 @@ export function SuburbTooltip({
         ? `${sRank.value} / 1,000 residents`
         : suburb.safety?.last12Months
           ? "Counts only · no stable rate"
-          : `No ${config.agencies.crime} extract`
+          : config.crimePending
+            ? "Crime figures not available yet"
+            : `No ${config.agencies.crime} extract`
       : layer === "housing"
         ? suburb.housing?.medianWeeklyRent != null
           ? `${formatAud(suburb.housing.medianWeeklyRent)} / week`
-          : "No rent figure in this extract"
+          : suburb.housing?.mixed
+            ? "No single median"
+            : "No rent figure in this extract"
         : layer === "transit"
           ? suburb.transit.walkPct === 0
             ? "No stop within a short walk"
@@ -50,17 +54,23 @@ export function SuburbTooltip({
     layer === "safety"
       ? sRank
         ? rankSentence("safety", sRank, config.crimeUnit)
-        : suburb.safety?.population
+        : suburb.safety?.last12Months && suburb.safety.population
           ? "Fewer than 1,000 residents: too few for a stable rate"
-          : "Boundary only"
+          : config.crimePending
+            ? "Grey does not mean safe or no crime"
+            : "Boundary only"
       : layer === "housing"
         ? suburb.housing?.medianPurchase != null
           ? `Median purchase ${formatAud(suburb.housing.medianPurchase)}`
-          : suburb.housing?.source === "bonds"
-            ? `Postcode ${suburb.housing.postcode ?? ""} · ${suburb.housing.period ?? ""}`
-            : suburb.housing
-              ? "ABS Census 2021"
-              : "Click for the name"
+          : suburb.housing?.mixed
+            ? suburb.housing.medianWeeklyRent != null
+              ? "Census 2021 · not ranked"
+              : "Rooms mixed in · figures by type only"
+            : suburb.housing?.source === "bonds"
+              ? `Postcode ${suburb.housing.postcode ?? ""} · ${suburb.housing.period ?? ""}`
+              : suburb.housing
+                ? "ABS Census 2021"
+                : "Click for the name"
         : layer === "transit"
           ? transitLine(suburb)
           : suburb.backgrounds

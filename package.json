@@ -27,6 +27,8 @@
     "data:csa": "node scripts/fetch-csa-safety.mjs",
     "data:rent:vic": "node scripts/import-vic-rent.mjs",
     "data:gtfs:vic": "node scripts/fetch-vic-gtfs.mjs",
+    "data:rent:qld": "node scripts/fetch-rta-rent.mjs",
+    "data:gtfs:qld": "node scripts/fetch-qld-gtfs.mjs",
     "data:transit": "node scripts/build-transit.mjs",
     "data:sitemap": "node scripts/build-sitemap.mjs",
     "data:check": "node scripts/check-data.mjs"

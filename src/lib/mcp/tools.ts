@@ -10,6 +10,8 @@ import { SYDNEY } from "../../cities/index.ts";
 import {
   BACKGROUNDS_NOTE,
   HOUSING_CENSUS_NOTE,
+  RENT_MIXED,
+  RENT_MIXED_CENSUS,
   RENT_NOT_RANKED,
   SAFETY_DENOMINATOR_NOTE,
   SAFETY_TOO_FEW,
@@ -92,6 +94,7 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
   const ranks = buildRankTables(suburbs);
   const names = suburbs.map((s) => ({ suburb: s, key: normalise(s.name) }));
 
+  const hasCrime = suburbs.some((s) => s.safety?.last12Months);
   const url = (s: Suburb) => `${siteUrl}/${config.id}/suburb/${s.id}`;
 
   const rankOut = (layer: Choropleth, rank: Rank | undefined): RankOut =>
@@ -155,7 +158,7 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
         all: allCount(c),
         violence: violenceCount(c),
         property: propertyCount(c),
-        domestic: domesticCount(c),
+        domestic: config.noDomestic ? null : domesticCount(c),
         byOffence,
       },
       ranks: Object.fromEntries(
@@ -194,9 +197,13 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
       },
       rank: rankOut("housing", ranks.rank(s.id, "housing", "all")),
       notes: [
-        bonds?.note ?? HOUSING_CENSUS_NOTE,
+        h.mixed
+          ? h.medianWeeklyRent != null
+            ? RENT_MIXED_CENSUS
+            : RENT_MIXED
+          : (bonds?.note ?? HOUSING_CENSUS_NOTE),
         h.rentNote,
-        h.ranked === false ? RENT_NOT_RANKED : null,
+        h.ranked === false && !h.mixed ? RENT_NOT_RANKED : null,
       ].filter((n): n is string => Boolean(n)),
     };
   }
@@ -209,6 +216,7 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
       stopsInsideBoundary: {
         rail: t.rail,
         metro: t.metro,
+        ...(config.modes.some(({ id }) => id === "busway") ? { busway: t.busway } : {}),
         lightRail: t.lightrail,
         ferry: t.ferry,
         total: t.total,
@@ -226,6 +234,9 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
       city: config.id,
       url: url(s),
       safety: safetyOut(s),
+      ...(hasCrime
+        ? {}
+        : { safetyNote: [copy.safetyMissing, config.crimePending?.url].filter(Boolean).join(" ") }),
       housing: housingOut(s),
       households: s.households ? { ...s.households, source: "ABS Census 2021" } : null,
       backgrounds: s.backgrounds
@@ -262,6 +273,9 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
           : "Census 2021"
         : null,
       rentPeriod: s.housing?.period ?? null,
+      ...(s.housing?.mixed
+        ? { rentNote: s.housing.medianWeeklyRent != null ? RENT_MIXED_CENSUS : RENT_MIXED }
+        : {}),
       rentRank: rankOut("housing", ranks.rank(s.id, "housing", "all")),
       medianAge: s.households?.medianAge ?? null,
       pctRenting: s.households?.pctRenting ?? null,
@@ -272,7 +286,7 @@ function cityReader({ config, suburbs, salesPeriod }: ToolCity, siteUrl: string)
     };
   }
 
-  return { config, suburbs, byId, ranks, url, search, resolve, profile, summary };
+  return { config, hasCrime, suburbs, byId, ranks, url, search, resolve, profile, summary };
 }
 
 export function buildTools(ctx: ToolContext): McpTool[] {
@@ -350,7 +364,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
     defineTool({
       name: "get_suburb",
       title: "Suburb profile",
-      description: `Everything Uvicus has for one ${names} suburb: recorded crime (last 12 months, counts and per 1,000 residents), weekly rent, Census 2021 households and backgrounds, and rail, tram, light rail or ferry access, each with its rank among that city's suburbs, period and caveats. Ranks are not an official safety score.`,
+      description: `Everything Uvicus has for one ${names} suburb: recorded crime (last 12 months, counts and per 1,000 residents; not yet available for Brisbane), weekly rent, Census 2021 households and backgrounds, and rail, busway, tram, light rail or ferry access, each with its rank among that city's suburbs, period and caveats. Ranks are not an official safety score.`,
       input: z.object({ suburb: suburbRef, city: cityRef }),
       annotations: readOnly,
       run: ({ suburb, city }) => {
@@ -362,7 +376,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       name: "compare_suburbs",
       title: "Compare suburbs",
       description:
-        "Headline figures for 2 to 4 suburbs of one city side by side: recorded crime per 1,000 residents, median weekly rent, Census 2021 age, renting and families, share born in Australia, and train, tram or ferry access. Suburbs of different cities cannot be compared. Use get_suburb for the full detail and caveats of one suburb.",
+        "Headline figures for 2 to 4 suburbs of one city side by side: recorded crime per 1,000 residents (not yet available for Brisbane), median weekly rent, Census 2021 age, renting and families, share born in Australia, and train, busway, tram or ferry access. Suburbs of different cities cannot be compared. Use get_suburb for the full detail and caveats of one suburb.",
       input: z.object({
         suburbs: z.array(suburbRef).min(2).max(4).describe("2 to 4 suburb ids or names."),
         city: cityRef,
@@ -385,7 +399,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       name: "rank_suburbs",
       title: "Rank suburbs on one layer",
       description:
-        "List one city's suburbs with the lowest or highest value on one map layer: safety (recorded crime per 1,000 residents; metric all, violence, property or domestic), housing (median weekly rent), transit (% within 800 m of a train, metro, light rail, tram or ferry stop) or backgrounds (% born in Australia). Suburbs under 1,000 residents are not ranked for safety. This is a ranking on this map, not an official safety rating.",
+        "List one city's suburbs with the lowest or highest value on one map layer: safety (recorded crime per 1,000 residents; metric all, violence, property or domestic), housing (median weekly rent), transit (% within 800 m of a train, metro, busway, light rail, tram or ferry stop) or backgrounds (% born in Australia). Suburbs under 1,000 residents are not ranked for safety. Brisbane has no crime figures yet. This is a ranking on this map, not an official safety rating.",
       input: z.object({
         layer: z.enum(["safety", "housing", "transit", "backgrounds"]),
         city: cityRef,
@@ -398,7 +412,10 @@ export function buildTools(ctx: ToolContext): McpTool[] {
       }),
       annotations: readOnly,
       run: ({ layer, city, metric, order, limit }) => {
-        const { config, byId, ranks, url } = readerFor(city);
+        const { config, hasCrime, byId, ranks, url } = readerFor(city);
+        if (layer === "safety" && metric === "domestic" && config.noDomestic) {
+          throw new ToolError(`${config.name} police figures do not separate domestic assault.`);
+        }
         const all = ranks.sorted(layer, metric);
         const rows = (order === "lowest" ? all : [...all].reverse()).slice(0, limit);
         return {
@@ -414,6 +431,7 @@ export function buildTools(ctx: ToolContext): McpTool[] {
           }),
           notes: [
             RANK_NOTE,
+            ...(layer === "safety" && !hasCrime ? [config.copy.safetyMissing] : []),
             ...(layer === "safety" ? [config.copy.safetyDisclaimer, SAFETY_DENOMINATOR_NOTE] : []),
             ...(layer === "transit" ? [config.copy.transitNoBus] : []),
             ...(layer === "backgrounds" ? [BACKGROUNDS_NOTE] : []),
@@ -446,6 +464,6 @@ export function buildTools(ctx: ToolContext): McpTool[] {
   ];
 }
 
-export const SERVER_INSTRUCTIONS = `Uvicus answers questions about Sydney and Melbourne suburbs from open data: recorded crime, weekly rent, who lives there (Census 2021), and train, metro, light rail, tram and ferry access. Use search_suburbs to find an id and its city, get_suburb for one suburb, compare_suburbs for 2-4 in one city, rank_suburbs for top/bottom lists, get_sources for periods and licences. Calls without a city mean ${SYDNEY.name}: pass city "melbourne" for Melbourne.
+export const SERVER_INSTRUCTIONS = `Uvicus answers questions about Sydney, Melbourne and Brisbane suburbs from open data: recorded crime, weekly rent, who lives there (Census 2021), and train, metro, busway, light rail, tram and ferry access. Use search_suburbs to find an id and its city, get_suburb for one suburb, compare_suburbs for 2-4 in one city, rank_suburbs for top/bottom lists, get_sources for periods and licences. Calls without a city mean ${SYDNEY.name}: pass city "melbourne" or "brisbane" for the others. Brisbane crime figures are not available yet: say so, do not estimate them, and never read their absence as low crime or safety.
 
 When you quote figures: say they rank suburbs on the Uvicus map and are not an official or live safety score; give the period; say whether rent is a median of new bonds or a Census 2021 figure, not today's advertised prices; say crime rates divide by 2021 residents, so busy centres read high. ${NOT_ACROSS_CITIES} Credit Uvicus and the agencies in "attribution", and link the suburb's url.`;

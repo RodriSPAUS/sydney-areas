@@ -63,6 +63,7 @@ type RentRow = {
   rentFlat?: number | null;
   area?: string;
   byType?: { label: string; value: number }[];
+  mixed?: boolean;
 };
 
 type TransitRow = {
@@ -113,7 +114,7 @@ function per1000(count: number, population: number | null | undefined): number |
   return Math.round((count / population) * 10000) / 10;
 }
 
-function safetyOf(row: SafetyRow | undefined): Suburb["safety"] {
+function safetyOf(row: SafetyRow | undefined, noDomestic?: boolean): Suburb["safety"] {
   if (!row) return undefined;
   const { last12Months: counts, population } = row;
   return {
@@ -124,7 +125,7 @@ function safetyOf(row: SafetyRow | undefined): Suburb["safety"] {
     violencePer1000: counts ? per1000(violenceCount(counts), population) : null,
     propertyPer1000: counts ? per1000(propertyCount(counts), population) : null,
     allPer1000: counts ? per1000(allCount(counts), population) : null,
-    domesticPer1000: counts ? per1000(domesticCount(counts), population) : null,
+    domesticPer1000: counts && !noDomestic ? per1000(domesticCount(counts), population) : null,
   };
 }
 
@@ -168,6 +169,19 @@ function housingOf(
           period: "Census 2021",
           ranked: rankCensus,
         };
+  if (rent?.mixed) {
+    // With no figure by type either, the 2021 rent is all there is. Not ranked.
+    if (!rent.byType?.length && fromCensus) return { ...fromCensus, mixed: true, ranked: false };
+    const { medianWeeklyRent: _census, ...rest } = fromCensus ?? {};
+    return {
+      ...rest,
+      source: "bonds",
+      mixed: true,
+      ranked: false,
+      byType: rent.byType,
+      period: rent.period,
+    };
+  }
   if (!rent || (rent.medianWeeklyRent == null && rent.medianPurchase == null)) return fromCensus;
   return {
     ...fromCensus,
@@ -192,18 +206,20 @@ function housingOf(
 function transitOf(row: TransitRow | undefined, places: Place[]): SuburbTransit {
   const names = (row?.stops ?? []).map((i) => ({ name: places[i].name, mode: places[i].mode }));
   const inside = row?.inside ?? {};
-  const [rail, metro, lightrail, ferry] = [
+  const [rail, metro, busway, lightrail, ferry] = [
     inside.rail ?? 0,
     inside.metro ?? 0,
+    inside.busway ?? 0,
     inside.lightrail ?? 0,
     inside.ferry ?? 0,
   ];
   return {
     rail,
     metro,
+    busway,
     lightrail,
     ferry,
-    total: rail + metro + lightrail + ferry,
+    total: rail + metro + busway + lightrail + ferry,
     walkPct: row?.walkPct ?? 0,
     modesNearby: [...new Set(names.map((stop) => stop.mode))],
     names,
@@ -223,7 +239,7 @@ export function createCity(config: CityConfig, data: CityData): City {
     name,
     bbox,
     transit: transitOf(transit.get(id), places),
-    safety: safetyOf(safety.get(id)),
+    safety: safetyOf(safety.get(id), config.noDomestic),
     households: householdsOf(census.get(id)),
     backgrounds: backgroundsOf(census.get(id)),
     housing: housingOf(census.get(id), rent.get(id), config.copy.bondRent?.rankCensus ?? true),
@@ -260,7 +276,11 @@ export function createCity(config: CityConfig, data: CityData): City {
             rentBand: bands.housing.get(id) ?? null,
             bornBand: bands.backgrounds.get(id) ?? null,
             transitBand: bands.transit.get(id) ?? null,
-            hasFigures: Object.values(bands.safety).some((band) => band.has(id)) ? 1 : 0,
+            // Faded only where a city has crime figures and this suburb has none.
+            hasFigures:
+              !bands.safety.all.size || Object.values(bands.safety).some((band) => band.has(id))
+                ? 1
+                : 0,
           },
           geometry: f.geometry,
         };

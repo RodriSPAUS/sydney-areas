@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { CITIES, type CityConfig } from "@/cities";
+import { CITIES, type CityConfig, defaultLayer } from "@/cities";
 import { AnalyticsBridge } from "@/components/analytics-bridge";
 import { CityMap } from "@/components/city-map";
 import { FirstVisitCard } from "@/components/first-visit-card";
@@ -36,14 +36,14 @@ function CityLinks({ current }: { current: CityConfig }) {
   return (
     <p className="flex items-center gap-1.5 text-[10px] leading-tight text-muted">
       {current.placeLine}
-      {CITIES.filter(({ id }) => id !== current.id).map(({ id, name }) => (
+      {CITIES.filter(({ id }) => id !== current.id).map((city) => (
         <Link
-          key={id}
-          to={`/${id}`}
-          search={layer === "safety" ? {} : { layer }}
+          key={city.id}
+          to={`/${city.id}`}
+          search={layer === defaultLayer(city) ? {} : { layer }}
           className="-my-2 py-2 font-medium text-primary underline-offset-2 hover:underline"
         >
-          Go to {name}
+          Go to {city.name}
         </Link>
       ))}
     </p>
@@ -57,8 +57,9 @@ function UrlSync() {
 
   useLayoutEffect(() => {
     const selectedId = search.s && byId[search.s] ? search.s : null;
-    const choropleth = layerFromSearch(search);
-    const safetyMetric = metricFromSearch(search);
+    const choropleth = layerFromSearch(search, defaultLayer(config));
+    const asked = metricFromSearch(search);
+    const safetyMetric = config.noDomestic && asked === "domestic" ? "all" : asked;
     const st = useMapStore.getState();
     if (
       st.selectedId !== selectedId ||
@@ -72,11 +73,11 @@ function UrlSync() {
         ...(selectedId && selectedId !== st.selectedId ? { focusSeq: st.focusSeq + 1 } : {}),
       });
     }
-  }, [byId, search.s, search.layer, search.metric]);
+  }, [byId, config, search.s, search.layer, search.metric]);
 
   useEffect(() => {
     const write = () => {
-      const next = searchFromState(useMapStore.getState());
+      const next = searchFromState(useMapStore.getState(), defaultLayer(config));
       const params = new URLSearchParams(window.location.search);
       const rawLayer = params.get("layer") ?? undefined;
       const rawMetric = params.get("metric") ?? undefined;
@@ -90,7 +91,7 @@ function UrlSync() {
     };
     write();
     return useMapStore.subscribe(write);
-  }, [config.id, navigate]);
+  }, [config, navigate]);
 
   return null;
 }

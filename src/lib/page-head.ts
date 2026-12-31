@@ -1,4 +1,4 @@
-import type { CityConfig } from "@/cities";
+import { type CityConfig, defaultLayer } from "@/cities";
 import { pageDescription } from "@/components/suburb-page";
 import { APP_NAME, OG_IMAGE, SITE_URL } from "@/lib/copy";
 import { layerFromSearch, type MapSearch } from "@/lib/map-url";
@@ -32,7 +32,7 @@ export function mapHead(city: CityConfig, search: MapSearch, suburbName: string 
   const canonical = `${SITE_URL}/${city.id}`;
   return {
     meta: shareMeta({
-      title: shareTitle(suburbName, layerFromSearch(search), city.name),
+      title: shareTitle(suburbName, layerFromSearch(search, defaultLayer(city)), city.name),
       description: city.copy.description,
       url: query ? `${canonical}?${query}` : canonical,
       type: "website",
@@ -51,7 +51,7 @@ export function suburbHead(city: CityConfig, card: ReturnType<typeof suburbCard>
   const url = `${SITE_URL}/${city.id}/suburb/${card.id}`;
   return {
     meta: shareMeta({
-      title: `${card.name}, ${city.name}: crime, rent and who lives there · ${APP_NAME}`,
+      title: `${card.name}, ${city.name}: ${city.crimePending ? "rent, transit" : "crime, rent"} and who lives there · ${APP_NAME}`,
       description: card.description,
       url,
       type: "article",
